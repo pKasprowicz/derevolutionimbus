@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Solar System live · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>The Solar System live</h1>
+<p class="lead">Eight planets placed where they really are, from the approximate orbital elements published by JPL (valid 1800–2050).</p>
+
+<h2>Orrery</h2>
+<div class="sim" id="orr">Choose a date by dragging the year and day sliders, or let time run. Switch between the inner and the whole system; the compressed scale fits everything on one screen. Drag to rotate. The direction of the March equinox is to the right at the start.</div>
+
+<h2>The planets in numbers</h2>
+<table>
+<tr><th>Planet</th><th>a (au)</th><th>e</th><th>i to ecliptic</th><th>Period</th><th>Radius (km)</th><th>Mass (Earth = 1)</th><th>Day</th><th>Axial tilt</th></tr>
+<tr><td>Mercury</td><td>0.387</td><td>0.206</td><td>7.0°</td><td>88.0 d</td><td>2,440</td><td>0.055</td><td>58.6 d (sidereal)</td><td>0.03°</td></tr>
+<tr><td>Venus</td><td>0.723</td><td>0.007</td><td>3.4°</td><td>224.7 d</td><td>6,052</td><td>0.815</td><td>243 d, backwards</td><td>177°</td></tr>
+<tr><td>Earth</td><td>1.000</td><td>0.017</td><td>0.0°</td><td>365.256 d</td><td>6,371</td><td>1</td><td>23 h 56 min</td><td>23.44°</td></tr>
+<tr><td>Mars</td><td>1.524</td><td>0.093</td><td>1.8°</td><td>687 d</td><td>3,390</td><td>0.107</td><td>24 h 37 min</td><td>25.2°</td></tr>
+<tr><td>Jupiter</td><td>5.20</td><td>0.048</td><td>1.3°</td><td>11.86 y</td><td>69,911</td><td>318</td><td>9 h 56 min</td><td>3.1°</td></tr>
+<tr><td>Saturn</td><td>9.54</td><td>0.054</td><td>2.5°</td><td>29.4 y</td><td>58,232</td><td>95</td><td>10 h 34 min</td><td>26.7°</td></tr>
+<tr><td>Uranus</td><td>19.19</td><td>0.047</td><td>0.8°</td><td>84.0 y</td><td>25,362</td><td>14.5</td><td>17 h 14 min, tipped over</td><td>97.8°</td></tr>
+<tr><td>Neptune</td><td>30.07</td><td>0.009</td><td>1.8°</td><td>164.8 y</td><td>24,622</td><td>17.1</td><td>16 h 6 min</td><td>28.3°</td></tr>
+</table>
+
+<h2>Sizes to scale</h2>
+<div class="sim" id="sizes">The planets drawn to a common scale, with the edge of the Sun for comparison. Distances are not to scale.</div>
+
+<h2>Beyond the planets</h2>
+<ul>
+<li><strong>Asteroid belt</strong>, mostly 2.1–3.3 au. Its total mass is only a few percent of the Moon’s, and it is mostly empty space. Ceres is a dwarf planet 940 km across.</li>
+<li><strong>Jupiter Trojans</strong> share Jupiter’s orbit near L4 and L5.</li>
+<li><strong>Kuiper belt</strong>, about 30–50 au: icy bodies including Pluto, Haumea and Makemake.</li>
+<li><strong>Scattered disc and detached objects</strong>, such as Eris and Sedna.</li>
+<li><strong>Heliopause</strong>, around 120 au, where the solar wind yields to interstellar gas. Voyager 1 crossed it in 2012.</li>
+<li><strong>Oort cloud</strong>, a hypothesised reservoir of long-period comets thousands to perhaps 100,000 au out.</li>
+</ul>
+
+<h2>Light travel times</h2>
+<table><tr><th>From the Sun to</th><th>Light takes</th></tr>
+<tr><td>Mercury</td><td>3.2 min</td></tr><tr><td>Earth</td><td>8.3 min</td></tr><tr><td>Mars</td><td>12.7 min</td></tr><tr><td>Jupiter</td><td>43 min</td></tr><tr><td>Neptune</td><td>4.2 h</td></tr><tr><td>Proxima Centauri</td><td>4.25 years</td></tr></table>
+
+<h2>The Sun on the move</h2>
+<p>The Sun circles the centre of the Galaxy at roughly 230 km/s, one lap in about 230 million years, carrying the planets along. Relative to the centre of mass of the Solar System it also wobbles by about its own radius, mostly because of Jupiter. That kind of wobble is how many planets around other stars have been found.</p>
+</main>
+<script>
+C.page('solar-system');
+const now = new Date(), y0 = now.getUTCFullYear(), d0 = Math.floor((now - Date.UTC(y0, 0, 1)) / 86400000) + 1;
+C.sim('orr', {
+  height: 540, animate: true, autoplay: false,
+  controls: [
+    { id: 'view', label: 'View', type: 'select', options: [['in', 'Inner planets'], ['all', 'All (true scale)'], ['log', 'All (compressed)']] },
+    { id: 'y', label: 'Year', min: 1800, max: 2050, value: C.clamp(y0, 1800, 2050), fmt: v => String(v) },
+    { id: 'd', label: 'Day', min: 1, max: 366, value: d0, fmt: v => C.doyLabel(Math.min(365, v)) },
+    { id: 'spd', label: 'Speed', min: 1, max: 400, value: 20, unit: ' days/s' },
+    { id: 'today', type: 'button', label: 'Today', onClick: s => { s.set('y', C.clamp(y0, 1800, 2050)); s.set('d', d0); s.state.extra = 0; } }
+  ],
+  init: s => { s.state.extra = 0; s.state.yaw = 0; s.state.pitch = 1.57; },
+  changed: (s, id) => { if (id === 'y' || id === 'd') s.state.extra = 0; },
+  drag: (s, dx, dy) => { s.state.yaw += dx * 0.008; s.state.pitch = C.clamp(s.state.pitch + dy * 0.008, 0.05, 1.57); },
+  draw: s => {
+    const g = s.ctx, st = s.state;
+    if (s.playing) st.extra += s.dt * s.p.spd;
+    const jd = A.jd(new Date(Date.UTC(s.p.y, 0, s.p.d, 12))) + st.extra;
+    const view = s.p.view, n = view === 'in' ? 4 : 8;
+    const squash = q => { if (view !== 'log') return q; const r = Math.hypot(...q), k = r ? Math.sqrt(r) / r : 0; return q.map(v => v * k); };
+    const reach = view === 'in' ? 1.75 : view === 'all' ? 31 : Math.sqrt(31);
+    const V = C.view(st.yaw, st.pitch, s.w / 2, s.h / 2, Math.min(s.w, s.h) / 2.1 / reach);
+    C.stars(g, s.w, s.h, 160);
+    for (let k = 0; k < n; k++) {
+      const q = A.elements(k, jd), pts = [];
+      for (let j = 0; j <= 180; j++) { const E = j / 180 * C.TAU; pts.push(V(squash(A.orient(q.a * (Math.cos(E) - q.e), q.a * Math.sqrt(1 - q.e ** 2) * Math.sin(E), q.i, q.O, q.w)))); }
+      C.poly(g, pts, C.col.grid, 1.2);
+    }
+    const o = V([0, 0, 0]); C.sunGlow(g, o[0], o[1], view === 'all' ? 3 : 7);
+    const E = A.helio(2, jd), rows = [];
+    for (let k = 0; k < n; k++) {
+      const h = A.helio(k, jd), p = V(squash(h));
+      C.dot(g, p[0], p[1], k < 4 ? 4 : k < 6 ? 7 : 5.5, A.PLANETS[k][1]);
+      if (view !== 'all' || k > 3 || k === 2) C.text(g, A.PLANETS[k][0], p[0] + 8, p[1] - 7, C.col.dim, 11);
+      if (k !== 2) rows.push(A.PLANETS[k][0] + ' ' + Math.hypot(h[0] - E[0], h[1] - E[1], h[2] - E[2]).toFixed(2));
+    }
+    const date = A.date(jd).toISOString().slice(0, 10);
+    C.text(g, date, 12, 18, C.col.fg, 14);
+    s.out('Distance from Earth (au): ' + rows.join(' · ') + (date < '1800' || date > '2051' ? ' · <b>outside the validity of the elements</b>' : ''));
+  }
+});
+C.sim('sizes', {
+  height: 260, narrow: 220,
+  draw: s => {
+    const g = s.ctx, P = A.PLANETS, gap = 8;
+    const total = P.reduce((t, p) => t + 2 * p[2], 0);
+    const k = (s.w - 70 - gap * 9) / total;
+    const cy = s.h / 2;
+    C.dot(g, 30 - 695700 * k, cy, 695700 * k, '#ffcf45');
+    let x = 45;
+    P.forEach((p, i) => {
+      const r = Math.max(1, p[2] * k); x += r;
+      if (p[0] === 'Saturn') { g.beginPath(); g.ellipse(x, cy, r * 2.1, r * 0.45, -0.25, 0, C.TAU); g.strokeStyle = 'rgba(233,217,163,.6)'; g.lineWidth = Math.max(1, r * 0.28); g.stroke(); }
+      C.dot(g, x, cy, r, p[1]);
+      C.text(g, s.w > 600 ? p[0] : p[0].slice(0, 2), x, i % 2 ? s.h - 16 : 18, C.col.fg, 11, 'center');
+      C.line(g, x, i % 2 ? cy + r + 3 : 27, x, i % 2 ? s.h - 26 : cy - r - 3, C.col.grid);
+      x += r + gap;
+    });
+    C.text(g, 'Sun →', 4, cy, '#3a2a00', 11);
+  }
+});
+</script>
+</body></html>

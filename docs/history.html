@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From spheres to ellipses · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>From spheres to ellipses</h1>
+<p class="lead">For two thousand years the sky was a machine of perfect circles. Replacing it took careful naked-eye observation, one stubborn mathematician, a telescope and a theory of gravity.</p>
+
+<h2>What had to be explained</h2>
+<p>Watch the sky for a night and everything wheels together around a fixed point. Watch for a month and the Moon slides eastwards past the stars. Watch for a year and the Sun does the same, completing one lap along a tilted circle, the <strong>ecliptic</strong>. Watch Mars for two years and something odd happens: it drifts east, stops, goes west for some weeks, stops again, and resumes. These wandering lights gave us the word <em>planet</em>, from the Greek for wanderer. Any model of the heavens had to reproduce those loops.</p>
+
+<h2>The ancient answers</h2>
+<p>Babylonian astronomers kept diaries for centuries and predicted planetary and lunar events with arithmetic schemes, without needing a geometric picture. Greek astronomers wanted the geometry. <strong>Eudoxus</strong> nested rotating spheres. <strong>Aristarchus of Samos</strong> (3rd century BCE) proposed that the Earth circles the Sun; the idea was rejected for a sensible reason, namely that the stars showed no annual shift (parallax). They do, but by less than one arcsecond, far below what the eye can resolve. <strong>Eratosthenes</strong> measured the size of the Earth from shadows. <strong>Hipparchus</strong> discovered precession, and <strong>Ptolemy</strong>, around 150 CE, assembled the <em>Almagest</em>: the Earth near the centre, each planet riding a small circle (<strong>epicycle</strong>) whose centre rides a large one (<strong>deferent</strong>), with offsets called the eccentric and the equant to handle uneven speed. It worked well enough to be used for fourteen centuries.</p>
+
+<div class="sim" id="epi">A deferent and an epicycle. With the right radius and speed ratio the planet traces the retrograde loops seen from Earth. The same loops appear for free once the Earth is allowed to move (see <a href="planets.html">Watching the planets</a>).</div>
+
+<p>Astronomers working in Arabic and Persian, among them al-Battani, Ibn al-Haytham, al-Biruni, Nasir al-Din al-Tusi and Ibn al-Shatir, refined the measurements and criticised the equant. Some of their geometrical devices reappear in Copernicus. In India, Aryabhata (499 CE) wrote of a rotating Earth.</p>
+
+<h2>Copernicus moves the Earth</h2>
+<p>In <em>De revolutionibus</em> (printed in 1543, the year of his death) <strong>Nicolaus Copernicus</strong>, born in Toruń, put the Sun near the centre and set the Earth spinning daily and orbiting yearly. He still used circles, so his predictions were not much better than Ptolemy’s. What he gained was coherence: retrograde motion became a simple effect of overtaking, Mercury and Venus stayed near the Sun because their orbits are inside ours, and the relative sizes of all orbits could be computed.</p>
+
+<figure>
+<svg viewBox="0 0 720 300" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Geocentric and heliocentric arrangements side by side">
+ <g fill="none" stroke="#3a4a78">
+  <circle cx="180" cy="150" r="30"/><circle cx="180" cy="150" r="50"/><circle cx="180" cy="150" r="70"/><circle cx="180" cy="150" r="90"/><circle cx="180" cy="150" r="110"/><circle cx="180" cy="150" r="130"/>
+  <circle cx="540" cy="150" r="30"/><circle cx="540" cy="150" r="52"/><circle cx="540" cy="150" r="76"/><circle cx="540" cy="150" r="102"/><circle cx="540" cy="150" r="128"/>
+ </g>
+ <circle cx="180" cy="150" r="10" fill="#4f9dff"/>
+ <circle cx="210" cy="150" r="5" fill="#c9ccd6"/><text x="216" y="147" font-size="11">Moon</text>
+ <circle cx="180" cy="100" r="4" fill="#b9a99a"/><text x="187" y="100" font-size="11">Mercury</text>
+ <circle cx="111" cy="150" r="5" fill="#f2cd8a"/><text x="84" y="142" font-size="11">Venus</text>
+ <circle cx="180" cy="240" r="9" fill="#ffd44d"/><text x="194" y="244" font-size="11">Sun</text>
+ <circle cx="258" cy="72" r="5" fill="#e8734a"/><text x="266" y="72" font-size="11">Mars …</text>
+ <circle cx="540" cy="150" r="11" fill="#ffd44d"/>
+ <circle cx="570" cy="150" r="4" fill="#b9a99a"/><circle cx="540" cy="98" r="5" fill="#f2cd8a"/>
+ <circle cx="464" cy="150" r="6" fill="#4f9dff"/><circle cx="452" cy="142" r="3" fill="#c9ccd6"/><text x="452" y="170" font-size="11">Earth + Moon</text>
+ <circle cx="540" cy="252" r="5" fill="#e8734a"/><circle cx="630" cy="59" r="7" fill="#d8b48c"/>
+ <text x="180" y="292" text-anchor="middle">Ptolemy: Earth at the centre</text>
+ <text x="540" y="292" text-anchor="middle">Copernicus: Sun at the centre</text>
+</svg>
+<figcaption>Schematic only: spacing is not to scale, and Ptolemy’s epicycles are left out.</figcaption>
+</figure>
+
+<h2>Tycho, Kepler, Galileo</h2>
+<p><strong>Tycho Brahe</strong> built the finest pre-telescopic instruments and logged planetary positions for two decades to about one arcminute. His assistant <strong>Johannes Kepler</strong> inherited the Mars data. A circular model came within 8 arcminutes, about a quarter of the Moon’s width, and Kepler refused to accept the discrepancy because he trusted Tycho. After years of calculation he found that Mars moves on an <strong>ellipse</strong> with the Sun at one focus (published 1609), and later the harmonic law linking period and size (1619). See <a href="kepler.html">the next chapter</a>.</p>
+<p>In 1609–1610 <strong>Galileo Galilei</strong> turned a telescope upward: mountains on the Moon, four moons circling Jupiter (so not everything circles the Earth), and a full set of phases for Venus, impossible in Ptolemy’s arrangement.</p>
+
+<h2>Newton and after</h2>
+<p><strong>Isaac Newton</strong>’s <em>Principia</em> (1687) showed that one inverse-square force explains falling apples, the Moon’s orbit, Kepler’s laws, the tides and the flattening of the Earth. Gravity became a tool for discovery: <strong>Halley</strong> predicted a comet’s return for 1758; in 1846 <strong>Le Verrier</strong> and Adams located <strong>Neptune</strong> from its pull on Uranus. A tiny unexplained advance of Mercury’s perihelion, 43 arcseconds per century, was finally explained in 1915 by <strong>Einstein</strong>’s general relativity.</p>
+
+<h2>Timeline</h2>
+<table>
+<tr><th>When</th><th>Who</th><th>Step</th></tr>
+<tr><td>c. 240 BCE</td><td>Eratosthenes</td><td>Size of the Earth from the noon Sun at two places</td></tr>
+<tr><td>c. 130 BCE</td><td>Hipparchus</td><td>Precession of the equinoxes, star catalogue</td></tr>
+<tr><td>c. 150</td><td>Ptolemy</td><td><em>Almagest</em></td></tr>
+<tr><td>1543</td><td>Copernicus</td><td>Heliocentric model</td></tr>
+<tr><td>1582</td><td>Gregory XIII</td><td>Gregorian calendar reform</td></tr>
+<tr><td>1609, 1619</td><td>Kepler</td><td>Three laws of planetary motion</td></tr>
+<tr><td>1610</td><td>Galileo</td><td>Telescopic discoveries</td></tr>
+<tr><td>1687</td><td>Newton</td><td>Laws of motion and universal gravitation</td></tr>
+<tr><td>1729</td><td>Bradley</td><td>Aberration of starlight: direct evidence of the Earth’s motion</td></tr>
+<tr><td>1772</td><td>Lagrange</td><td>Special solutions of the three-body problem</td></tr>
+<tr><td>1838</td><td>Bessel</td><td>First stellar parallax</td></tr>
+<tr><td>1846</td><td>Le Verrier, Adams, Galle</td><td>Neptune predicted and found</td></tr>
+<tr><td>1851</td><td>Foucault</td><td>Pendulum shows the Earth’s rotation</td></tr>
+<tr><td>1903</td><td>Tsiolkovsky</td><td>Rocket equation published</td></tr>
+<tr><td>1915</td><td>Einstein</td><td>General relativity</td></tr>
+<tr><td>1957</td><td>Sputnik 1</td><td>First artificial satellite</td></tr>
+<tr><td>1969</td><td>Apollo 11</td><td>People on the Moon</td></tr>
+<tr><td>1977</td><td>Voyager 1 and 2</td><td>Grand tour with gravity assists</td></tr>
+</table>
+
+<h2>Proofs you can feel: Foucault’s pendulum</h2>
+<p>A long, heavy pendulum keeps swinging in nearly the same plane while the ground turns under it. At latitude <span class="m">\varphi</span> the plane appears to rotate once every</p>
+<div class="eq">T = \frac{23.93 \text{ h}}{\sin \varphi}</div>
+<p>which is one sidereal day at the poles, about 30 hours in Warsaw, 48 hours at 30°, and never at the equator. The rotation is clockwise in the northern hemisphere and anticlockwise in the southern.</p>
+<div class="sim" id="fou">A rose-shaped trace left by the bob. The turning rate is hugely sped up: one second of animation is one hour.</div>
+</main>
+<script>
+C.page('history');
+C.sim('epi', {
+  height: 400, animate: true,
+  controls: [
+    { id: 'r', label: 'Epicycle radius', min: 0.1, max: 0.8, step: 0.01, value: 0.45 },
+    { id: 'k', label: 'Epicycle turns per deferent turn', min: 2, max: 12, value: 5 }
+  ],
+  changed: s => { s.state.trail = []; s.t = 0; },
+  init: s => { s.state.trail = []; },
+  draw: s => {
+    const g = s.ctx, R = Math.min(s.w, s.h) * 0.46 / (1 + s.p.r), cx = s.w / 2, cy = s.h / 2;
+    const a = s.t * 0.45, ex = cx + R * Math.cos(a), ey = cy - R * Math.sin(a);
+    const r = R * s.p.r, b = a * s.p.k;
+    const px = ex + r * Math.cos(b), py = ey - r * Math.sin(b);
+    const tr = s.state.trail;
+    if (s.playing) tr.push([px - cx, py - cy]);
+    if (tr.length > 1200) tr.shift();
+    C.ring(g, cx, cy, R, C.col.grid, 1.5); C.ring(g, ex, ey, r, C.col.dim, 1, [4, 4]);
+    C.poly(g, tr.map(p => [p[0] + cx, p[1] + cy]), C.col.orange, 1.5);
+    C.line(g, cx, cy, ex, ey, C.col.grid); C.line(g, ex, ey, px, py, C.col.dim);
+    C.line(g, cx, cy, px, py, 'rgba(255,255,255,.25)', 1, [2, 4]);
+    C.dot(g, cx, cy, 8, C.col.earth); C.dot(g, ex, ey, 3, C.col.dim); C.dot(g, px, py, 6, C.col.orange);
+    C.text(g, 'Earth', cx + 11, cy + 10, C.col.dim); C.text(g, 'planet', px + 9, py - 6);
+  }
+});
+C.sim('fou', {
+  height: 340, animate: true,
+  controls: [{ id: 'lat', label: 'Latitude', min: -90, max: 90, value: 52, unit: '°' }],
+  changed: s => { s.t = 0; },
+  draw: s => {
+    const g = s.ctx, cx = s.w / 2, cy = s.h / 2, R = Math.min(s.w, s.h) * 0.42;
+    const rate = -15.04 * Math.sin(s.p.lat * C.D);   // degrees of the swing plane per hour
+    C.ring(g, cx, cy, R, C.col.grid, 2);
+    for (let h = 0; h < 24; h++) { const a = h / 24 * C.TAU; C.dot(g, cx + R * Math.cos(a), cy + R * Math.sin(a), 2.5, C.col.dim); }
+    const pts = [], T = s.t;
+    for (let t = Math.max(0, T - 9); t <= T; t += 0.02) {
+      const th = -rate * t * C.D, x = R * 0.95 * Math.cos(t * 6);
+      pts.push([cx + x * Math.cos(th), cy + x * Math.sin(th)]);
+    }
+    C.poly(g, pts, C.col.blue, 1);
+    const last = pts[pts.length - 1];
+    if (last) C.dot(g, last[0], last[1], 9, C.col.sun);
+    const per = Math.abs(rate) < 0.01 ? 'never' : C.fmt(360 / Math.abs(rate), 1) + ' h';
+    C.text(g, 'Full turn of the swing plane: ' + per, 12, 18, C.col.fg, 13);
+    C.text(g, 'Elapsed: ' + C.fmt(T % 1000, 0) + ' h', 12, 36, C.col.dim, 12);
+  }
+});
+</script>
+</body></html>

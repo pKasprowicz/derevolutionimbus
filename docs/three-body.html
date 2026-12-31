@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three bodies and beyond · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Three bodies and beyond</h1>
+<p class="lead">Add a third body and the tidy formulas disappear. What replaces them is richer: balance points, orbits around empty space, resonances and chaos.</p>
+
+<h2>The restricted three-body problem</h2>
+<p>Two heavy bodies circle each other; a third, too light to disturb them, moves in their combined field. Use a frame rotating with the pair, so that both stand still. The price is two extra terms, the centrifugal and Coriolis accelerations:</p>
+<div class="eq">\ddot x - 2\dot y = \frac{\partial U}{\partial x} \qquad \ddot y + 2\dot x = \frac{\partial U}{\partial y}</div>
+<div class="eq">U = \frac{x^2+y^2}{2} + \frac{1-\mu}{r_1} + \frac{\mu}{r_2}</div>
+<p>Here <span class="m">\mu</span> is the smaller body’s share of the total mass, and units are chosen so that separation and angular speed are 1. One quantity is conserved, the <strong>Jacobi constant</strong> <span class="m">C = 2U - v^2</span>. It fences off regions: a particle with a given <span class="m">C</span> cannot enter places where <span class="m">2U &lt; C</span>.</p>
+
+<h2>Lagrange points</h2>
+<p>There are five places where gravity and the rotation cancel. L1, L2 and L3 lie on the line through the two bodies; L4 and L5 make equilateral triangles with them.</p>
+<div class="sim" id="lag">Contours of the effective potential, the five points, and a test particle. Click anywhere to release a particle at rest in the rotating frame. The dark regions are forbidden to it.</div>
+<table>
+<tr><th>Point (Sun–Earth)</th><th>Distance from Earth</th><th>Stability</th><th>Used by</th></tr>
+<tr><td>L1</td><td>1.5 million km sunward</td><td>unstable</td><td>Solar observatories such as SOHO, DSCOVR</td></tr>
+<tr><td>L2</td><td>1.5 million km away from the Sun</td><td>unstable</td><td>James Webb, Gaia, Planck, Euclid</td></tr>
+<tr><td>L3</td><td>opposite side of the Sun</td><td>unstable</td><td>none</td></tr>
+<tr><td>L4, L5</td><td>60° ahead and behind on the orbit</td><td>stable if the mass ratio exceeds about 25</td><td>Dust, a few asteroids; Jupiter holds thousands of “Trojans”</td></tr>
+</table>
+<p>Spacecraft do not sit exactly on L1 or L2 but fly large <strong>halo</strong> or Lissajous orbits around them, needing only small regular corrections.</p>
+<p>For a small secondary, L1 and L2 lie at almost the same distance from it, the Hill radius given below.</p>
+
+<h2>The Hill sphere</h2>
+<div class="eq">r_H \approx a \left(\frac{m}{3M}\right)^{1/3}</div>
+<p>Inside this radius a planet can hold a moon against the Sun’s tide. For the Earth it is 1.5 million km (the Moon is at 0.38); for Neptune, 116 million km.</p>
+
+<h2>The Roche limit: when tides tear</h2>
+<div class="eq">d \approx 2.44 R \left(\frac{\rho_M}{\rho_m}\right)^{1/3}</div>
+<p>A fluid body held together by its own gravity is pulled apart if it comes closer than this. Saturn’s rings lie inside its Roche limit. Comet Shoemaker–Levy 9 was broken up by Jupiter before hitting it in 1994. Solid satellites held by material strength can survive inside, as artificial ones do.</p>
+<div class="sim" id="roche">A rubble pile on a circular orbit around a planet. Lower the orbit inside the dashed line and watch it shear into a ring.</div>
+
+<h2>Resonances</h2>
+<p>When periods are in a simple ratio, small tugs repeat in the same place and add up.</p>
+<ul>
+<li>Io, Europa and Ganymede are locked in a 4:2:1 chain, which keeps Io’s orbit eccentric and its volcanoes active.</li>
+<li>Pluto completes 2 orbits for Neptune’s 3 and so never meets it.</li>
+<li>The asteroid belt has <strong>Kirkwood gaps</strong> where periods would be 1/3, 2/5, 3/7 or 1/2 of Jupiter’s.</li>
+<li>Venus completes very nearly 13 orbits in 8 Earth years, so its appearances repeat.</li>
+<li><strong>Spin–orbit resonance</strong>: the Moon turns once per orbit; Mercury turns three times per two orbits.</li>
+</ul>
+<div class="sim" id="res">Two planets with periods in a chosen ratio. A line is drawn between them at regular instants; a resonance produces a closed, symmetric figure.</div>
+
+<h2>Chaos</h2>
+<p>Poincaré showed around 1890 that the three-body problem generally has no closed solution and can be exquisitely sensitive to its starting conditions. The planets themselves are chaotic over millions of years: positions cannot be predicted beyond about 50 to 100 million years, although the system’s overall architecture stays stable for far longer in most simulations.</p>
+<div class="sim" id="chaos">Two identical triple systems, except that in the second one body starts a hair’s breadth away. Watch the two trajectories part company.</div>
+
+<h2>Perturbations at work</h2>
+<ul>
+<li>The Moon’s orbit is strongly disturbed by the Sun: its line of nodes turns backward once in 18.6 years, its line of apsides forward once in 8.85 years.</li>
+<li>The <strong>Kozai–Lidov</strong> mechanism trades inclination for eccentricity under a distant companion.</li>
+<li>Sunlight itself matters for small bodies: the <strong>Yarkovsky effect</strong>, recoil from re-radiated heat, slowly moves asteroids.</li>
+</ul>
+</main>
+<script>
+C.page('three-body');
+function lagrangePoints(mu) {
+  const fx = x => x - (1 - mu) * (x + mu) / Math.abs(x + mu) ** 3 - mu * (x - 1 + mu) / Math.abs(x - 1 + mu) ** 3;
+  const root = (a, b) => { for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (fx(a) * fx(m) <= 0) b = m; else a = m; } return (a + b) / 2; };
+  return [[root(-mu + 1e-4, 1 - mu - 1e-4), 0], [root(1 - mu + 1e-4, 2), 0], [root(-2, -mu - 1e-4), 0], [0.5 - mu, Math.sqrt(3) / 2], [0.5 - mu, -Math.sqrt(3) / 2]];
+}
+C.sim('lag', {
+  height: 500, animate: true,
+  controls: [{ id: 'mu', label: 'Mass share of small body μ', min: 0.001, max: 0.2, step: 0.001, value: 0.012 }],
+  changed: s => { s.state.bg = null; s.state.release(s, 0.5 - s.p.mu + 0.03, Math.sqrt(3) / 2); },
+  init: s => {
+    s.state.release = (s, x, y) => { const mu = s.p.mu; s.state.q = [x, y, 0, 0]; s.state.tr = []; s.state.C = x * x + y * y + 2 * (1 - mu) / Math.hypot(x + mu, y) + 2 * mu / Math.hypot(x - 1 + mu, y); };
+    s.state.release(s, 0.5 - s.p.mu + 0.03, Math.sqrt(3) / 2);
+  },
+  click: (s, px, py) => { const k = Math.min(s.w, s.h) / 3.2; s.state.release(s, (px - s.w / 2) / k, (s.h / 2 - py) / k); s.state.bg = null; },
+  draw: s => {
+    const g = s.ctx, mu = s.p.mu, st = s.state, k = Math.min(s.w, s.h) / 3.2, X = x => s.w / 2 + x * k, Y = y => s.h / 2 - y * k;
+    const W = (x, y) => x * x + y * y + 2 * (1 - mu) / Math.hypot(x + mu, y) + 2 * mu / Math.hypot(x - 1 + mu, y);
+    const L = lagrangePoints(mu);
+    const key = s.w + 'x' + s.h + mu + st.C;
+    if (!st.bg || st.key !== key) {
+      const bg = st.bg || document.createElement('canvas'); const step = 2;
+      bg.width = Math.ceil(s.w / step); bg.height = Math.ceil(s.h / step);
+      const c = bg.getContext('2d'), img = c.createImageData(bg.width, bg.height);
+      const base = W(...L[3]);
+      for (let j = 0; j < bg.height; j++) for (let i = 0; i < bg.width; i++) {
+        const x = (i * step - s.w / 2) / k, y = (s.h / 2 - j * step) / k, w = W(x, y);
+        const v = Math.log(1 + (w - base) * 6), band = Math.floor(v * 7);
+        const q = (j * bg.width + i) * 4, forbidden = w < st.C;
+        img.data[q] = forbidden ? 5 : 20 + (band % 2) * 12 + v * 25; img.data[q + 1] = forbidden ? 6 : 28 + (band % 2) * 14 + v * 20;
+        img.data[q + 2] = forbidden ? 12 : 58 + (band % 2) * 22; img.data[q + 3] = 255;
+      }
+      c.putImageData(img, 0, 0); st.bg = bg; st.key = key;
+    }
+    g.drawImage(st.bg, 0, 0, s.w, s.h);
+    if (s.playing) {
+      const f = q => {
+        const [x, y, u, v] = q, r1 = Math.hypot(x + mu, y) ** 3, r2 = Math.hypot(x - 1 + mu, y) ** 3;
+        return [u, v, 2 * v + x - (1 - mu) * (x + mu) / r1 - mu * (x - 1 + mu) / r2, -2 * u + y - (1 - mu) * y / r1 - mu * y / r2];
+      };
+      for (let n = 0; n < 240; n++) {
+        const near = Math.min(Math.hypot(st.q[0] + mu, st.q[1]), Math.hypot(st.q[0] - 1 + mu, st.q[1]));
+        if (near < 0.015) break;
+        const h = Math.min(0.0025, near * near * 0.05);
+        const k1 = f(st.q), k2 = f(st.q.map((v, i) => v + k1[i] * h / 2)), k3 = f(st.q.map((v, i) => v + k2[i] * h / 2)), k4 = f(st.q.map((v, i) => v + k3[i] * h));
+        st.q = st.q.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+        if (n % 8 === 0) st.tr.push([st.q[0], st.q[1]]);
+      }
+      while (st.tr.length > 1800) st.tr.shift();
+    }
+    C.poly(g, st.tr.map(p => [X(p[0]), Y(p[1])]), C.col.green, 1.3);
+    C.sunGlow(g, X(-mu), Y(0), 8); C.dot(g, X(1 - mu), Y(0), 6, C.col.earth);
+    L.forEach((p, i) => { C.line(g, X(p[0]) - 4, Y(p[1]), X(p[0]) + 4, Y(p[1]), C.col.sun, 2); C.line(g, X(p[0]), Y(p[1]) - 4, X(p[0]), Y(p[1]) + 4, C.col.sun, 2); C.text(g, 'L' + (i + 1), X(p[0]) + 7, Y(p[1]) - 9, C.col.sun, 13); });
+    C.dot(g, X(st.q[0]), Y(st.q[1]), 4.5, C.col.fg);
+    s.out('Jacobi constant of the particle C = ' + st.C.toFixed(4) + ' · L4/L5 are ' + (mu < 0.03852 ? '<b>stable</b>' : '<b>unstable</b>') + ' for this μ (limit 0.0385)');
+  }
+});
+C.sim('roche', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'd', label: 'Orbit radius', min: 1.4, max: 4, step: 0.05, value: 3.2, unit: ' R' },
+    { id: 'reset', type: 'button', label: 'Reassemble', onClick: s => s.state.make(s) }
+  ],
+  changed: s => s.state.make(s),
+  init: s => {
+    s.state.make = s => {
+      const d = s.p.d, v = Math.sqrt(1000 / d), parts = [];
+      let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 160; i++) { const a = rnd() * C.TAU, r = Math.sqrt(rnd()) * 0.16; const x = d + r * Math.cos(a), y = r * Math.sin(a); const om = v / d; parts.push([x, y, -om * y, om * x]); }
+      s.state.parts = parts;
+    };
+    s.state.make(s);
+  },
+  draw: s => {
+    const g = s.ctx, P = s.state.parts, limit = 2.45, mc = 1000 * 2 * (0.16 / limit) ** 3;
+    if (s.playing) {
+      const steps = 30, dt = s.dt * 0.12 / steps;
+      for (let n = 0; n < steps; n++) {
+        let mx = 0, my = 0; for (const p of P) { mx += p[0]; my += p[1]; } mx /= P.length; my /= P.length;
+        const near = P.reduce((t, p) => t + (Math.hypot(p[0] - mx, p[1] - my) < 0.25 ? 1 : 0), 0) / P.length;
+        for (const p of P) {
+          const r = Math.hypot(p[0], p[1]); let ax = -1000 * p[0] / r ** 3, ay = -1000 * p[1] / r ** 3;
+          const dx = mx - p[0], dy = my - p[1], q = Math.hypot(dx, dy), f = mc * near / Math.max(q, 0.16) ** 3;
+          ax += f * dx; ay += f * dy;
+          p[2] += ax * dt; p[3] += ay * dt; p[0] += p[2] * dt; p[1] += p[3] * dt;
+        }
+      }
+    }
+    const k = Math.min(s.w, s.h) / 9, cx = s.w / 2, cy = s.h / 2;
+    C.stars(g, s.w, s.h, 80, 11);
+    C.dot(g, cx, cy, k, '#d9b87f'); C.ring(g, cx, cy, limit * k, C.col.red, 1.5, [6, 5]);
+    C.text(g, 'Roche limit', cx, cy - limit * k - 10, C.col.red, 12, 'center');
+    for (const p of P) C.dot(g, cx + p[0] * k, cy - p[1] * k, 2, '#cfd8ee');
+    s.out(s.p.d > limit ? 'Outside the limit: self-gravity can hold the pile together.' : 'Inside the limit: the tide wins.');
+  }
+});
+C.sim('res', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'r', label: 'Period ratio', type: 'select', options: [['13:8', 'Earth : Venus ≈ 13 : 8'], ['2:1', '2 : 1'], ['3:2', '3 : 2 (Pluto : Neptune)'], ['5:2', '5 : 2 (Saturn ≈ Jupiter)'], ['4:1', '4 : 1'], ['1.618:1', 'golden ratio (never closes)']] }
+  ],
+  changed: s => { s.t = 0; },
+  draw: s => {
+    const g = s.ctx, [p, q] = s.p.r.split(':').map(Number), ratio = p / q;
+    const R2 = Math.min(s.w, s.h) * 0.44, R1 = R2 * Math.pow(1 / ratio, 2 / 3), cx = s.w / 2, cy = s.h / 2;
+    const pos = (R, a) => [cx + R * Math.cos(a), cy - R * Math.sin(a)];
+    C.ring(g, cx, cy, R1, C.col.grid); C.ring(g, cx, cy, R2, C.col.grid);
+    const n = Math.min(700, Math.floor(s.t * 45));
+    for (let i = 0; i < n; i++) { const t = i * 0.09 * (p > 6 ? 1.6 : 1); const a = pos(R1, t * ratio), b = pos(R2, t); C.line(g, a[0], a[1], b[0], b[1], 'rgba(130,180,255,.22)'); }
+    const t = n * 0.09 * (p > 6 ? 1.6 : 1), a = pos(R1, t * ratio), b = pos(R2, t);
+    C.sunGlow(g, cx, cy, 5); C.line(g, a[0], a[1], b[0], b[1], C.col.fg);
+    C.dot(g, a[0], a[1], 5, C.col.orange); C.dot(g, b[0], b[1], 5, C.col.blue);
+    s.out('Outer planet orbits: ' + (t / C.TAU).toFixed(1) + ' · inner: ' + (t * ratio / C.TAU).toFixed(1));
+  }
+});
+C.sim('chaos', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'eps', label: 'Initial offset 10^', min: -9, max: -1, value: -4 },
+    { id: 'go', type: 'button', label: 'Restart', onClick: s => s.state.load(s) }
+  ],
+  changed: s => s.state.load(s),
+  init: s => {
+    s.state.load = s => {
+      const make = d => [[-1 + d, 0, 0.15, -0.3, 1], [1, 0, 0.1, 0.35, 1], [0, 0.8, -0.25, -0.05, 1]];
+      s.state.A = make(0); s.state.B = make(10 ** s.p.eps); s.state.ta = []; s.state.tb = []; s.state.time = 0;
+    };
+    s.state.load(s);
+  },
+  draw: s => {
+    const g = s.ctx, st = s.state;
+    const step = (b, dt) => {
+      const acc = () => b.map(p => { let x = 0, y = 0; for (const q of b) if (q !== p) { const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.pow(dx * dx + dy * dy + 0.004, 1.5); x += q[4] * dx / d; y += q[4] * dy / d; } return [x, y]; });
+      const a = acc();
+      b.forEach((p, i) => { p[2] += a[i][0] * dt / 2; p[3] += a[i][1] * dt / 2; p[0] += p[2] * dt; p[1] += p[3] * dt; });
+      const c = acc();
+      b.forEach((p, i) => { p[2] += c[i][0] * dt / 2; p[3] += c[i][1] * dt / 2; });
+    };
+    if (s.playing && st.time < 60) {
+      for (let n = 0; n < 300; n++) { step(st.A, s.dt * 1.2 / 300); step(st.B, s.dt * 1.2 / 300); }
+      st.time += s.dt * 1.2;
+      st.ta.push([st.A[0][0], st.A[0][1]]); st.tb.push([st.B[0][0], st.B[0][1]]);
+      if (st.ta.length > 500) { st.ta.shift(); st.tb.shift(); }
+    }
+    const k = Math.min(s.w, s.h) / 5, X = p => [s.w / 2 + p[0] * k, s.h / 2 - p[1] * k];
+    C.poly(g, st.ta.map(X), C.col.blue, 1.5); C.poly(g, st.tb.map(X), C.col.orange, 1.5);
+    st.A.forEach(p => { const q = X(p); C.dot(g, q[0], q[1], 7, C.col.blue); });
+    st.B.forEach(p => { const q = X(p); C.ring(g, q[0], q[1], 9, C.col.orange, 2); });
+    const d = Math.hypot(st.A[0][0] - st.B[0][0], st.A[0][1] - st.B[0][1]);
+    s.out('Time ' + st.time.toFixed(1) + ' · separation of the twin trajectories: ' + d.toExponential(2));
+  }
+});
+</script>
+</body></html>

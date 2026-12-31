@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kepler and the ellipse · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Kepler and the ellipse</h1>
+<p class="lead">Three short laws describe how any small body moves around a large one. They were found from data, decades before anyone knew why they are true.</p>
+
+<h2>The ellipse in one picture</h2>
+<p>An ellipse is the set of points whose distances to two fixed points, the <strong>foci</strong>, add up to a constant <span class="m">2a</span>. Push two pins into a board, loop a string round them, pull it taut with a pencil and go round: that is an ellipse. Its size is the <strong>semi-major axis</strong> <span class="m">a</span>; its shape is the <strong>eccentricity</strong> <span class="m">e</span>, from 0 (a circle) to just under 1 (a very long, thin oval).</p>
+<div class="eq">r = \frac{a(1-e^2)}{1 + e \cos \nu} \qquad b = a\sqrt{1-e^2} \qquad r_{p} = a(1-e) \qquad r_{a} = a(1+e)</div>
+<div class="sim" id="ell">Drag the eccentricity and watch the foci separate. The two coloured strings always add up to 2a. Note how round the ellipse still looks at e = 0.2: planetary orbits are nearly circles with the Sun visibly off-centre.</div>
+
+<table>
+<tr><th>Name</th><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>Periapsis (perihelion, perigee)</td><td><span class="m">r_p</span></td><td>Closest point to the central body</td></tr>
+<tr><td>Apoapsis (aphelion, apogee)</td><td><span class="m">r_a</span></td><td>Farthest point</td></tr>
+<tr><td>Semi-major axis</td><td><span class="m">a</span></td><td>Half the long diameter; sets the period and the energy</td></tr>
+<tr><td>Semi-minor axis</td><td><span class="m">b</span></td><td>Half the short diameter</td></tr>
+<tr><td>Semi-latus rectum</td><td><span class="m">p = a(1-e^2)</span></td><td>Distance at 90° from periapsis</td></tr>
+<tr><td>Linear eccentricity</td><td><span class="m">c = ae</span></td><td>Centre to focus</td></tr>
+</table>
+
+<h2>First law: orbits are ellipses</h2>
+<p><em>Each planet moves on an ellipse with the Sun at one focus.</em> Nothing sits at the other focus. The Earth’s eccentricity is 0.0167: perihelion (early January) is 147.1 million km and aphelion (early July) 152.1 million km. Mercury (0.206) and Mars (0.093) are clearly lopsided; Halley’s comet (0.967) is extremely so.</p>
+
+<h2>Second law: equal areas in equal times</h2>
+<p><em>The line from the Sun to the planet sweeps out equal areas in equal times.</em> So a body is fast when close and slow when far. In modern language it is conservation of angular momentum, since a force directed at the centre cannot change it:</p>
+<div class="eq">h = r^2 \dot{\nu} = \sqrt{\mu p} = \text{constant} \qquad \frac{dA}{dt} = \frac{h}{2}</div>
+<div class="sim" id="areas">Each coloured wedge covers the same slice of time. They differ wildly in shape and have identical areas. The arrow is the velocity.</div>
+
+<h2>Third law: the harmony of periods</h2>
+<p><em>The square of the period is proportional to the cube of the semi-major axis.</em></p>
+<div class="eq">T = 2\pi \sqrt{\frac{a^3}{\mu}} \qquad \mu = G(M+m)</div>
+<p>In years and astronomical units around the Sun this collapses to <span class="m">T^2 = a^3</span>. A body 4 au out takes 8 years. The same law, with a different <span class="m">\mu</span>, governs satellites around the Earth and moons around Jupiter, and is how astronomers weigh stars, planets and black holes.</p>
+<div class="sim" id="third">On logarithmic axes the law is a straight line of slope 3/2. Slide the marker to try other distances.</div>
+
+<h2>Where is the body at time t? Kepler’s equation</h2>
+<p>The laws give the shape and the pace, but not directly the position at a given moment. Three angles do the bookkeeping:</p>
+<ul>
+<li><strong>Mean anomaly</strong> <span class="m">M</span> grows uniformly, like a clock hand: <span class="m">M = n(t - t_p)</span> with <span class="m">n = 2\pi / T</span>.</li>
+<li><strong>Eccentric anomaly</strong> <span class="m">E</span> is measured at the centre, to a point projected onto the circle of radius <span class="m">a</span>.</li>
+<li><strong>True anomaly</strong> <span class="m">\nu</span> is the real angle at the focus, from periapsis.</li>
+</ul>
+<div class="eq">M = E - e \sin E</div>
+<div class="eq">\tan \frac{\nu}{2} = \sqrt{\frac{1+e}{1-e}} \tan \frac{E}{2} \qquad r = a(1 - e \cos E)</div>
+<p>The first equation cannot be solved for <span class="m">E</span> with elementary functions. It has attracted a huge number of methods; the usual one is Newton’s iteration, which converges in a handful of steps:</p>
+<div class="eq">E_{k+1} = E_k - \frac{E_k - e \sin E_k - M}{1 - e \cos E_k}</div>
+<div class="sim" id="anom">The three anomalies side by side. The white dot is the real body, the grey one rides the auxiliary circle, and the yellow ray turns uniformly (mean anomaly). The table of iterations shows Newton’s method at work for the current instant.</div>
+
+<h3>Worked example</h3>
+<p>Halley’s comet has <span class="m">a = 17.83</span> au, <span class="m">e = 0.967</span>. Its period is <span class="m">17.83^{1.5} \approx 75</span> years. Perihelion distance is <span class="m">a(1-e) \approx 0.59</span> au, aphelion about 35 au, beyond Neptune. Because of the second law it spends most of its life crawling through the outer part: the last perihelion was in February 1986, the aphelion in December 2023, and the next perihelion is due in mid-2061.</p>
+</main>
+<script>
+C.page('kepler');
+function ellipseGeom(s, e, margin) {
+  const a = Math.min((s.w - (margin || 80)) / 2, (s.h - 50) / 2 / Math.sqrt(1 - e * e));
+  return { a, b: a * Math.sqrt(1 - e * e), cx: s.w / 2, cy: s.h / 2 };
+}
+function drawEllipse(g, q, color) { g.beginPath(); g.ellipse(q.cx, q.cy, q.a, q.b, 0, 0, C.TAU); g.strokeStyle = color; g.lineWidth = 2; g.stroke(); }
+C.sim('ell', {
+  height: 380, animate: true,
+  controls: [{ id: 'e', label: 'Eccentricity e', min: 0, max: 0.97, step: 0.001, value: 0.6 }],
+  draw: s => {
+    const g = s.ctx, e = s.p.e, q = ellipseGeom(s, e), t = s.t * 0.7;
+    const F1 = q.cx + q.a * e, F2 = q.cx - q.a * e, x = q.cx + q.a * Math.cos(t), y = q.cy - q.b * Math.sin(t);
+    drawEllipse(g, q, C.col.fg);
+    C.line(g, q.cx - q.a, q.cy, q.cx + q.a, q.cy, C.col.grid, 1, [4, 4]);
+    C.line(g, q.cx, q.cy - q.b, q.cx, q.cy + q.b, C.col.grid, 1, [4, 4]);
+    C.line(g, F1, q.cy, x, y, C.col.orange, 2); C.line(g, F2, q.cy, x, y, C.col.blue, 2);
+    C.sunGlow(g, F1, q.cy, 7); C.dot(g, F2, q.cy, 4, C.col.dim); C.dot(g, q.cx, q.cy, 2, C.col.dim); C.dot(g, x, y, 6, C.col.green);
+    C.text(g, 'periapsis', q.cx + q.a + 4, q.cy - 9, C.col.dim, 11, 'center');
+    C.text(g, 'apoapsis', q.cx - q.a - 4, q.cy - 9, C.col.dim, 11, 'center');
+    const r1 = Math.hypot(x - F1, y - q.cy) / q.a, r2 = Math.hypot(x - F2, y - q.cy) / q.a;
+    s.out('<span style="color:' + C.col.orange + '">r₁ = ' + r1.toFixed(3) + ' a</span> + <span style="color:' + C.col.blue + '">r₂ = ' + r2.toFixed(3) + ' a</span> = ' + (r1 + r2).toFixed(3) + ' a &nbsp;·&nbsp; b/a = ' + Math.sqrt(1 - e * e).toFixed(3));
+  }
+});
+C.sim('areas', {
+  height: 400, animate: true,
+  controls: [
+    { id: 'e', label: 'Eccentricity', min: 0, max: 0.9, step: 0.01, value: 0.6 },
+    { id: 'n', label: 'Wedges', min: 4, max: 16, value: 8 }
+  ],
+  draw: s => {
+    const g = s.ctx, e = s.p.e, n = s.p.n, q = ellipseGeom(s, e);
+    const fx = q.cx + q.a * e, fy = q.cy;
+    const pos = M => { const E = A.solveKepler(M, e); return [q.cx + q.a * Math.cos(E), q.cy - q.b * Math.sin(E)]; };
+    const M = C.mod(s.t * 0.6, C.TAU), cur = Math.floor(M / C.TAU * n);
+    for (let k = 0; k < n; k++) {
+      const pts = [[fx, fy]];
+      for (let j = 0; j <= 30; j++) pts.push(pos((k + j / 30) / n * C.TAU));
+      C.poly(g, pts, null, 0, true, 'hsla(' + (k * 360 / n) + ',70%,60%,' + (k === cur ? 0.75 : 0.28) + ')');
+    }
+    drawEllipse(g, q, C.col.fg);
+    const p = pos(M), p2 = pos(M + 0.001);
+    const r = Math.hypot(p[0] - fx, p[1] - fy) / q.a, v = Math.sqrt(2 / r - 1);
+    const dx = p2[0] - p[0], dy = p2[1] - p[1], L = Math.hypot(dx, dy) || 1;
+    C.sunGlow(g, fx, fy, 7);
+    C.arrow(g, p[0], p[1], p[0] + dx / L * v * 32, p[1] + dy / L * v * 32, C.col.green);
+    C.dot(g, p[0], p[1], 6, C.col.fg);
+    s.out('Distance ' + r.toFixed(2) + ' a · speed ' + v.toFixed(2) + ' × circular speed · each wedge = ' + (100 / n).toFixed(1) + '% of the area and of the period');
+  }
+});
+C.sim('third', {
+  height: 380,
+  controls: [{ id: 'a', label: 'log₁₀ a (au)', min: -0.5, max: 2, step: 0.01, value: 0.6, fmt: v => C.fmt(10 ** v, 2) + ' au' }],
+  draw: s => {
+    const g = s.ctx, a = 10 ** s.p.a, T = a ** 1.5;
+    const line = []; for (let x = -0.5; x <= 2; x += 0.05) line.push([10 ** x, 10 ** (1.5 * x)]);
+    const P = C.plot(g, { x: 62, y: 24, w: s.w - 82, h: s.h - 72, xmin: 0.3, xmax: 100, ymin: 0.1, ymax: 1000, logx: true, logy: true, xlabel: 'semi-major axis a (au)', ylabel: 'period T (years)', series: [{ pts: line, color: C.col.dim, width: 1.5 }] });
+    const data = [['Mercury', .387, .241], ['Venus', .723, .615], ['Earth', 1, 1], ['Mars', 1.524, 1.881], ['Ceres', 2.77, 4.6], ['Jupiter', 5.2, 11.86], ['Saturn', 9.54, 29.45], ['Uranus', 19.19, 84.0], ['Neptune', 30.07, 164.8], ['Pluto', 39.5, 248]];
+    data.forEach((d, i) => { C.dot(g, P.X(d[1]), P.Y(d[2]), 4.5, C.col.orange); if (s.w > 560 || i % 2 === 0) C.text(g, d[0], P.X(d[1]) + 7, P.Y(d[2]) + 8, C.col.fg, 11); });
+    C.dot(g, P.X(a), P.Y(T), 7, C.col.green);
+    s.out('At a = ' + C.fmt(a, 2) + ' au the period is <b>' + (T < 2 ? C.fmt(T * 365.25, 0) + ' days' : C.fmt(T, 1) + ' years') + '</b> and the mean orbital speed ' + C.fmt(29.78 / Math.sqrt(a), 1) + ' km/s.');
+  }
+});
+C.sim('anom', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'e', label: 'Eccentricity', min: 0, max: 0.95, step: 0.01, value: 0.55 },
+    { id: 'spd', label: 'Speed', min: 0.1, max: 1.5, step: 0.05, value: 0.5 }
+  ],
+  init: s => { s.state.M = 1; },
+  draw: s => {
+    const g = s.ctx, e = s.p.e, st = s.state;
+    st.M = C.mod(st.M + s.dt * s.p.spd, C.TAU);
+    const a = Math.min(s.w / 2 - 40, s.h / 2 - 25), b = a * Math.sqrt(1 - e * e), cx = s.w / 2, cy = s.h / 2, fx = cx + a * e;
+    const E = A.solveKepler(st.M, e), nu = A.trueFromE(E, e);
+    C.ring(g, cx, cy, a, C.col.grid, 1.5, [5, 5]);
+    drawEllipse(g, { cx, cy, a, b }, C.col.fg);
+    C.line(g, cx - a, cy, cx + a, cy, C.col.grid);
+    const P = [cx + a * Math.cos(E), cy - b * Math.sin(E)], Q = [P[0], cy - a * Math.sin(E)];
+    C.line(g, Q[0], Q[1], Q[0], cy, C.col.dim, 1, [3, 3]);
+    C.line(g, cx, cy, Q[0], Q[1], C.col.blue, 1.5);
+    C.line(g, fx, cy, P[0], P[1], C.col.green, 2);
+    C.line(g, fx, cy, fx + a * 0.6 * Math.cos(st.M), cy - a * 0.6 * Math.sin(st.M), C.col.sun, 2);
+    const arc = (x, r, ang, color, label) => {
+      const t = C.mod(ang, C.TAU);
+      g.beginPath(); g.arc(x, cy, r, 0, -t, true); g.strokeStyle = color; g.lineWidth = 2; g.stroke();
+      C.text(g, label, x + (r + 11) * Math.cos(t / 2), cy - (r + 11) * Math.sin(t / 2), color, 14, 'center');
+    };
+    arc(cx, 28, E, C.col.blue, 'E'); arc(fx, 46, nu, C.col.green, 'ν'); arc(fx, 66, st.M, C.col.sun, 'M');
+    C.sunGlow(g, fx, cy, 6); C.dot(g, Q[0], Q[1], 4, C.col.dim); C.dot(g, P[0], P[1], 6, C.col.fg);
+    let x = e < 0.8 ? st.M : Math.PI, rows = [];
+    for (let k = 0; k < 6; k++) {
+      rows.push('E' + k + ' = ' + (x / C.D).toFixed(6) + '°');
+      const d = (x - e * Math.sin(x) - st.M) / (1 - e * Math.cos(x));
+      if (Math.abs(d) < 1e-10) break;
+      x -= d;
+    }
+    s.out('<b>M = ' + (st.M / C.D).toFixed(1) + '°, E = ' + (C.mod(E, C.TAU) / C.D).toFixed(1) + '°, ν = ' + (C.mod(nu, C.TAU) / C.D).toFixed(1) + '°</b><br>Newton: ' + rows.join(' → '));
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satellites around Earth · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Satellites around Earth</h1>
+<p class="lead">The same ellipse serves very different jobs: photographing streets, broadcasting television, timing your navigation or watching the poles. The trick is choosing its size, tilt and shape.</p>
+
+<h2>The regimes</h2>
+<figure>
+<svg viewBox="0 0 720 330" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Orbit altitudes drawn to scale: low, medium and geostationary">
+ <g fill="none" stroke-width="2">
+  <circle cx="180" cy="165" r="25" stroke="#5fd39a" stroke-width="5" opacity=".7"/>
+  <circle cx="180" cy="165" r="96" stroke="#ffa04d"/>
+  <circle cx="180" cy="165" r="152" stroke="#c29bff"/>
+ </g>
+ <circle cx="180" cy="165" r="23" fill="#4f9dff"/>
+ <g transform="translate(390,70)">
+  <text fill="#5fd39a">● Low Earth orbit (LEO): 160–2,000 km</text>
+  <text y="22" font-size="12">Station, imaging, broadband constellations</text>
+  <text y="70" fill="#ffa04d">● Medium Earth orbit (MEO): e.g. 20,200 km</text>
+  <text y="92" font-size="12">GPS, Galileo, GLONASS, BeiDou</text>
+  <text y="140" fill="#c29bff">● Geostationary orbit (GEO): 35,786 km</text>
+  <text y="162" font-size="12">Weather and communication satellites</text>
+  <text y="210" font-size="12" fill="#8d98b5">Radii drawn to scale with the planet.</text>
+ </g>
+</svg>
+<figcaption>Most satellites hug the planet: at this scale the whole of LEO is a thin ring.</figcaption>
+</figure>
+<div class="sim" id="alt">Pick an altitude and read off the basic numbers.</div>
+
+<h2>Ground tracks</h2>
+<p>The point directly below a satellite draws a path on the rotating Earth. The orbit plane stays nearly fixed in space while the planet turns underneath, so each pass lands farther west. The track reaches latitudes up to the inclination (or its supplement).</p>
+<div class="sim" id="ground">Choose a preset or shape your own orbit. The shaded circle shows the area that can see the satellite above the horizon.</div>
+
+<h2>The Earth is not a sphere: J2</h2>
+<p>The spin flattens the Earth; the equatorial radius is 21 km larger than the polar one. The extra belt of mass tugs on orbits, described by the coefficient <span class="m">J_2 = 1.0826 \cdot 10^{-3}</span>. Over many orbits the plane swivels and the ellipse rotates within it:</p>
+<div class="eq">\dot\Omega = -\frac{3}{2} n J_2 \left(\frac{R}{p}\right)^2 \cos i \qquad \dot\omega = \frac{3}{4} n J_2 \left(\frac{R}{p}\right)^2 (5\cos^2 i - 1)</div>
+<div class="sim" id="j2">Precession rates against inclination for your altitude and eccentricity. Note the two magic places where curves cross zero or the Sun’s rate.</div>
+
+<h3>Sun-synchronous orbits</h3>
+<p>Choose <span class="m">i</span> so that <span class="m">\dot\Omega = +0.9856^\circ</span> per day, one turn per year, and the orbit plane keeps the same angle to the Sun. The satellite then crosses every latitude at the same local solar time, ideal for comparing images. It needs a slightly retrograde orbit, about 97–99° for altitudes of 500–900 km.</p>
+
+<h3>Frozen perigee: the critical inclination</h3>
+<p>At <span class="m">i = 63.4^\circ</span> (or 116.6°), <span class="m">5\cos^2 i = 1</span> and perigee stops rotating.</p>
+
+<h2>Special orbits</h2>
+<table>
+<tr><th>Orbit</th><th>Recipe</th><th>Why</th></tr>
+<tr><td>Geostationary</td><td>a = 42,164 km, e = 0, i = 0, period 23 h 56 min 4 s</td><td>Hangs over one point of the equator; fixed dishes. Invisible above about 81° latitude.</td></tr>
+<tr><td>Geosynchronous inclined</td><td>Same period, i &gt; 0</td><td>Draws a figure eight in the sky</td></tr>
+<tr><td>Molniya</td><td>12 h period, e ≈ 0.74, i = 63.4°, apogee over the north</td><td>Lingers for hours high over Russia or Canada, where GEO is poor</td></tr>
+<tr><td>Tundra</td><td>24 h period, inclined, eccentric</td><td>Similar service with two or three satellites</td></tr>
+<tr><td>Sun-synchronous</td><td>i ≈ 98°, 500–900 km</td><td>Constant lighting; dawn–dusk versions see almost permanent sunlight</td></tr>
+<tr><td>Graveyard</td><td>About 300 km above GEO</td><td>Retirement, to keep the busy belt clear</td></tr>
+</table>
+
+<h2>Station keeping, drag and debris</h2>
+<p>Below about 600 km the thin upper atmosphere steadily steals energy. The orbit shrinks and, paradoxically, the satellite <em>speeds up</em>. Drag depends strongly on solar activity. The station is reboosted regularly; objects at 300 km may last only weeks to months, at 800 km for centuries. That is why debris in higher LEO is a serious problem: one collision creates thousands of fragments, each able to cause further collisions (the <strong>Kessler syndrome</strong>).</p>
+<div class="eq">a_{drag} = -\frac{1}{2} \rho \frac{C_D A}{m} v^2</div>
+
+<h2>How satellite navigation works</h2>
+<p>Each navigation satellite broadcasts its orbit and the time of an on-board atomic clock. A receiver measures signal delays from at least four satellites and solves for three coordinates plus its own clock error. The clocks must be corrected for relativity: they run slow by about 7 μs per day because of speed and fast by about 45 μs because of weaker gravity, a net +38 μs per day, which uncorrected would grow into kilometres of error.</p>
+<h3>Seeing satellites yourself</h3>
+<p>Low satellites are visible an hour or two after dusk or before dawn: you are in darkness while they are still in sunlight. They move steadily, without blinking, and fade out as they enter the Earth’s shadow.</p>
+</main>
+<script>
+C.page('earth-orbits');
+const MU = 398600.4418, RE = 6378.137, J2 = 1.08262668e-3, WE = 7.2921159e-5;
+C.sim('alt', {
+  height: 330,
+  controls: [{ id: 'l', label: 'Altitude', min: 2.2, max: 5.59, step: 0.001, value: 2.62, fmt: v => C.fmt(10 ** v) + ' km' }],
+  draw: s => {
+    const g = s.ctx, h = 10 ** s.p.l, r = RE + h;
+    const v = Math.sqrt(MU / r), T = C.TAU * Math.sqrt(r ** 3 / MU) / 3600;
+    const per = [], vel = [];
+    for (let l = 2.2; l <= 5.6; l += 0.04) { const rr = RE + 10 ** l; per.push([10 ** l, C.TAU * Math.sqrt(rr ** 3 / MU) / 3600]); vel.push([10 ** l, Math.sqrt(MU / rr)]); }
+    const P = C.plot(g, { x: 52, y: 26, w: s.w - 72, h: s.h - 74, xmin: 160, xmax: 390000, ymin: 0.5, ymax: 800, logx: true, logy: true, xlabel: 'altitude (km)', series: [{ pts: per, color: C.col.blue, label: 'period (hours)' }, { pts: vel, color: C.col.orange, label: 'speed (km/s)' }] });
+    C.dot(g, P.X(h), P.Y(T), 5, C.col.blue); C.dot(g, P.X(h), P.Y(v), 5, C.col.orange);
+    const horizon = Math.acos(RE / r) / C.D;
+    s.out('Speed <b>' + v.toFixed(2) + ' km/s</b> · period <b>' + (T < 48 ? C.dur(T) : C.fmt(T / 24, 1) + ' days') + '</b> · ' + (24 / T).toFixed(2) + ' revolutions per day · gravity ' + (100 * (RE / r) ** 2).toFixed(1) + '% of surface · one satellite sees ' + (50 * (1 - Math.cos(horizon * C.D))).toFixed(1) + '% of the Earth');
+  }
+});
+C.sim('ground', {
+  height: 440, animate: true,
+  controls: [
+    { id: 'preset', label: 'Preset', type: 'select', options: [['iss', 'Space station'], ['sso', 'Sun-synchronous'], ['gps', 'Navigation (GPS-like)'], ['geo', 'Geostationary'], ['igso', 'Inclined geosynchronous'], ['mol', 'Molniya'], ['tun', 'Tundra']] },
+    { id: 'a', label: 'Semi-major axis', min: 6600, max: 45000, step: 10, value: 6790, unit: ' km' },
+    { id: 'e', label: 'e', min: 0, max: 0.75, step: 0.001, value: 0.001 },
+    { id: 'i', label: 'Inclination', min: 0, max: 180, step: 0.1, value: 51.6, unit: '°' },
+    { id: 'w', label: 'Arg. of perigee', min: 0, max: 360, value: 0, unit: '°' },
+    { id: 'spd', label: 'Speed', min: 1, max: 100, value: 15, unit: ' min/s' }
+  ],
+  changed: (s, id) => {
+    if (id === 'preset') {
+      const v = { iss: [6790, 0.001, 51.6, 0], sso: [7180, 0.001, 98.6, 0], gps: [26560, 0.001, 55, 0], geo: [42164, 0, 0, 0], igso: [42164, 0.001, 45, 0], mol: [26560, 0.74, 63.4, 270], tun: [42164, 0.27, 63.4, 270] }[s.p.preset];
+      ['a', 'e', 'i', 'w'].forEach((n, k) => s.set(n, v[k]));
+    }
+    if (id !== 'spd') s.state.T = 0;
+  },
+  init: s => { s.state.T = 0; },
+  draw: s => {
+    const g = s.ctx, { a, e, i, w } = s.p, n = Math.sqrt(MU / a ** 3);
+    s.state.T += s.dt * s.p.spd * 60;
+    const T = s.state.T, period = C.TAU / n;
+    const sub = t => {
+      const E = A.solveKepler(n * t, e);
+      const q = A.orient(a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E), i * C.D, 100 * C.D, w * C.D);
+      const r = Math.hypot(...q);
+      return { lat: Math.asin(q[2] / r) / C.D, lon: C.mod(Math.atan2(q[1], q[0]) / C.D - WE * t / C.D - 80 + 180, 360) - 180, r };
+    };
+    const mw = Math.min(s.w, s.h * 2), mh = mw / 2, x0 = (s.w - mw) / 2, y0 = (s.h - mh) / 2;
+    const X = lon => x0 + (lon + 180) / 360 * mw, Y = lat => y0 + (90 - lat) / 180 * mh;
+    g.drawImage(C.map(), x0, y0, mw, mh);
+    for (let l = -150; l < 180; l += 30) C.line(g, X(l), y0, X(l), y0 + mh, 'rgba(255,255,255,.1)');
+    for (let l = -60; l < 90; l += 30) C.line(g, x0, Y(l), x0 + mw, Y(l), 'rgba(255,255,255,.1)');
+    const span = Math.min(period * 3, 3 * 86400), from = Math.max(0, T - span * 0.66), to = from + span;
+    const draw = (t1, t2, col, width) => {
+      const pts = []; let last = null;
+      for (let j = 0; j <= 700; j++) {
+        const p = sub(t1 + (t2 - t1) * j / 700);
+        if (last !== null && Math.abs(p.lon - last) > 180) pts.push(null);
+        pts.push([X(p.lon), Y(p.lat)]); last = p.lon;
+      }
+      C.poly(g, pts, col, width);
+    };
+    draw(from, T, C.col.sun, 2); draw(T, to, 'rgba(255,212,77,.35)', 1.2);
+    const p = sub(T), lam = Math.acos(Math.min(1, RE / p.r));
+    const circ = []; let prevX = null;
+    for (let j = 0; j <= 120; j++) {
+      const th = j / 120 * C.TAU, la = p.lat * C.D;
+      const lat = Math.asin(Math.sin(la) * Math.cos(lam) + Math.cos(la) * Math.sin(lam) * Math.cos(th));
+      const lon = C.mod(p.lon + Math.atan2(Math.sin(th) * Math.sin(lam) * Math.cos(la), Math.cos(lam) - Math.sin(la) * Math.sin(lat)) / C.D + 180, 360) - 180;
+      if (prevX !== null && Math.abs(lon - prevX) > 180) circ.push(null);
+      circ.push([X(lon), Y(lat / C.D)]); prevX = lon;
+    }
+    C.poly(g, circ, 'rgba(255,255,255,.85)', 1.2);
+    C.dot(g, X(p.lon), Y(p.lat), 5, C.col.red);
+    s.out('Period ' + C.dur(period / 3600) + ' · altitude now ' + C.fmt(p.r - RE) + ' km · subpoint ' + Math.abs(p.lat).toFixed(1) + '°' + (p.lat >= 0 ? 'N' : 'S') + ' ' + Math.abs(p.lon).toFixed(1) + '°' + (p.lon >= 0 ? 'E' : 'W') + ' · westward shift per orbit ' + (WE * period / C.D).toFixed(1) + '°' + (a * (1 - e) < RE + 120 ? ' · <b style="color:#ff6b6b">perigee is inside the atmosphere</b>' : ''));
+  }
+});
+C.sim('j2', {
+  height: 360,
+  controls: [
+    { id: 'h', label: 'Mean altitude (a − R)', min: 300, max: 6000, step: 10, value: 700, unit: ' km' },
+    { id: 'e', label: 'e', min: 0, max: 0.3, step: 0.005, value: 0 }
+  ],
+  draw: s => {
+    const g = s.ctx, a = RE + s.p.h, e = s.p.e, n = Math.sqrt(MU / a ** 3), p = a * (1 - e * e);
+    const k = n * J2 * (RE / p) ** 2 * 86400 / C.D;
+    const node = [], apse = [];
+    for (let i = 0; i <= 180; i++) { const c = Math.cos(i * C.D); node.push([i, -1.5 * k * c]); apse.push([i, 0.75 * k * (5 * c * c - 1)]); }
+    const top = Math.ceil(3 * k) || 1;
+    const P = C.plot(g, { x: 52, y: 26, w: s.w - 72, h: s.h - 74, xmin: 0, xmax: 180, ymin: -top * 0.6, ymax: top, xlabel: 'inclination (°)', ylabel: '° per day', xticks: [0, 30, 60, 90, 120, 150, 180], series: [{ pts: node, color: C.col.blue, label: 'node rate' }, { pts: apse, color: C.col.orange, label: 'perigee rate' }, { pts: [[0, 0.9856], [180, 0.9856]], color: C.col.sun, label: 'Sun’s rate', dash: [5, 5], width: 1.2 }] });
+    const c = -0.9856 / (1.5 * k);
+    let txt = 'No Sun-synchronous orbit exists at this height.';
+    if (Math.abs(c) <= 1) { const i = Math.acos(c) / C.D; C.dot(g, P.X(i), P.Y(0.9856), 6, C.col.sun); txt = '<b>Sun-synchronous inclination: ' + i.toFixed(2) + '°</b>'; }
+    s.out(txt + ' · node rate at 51.6°: ' + (-1.5 * k * Math.cos(51.6 * C.D)).toFixed(2) + '°/day');
+  }
+});
+</script>
+</body></html>

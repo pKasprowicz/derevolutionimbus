@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravity and two bodies · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Gravity and two bodies</h1>
+<p class="lead">An orbit is a fall that keeps missing. Newton’s law of gravitation and two conserved quantities, energy and angular momentum, explain everything Kepler found, and more.</p>
+
+<h2>Newton’s law</h2>
+<div class="eq">F = G\frac{m_1 m_2}{r^2} \qquad \ddot{\vec r} = -\frac{\mu}{r^3}\vec r \qquad \mu = G(m_1+m_2)</div>
+<p><span class="m">G = 6.6743 \cdot 10^{-11}</span> m³ kg⁻¹ s⁻² is one of the least precisely known constants of physics, but the product <span class="m">GM</span> of the Sun or the Earth is known extremely well from tracking spacecraft. That is why orbit work uses <span class="m">\mu</span> and rarely <span class="m">G</span> and <span class="m">M</span> separately.</p>
+<p>Two facts make the law friendly. A spherically symmetric body attracts outside objects exactly as if all its mass were at the centre (the shell theorem). And inside a hollow shell the pull cancels completely.</p>
+
+<h2>Newton’s cannonball</h2>
+<p>Put a cannon on an impossibly tall mountain above the air and fire horizontally. A slow ball falls to the ground. Faster, it lands farther. At about 7.7 km/s the ground curves away as fast as the ball falls: it is in orbit. Faster still, the orbit stretches into an ellipse, and at <span class="m">\sqrt2</span> times the circular speed the ball never comes back.</p>
+<div class="sim" id="cannon">The mountain here is 1,000 km high so that the effect is visible. Try 6, 7.35 (circular), 9 and 10.4 km/s. Press “Fire” to compare several shots.</div>
+
+<h2>Weightlessness is not the absence of gravity</h2>
+<p>At the altitude of the International Space Station (about 420 km) gravity is still nearly 89% of its surface value. Astronauts float because they and the station are falling together.</p>
+
+<h2>Energy and the vis-viva equation</h2>
+<p>Per unit mass, kinetic plus potential energy stays constant, and it depends only on the semi-major axis:</p>
+<div class="eq">\varepsilon = \frac{v^2}{2} - \frac{\mu}{r} = -\frac{\mu}{2a}</div>
+<p>Rearranged, this is the <strong>vis-viva equation</strong>, probably the most used formula in mission design:</p>
+<div class="eq">v^2 = \mu\left(\frac{2}{r} - \frac{1}{a}\right)</div>
+<div class="eq">v_{circ} = \sqrt{\frac{\mu}{r}} \qquad v_{esc} = \sqrt{\frac{2\mu}{r}}</div>
+<table>
+<tr><th>Body (surface)</th><th>Circular speed (km/s)</th><th>Escape speed (km/s)</th></tr>
+<tr><td>Moon</td><td>1.68</td><td>2.38</td></tr><tr><td>Mars</td><td>3.55</td><td>5.03</td></tr><tr><td>Earth</td><td>7.91</td><td>11.19</td></tr><tr><td>Jupiter (cloud tops)</td><td>42.1</td><td>59.5</td></tr><tr><td>Sun</td><td>437</td><td>618</td></tr><tr><td>Sun, at the Earth’s distance</td><td>29.8</td><td>42.1</td></tr>
+</table>
+
+<h2>The four conic sections</h2>
+<p>Every solution of the two-body problem is a slice through a cone:</p>
+<div class="eq">r = \frac{h^2/\mu}{1 + e\cos\nu}</div>
+<table>
+<tr><th>Curve</th><th>Eccentricity</th><th>Energy</th><th>Speed far away</th><th>Examples</th></tr>
+<tr><td>Circle</td><td>e = 0</td><td>negative (minimum for its angular momentum)</td><td>bound</td><td>Geostationary satellites (nearly)</td></tr>
+<tr><td>Ellipse</td><td>0 &lt; e &lt; 1</td><td>negative</td><td>bound</td><td>Planets, moons, most comets</td></tr>
+<tr><td>Parabola</td><td>e = 1</td><td>zero</td><td>tends to 0</td><td>Idealised escape</td></tr>
+<tr><td>Hyperbola</td><td>e &gt; 1</td><td>positive</td><td><span class="m">v_\infty = \sqrt{-\mu / a}</span></td><td>Flybys, interstellar visitors such as 1I/ʻOumuamua and 2I/Borisov</td></tr>
+</table>
+<div class="sim" id="conics">One family of curves, all sharing the same focus and the same periapsis distance. The white one follows the slider.</div>
+
+<figure>
+<svg viewBox="0 0 720 250" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="A cone cut four ways: circle, ellipse, parabola and hyperbola">
+ <g transform="translate(90,20)"><path d="M0 0L60 180 -60 180Z" fill="none" stroke="#6c7aa8"/><ellipse cy="180" rx="60" ry="11" fill="none" stroke="#6c7aa8"/><ellipse cy="90" rx="30" ry="6" fill="#5fd39a55" stroke="#5fd39a" stroke-width="2"/><text y="218" text-anchor="middle">Circle: cut level</text></g>
+ <g transform="translate(270,20)"><path d="M0 0L60 180 -60 180Z" fill="none" stroke="#6c7aa8"/><ellipse cy="180" rx="60" ry="11" fill="none" stroke="#6c7aa8"/><ellipse cy="102" rx="37" ry="9" transform="rotate(-22 0 102)" fill="#66b3ff55" stroke="#66b3ff" stroke-width="2"/><text y="218" text-anchor="middle">Ellipse: tilted cut</text></g>
+ <g transform="translate(450,20)"><path d="M0 0L60 180 -60 180Z" fill="none" stroke="#6c7aa8"/><ellipse cy="180" rx="60" ry="11" fill="none" stroke="#6c7aa8"/><path d="M-8 189Q-22 -8 27 81" fill="none" stroke="#ffa04d" stroke-width="2.5"/><text y="218" text-anchor="middle">Parabola: parallel to side</text></g>
+ <g transform="translate(630,20)"><path d="M0 0L60 180 -60 180Z" fill="none" stroke="#6c7aa8"/><ellipse cy="180" rx="60" ry="11" fill="none" stroke="#6c7aa8"/><path d="M12 190Q28 22 40 120L46 188" fill="none" stroke="#ff6b6b" stroke-width="2.5"/><text y="218" text-anchor="middle">Hyperbola: steeper still</text></g>
+</svg>
+<figcaption>Schematic conic sections.</figcaption>
+</figure>
+
+<h2>Effective potential: why things do not spiral in</h2>
+<p>Because angular momentum <span class="m">h</span> is fixed, the radial motion behaves like a particle in one dimension, in the potential</p>
+<div class="eq">U_{eff}(r) = -\frac{\mu}{r} + \frac{h^2}{2r^2}</div>
+<p>The second term, the “centrifugal barrier”, wins close in. A bound body oscillates between the two points where its energy meets the curve: periapsis and apoapsis.</p>
+<div class="sim" id="ueff">Move the energy line. At the very bottom of the well the orbit is a circle; above zero the body escapes.</div>
+
+<h2>Play with gravity</h2>
+<p>With three or more bodies there is in general no formula, only step-by-step integration. The playground below uses the leapfrog (velocity Verlet) method, which conserves energy well over long runs, unlike the naive Euler method that makes orbits spiral outward.</p>
+<div class="sim" id="nbody">Pick a preset, or click to drop a small body with a circular velocity around the heaviest one. Units are arbitrary (G = 1).</div>
+
+<h2>Where the two-body picture bends</h2>
+<p>Real orbits are perturbed by other bodies, by the oblateness of planets, by air drag, by sunlight pressure and by relativity. These are usually small corrections that make the six orbital elements drift slowly, which is precisely why elements are such a useful language (next chapters).</p>
+</main>
+<script>
+C.page('gravity');
+C.sim('cannon', {
+  height: 500, animate: true,
+  controls: [
+    { id: 'v', label: 'Muzzle speed', min: 3, max: 11, step: 0.05, value: 6, unit: ' km/s' },
+    { id: 'fire', type: 'button', label: '● Fire', onClick: s => s.state.fire(s) },
+    { id: 'clr', type: 'button', label: 'Clear', onClick: s => { s.state.shots = []; } }
+  ],
+  init: s => {
+    s.state.shots = [];
+    s.state.fire = s => {
+      const R = 6378, r0 = R + 1000;
+      s.state.shots.push({ x: 0, y: r0, vx: s.p.v, vy: 0, path: [[0, r0]], done: false, v: s.p.v, col: ['#ffa04d', '#5fd39a', '#66b3ff', '#c29bff', '#ff8fc7', '#ffd44d'][s.state.shots.length % 6] });
+      if (s.state.shots.length > 8) s.state.shots.shift();
+    };
+    s.state.fire(s);
+  },
+  draw: s => {
+    const g = s.ctx, R = 6378, scale = Math.min(s.w, s.h) / 36000, cx = s.w / 2, cy = s.h * 0.36;
+    const X = x => cx + x * scale, Y = y => cy - y * scale;
+    C.stars(g, s.w, s.h, 90, 3);
+    C.globe(g, cx, cy, R * scale, { lat0: 90, lon0: 0 });
+    C.poly(g, [[X(-500), Y(R - 40)], [X(0), Y(R + 1000)], [X(500), Y(R - 40)]], null, 0, true, '#7a6a55');
+    for (const b of s.state.shots) {
+      for (let k = 0; k < 40 && !b.done && s.playing; k++) {
+        const dt = 6, acc = (x, y) => { const r = Math.hypot(x, y), f = -398600 / (r * r * r); return [f * x, f * y]; };
+        const a = acc(b.x, b.y);
+        b.x += b.vx * dt + a[0] * dt * dt / 2; b.y += b.vy * dt + a[1] * dt * dt / 2;
+        const a2 = acc(b.x, b.y);
+        b.vx += (a[0] + a2[0]) * dt / 2; b.vy += (a[1] + a2[1]) * dt / 2;
+        b.path.push([b.x, b.y]);
+        const r = Math.hypot(b.x, b.y);
+        if (r < R || r > 90000 || b.path.length > 9000) b.done = true;
+        else if (b.path.length > 200 && Math.hypot(b.x, b.y - (R + 1000)) < 60) b.done = true;
+      }
+      C.poly(g, b.path.map(p => [X(p[0]), Y(p[1])]), b.col, 1.8);
+      C.dot(g, X(b.x), Y(b.y), 4, b.col);
+    }
+    s.state.shots.forEach((b, i) => C.text(g, b.v.toFixed(2) + ' km/s', 12, 18 + i * 16, b.col, 12));
+    const r0 = 7378;
+    s.out('At 1,000 km altitude: circular speed ' + Math.sqrt(398600 / r0).toFixed(2) + ' km/s, escape speed ' + Math.sqrt(2 * 398600 / r0).toFixed(2) + ' km/s.');
+  }
+});
+C.sim('conics', {
+  height: 400,
+  controls: [{ id: 'e', label: 'Eccentricity', min: 0, max: 2.5, step: 0.01, value: 0.7 }],
+  draw: s => {
+    const g = s.ctx, fx = s.w * 0.62, fy = s.h / 2, rp = Math.min(s.w, s.h) * 0.16;
+    const curve = e => {
+      const pts = [], p = rp * (1 + e);
+      for (let i = -360; i <= 360; i++) {
+        const nu = i / 360 * Math.PI, d = 1 + e * Math.cos(nu);
+        pts.push(d > 0.02 ? [fx + p / d * Math.cos(nu), fy - p / d * Math.sin(nu)] : null);
+      }
+      return pts;
+    };
+    [[0, C.col.green, 'e = 0'], [0.5, C.col.blue, 'e = 0.5'], [1, C.col.orange, 'e = 1'], [1.8, C.col.red, 'e = 1.8']].forEach((c, i) => {
+      C.poly(g, curve(c[0]), c[1], 1.3); C.text(g, c[2], 12, 18 + i * 16, c[1]);
+    });
+    const e = s.p.e;
+    C.poly(g, curve(e), C.col.fg, 3);
+    C.sunGlow(g, fx, fy, 6); C.dot(g, fx + rp, fy, 4, C.col.fg);
+    const kind = e < 0.005 ? 'circle' : e < 0.995 ? 'ellipse' : e <= 1.005 ? 'parabola' : 'hyperbola';
+    const speed = Math.sqrt(1 + e);
+    let extra = '';
+    if (e > 1.005) extra = ' · asymptotes at ν = ±' + (Math.acos(-1 / e) / C.D).toFixed(1) + '° · v∞ = ' + Math.sqrt(e - 1).toFixed(2) + ' × local circular speed';
+    s.out('<b>' + kind + '</b> · speed at periapsis = ' + speed.toFixed(3) + ' × circular speed there' + extra);
+  }
+});
+C.sim('ueff', {
+  height: 360, animate: true,
+  controls: [{ id: 'E', label: 'Energy', min: -0.5, max: 0.2, step: 0.005, value: -0.25 }],
+  draw: s => {
+    const g = s.ctx, E = s.p.E, e = Math.sqrt(Math.max(0, 1 + 2 * E));
+    const U = r => -1 / r + 0.5 / (r * r);
+    const pts = []; for (let r = 0.3; r <= 10; r += 0.03) pts.push([r, U(r)]);
+    const half = s.w > 640 ? s.w * 0.58 : s.w;
+    const P = C.plot(g, { x: 50, y: 28, w: half - 66, h: s.h - 76, xmin: 0, xmax: 10, ymin: -0.6, ymax: 0.4, xlabel: 'distance r', ylabel: 'energy', series: [{ pts, color: C.col.blue, label: 'U eff' }, { pts: [[0, E], [10, E]], color: C.col.orange, label: 'total E' }] });
+    const rp = 1 / (1 + e), ra = e < 1 ? 1 / (1 - e) : Infinity;
+    const nu = e < 1 ? A.trueFromE(A.solveKepler(s.t * Math.pow(1 - e * e, 1.5) * 1.4, e), e) : (C.mod(s.t * 0.35, 2) - 1) * Math.acos(-1 / Math.max(1.0001, e)) * 0.96;
+    const r = 1 / (1 + e * Math.cos(nu));
+    if (r < 10) C.dot(g, P.X(r), P.Y(E), 6, C.col.fg);
+    if (s.w > 640) {
+      const cx = s.w * 0.8, cy = s.h / 2, k = Math.min(s.w * 0.18, s.h * 0.42) / Math.min(ra, 6);
+      const off = e < 1 ? k * (ra - rp) / 2 : 0;
+      const orb = []; for (let i = -200; i <= 200; i++) { const n = i / 200 * Math.PI, d = 1 + e * Math.cos(n); orb.push(d > 0.08 ? [cx + off + k * Math.cos(n) / d, cy - k * Math.sin(n) / d] : null); }
+      g.save(); g.beginPath(); g.rect(half, 0, s.w - half, s.h); g.clip();
+      C.poly(g, orb, C.col.dim); C.sunGlow(g, cx + off, cy, 5); C.dot(g, cx + off + k * r * Math.cos(nu), cy - k * r * Math.sin(nu), 5, C.col.fg);
+      g.restore();
+    }
+    s.out('e = ' + e.toFixed(3) + ' · periapsis r = ' + rp.toFixed(2) + (e < 1 ? ' · apoapsis r = ' + ra.toFixed(2) : ' · unbound'));
+  }
+});
+C.sim('nbody', {
+  height: 460, animate: true,
+  controls: [
+    { id: 'preset', label: 'Preset', type: 'select', options: [['solar', 'Star with planets'], ['binary', 'Binary star + distant planet'], ['eight', 'Figure-eight choreography'], ['chaos', 'Chaotic triple']] },
+    { id: 'trail', label: 'Trails', type: 'check', value: true },
+    { id: 'reset', type: 'button', label: 'Reset', onClick: s => s.state.load(s) }
+  ],
+  changed: (s, id) => { if (id === 'preset') s.state.load(s); },
+  init: s => {
+    const B = (m, x, y, vx, vy, c) => ({ m, x, y, vx, vy, c, tr: [] });
+    s.state.load = s => {
+      const p = s.p.preset;
+      let b, scale;
+      if (p === 'solar') { b = [B(1000, 0, 0, 0, 0, '#ffd44d')]; [[60, '#66b3ff'], [100, '#5fd39a'], [160, '#ffa04d']].forEach((d, i) => { const v = Math.sqrt(1000 / d[0]); b.push(B(i === 2 ? 3 : 0.3, d[0], 0, 0, v, d[1])); }); scale = 1; }
+      else if (p === 'binary') { const v = Math.sqrt(500 / (4 * 30)); b = [B(500, -30, 0, 0, -v, '#ffd44d'), B(500, 30, 0, 0, v, '#ffa04d'), B(0.1, 170, 0, 0, Math.sqrt(1000 / 170), '#66b3ff')]; scale = 1; }
+      else if (p === 'eight') { const x = 0.97000436 * 100, y = -0.24308753 * 100, k = Math.sqrt(1000 / 100), vx = 0.4662036850 * k, vy = 0.4323657300 * k; b = [B(1000, x, y, vx, vy, '#66b3ff'), B(1000, -x, -y, vx, vy, '#5fd39a'), B(1000, 0, 0, -2 * vx, -2 * vy, '#ffa04d')]; scale = 1.5; }
+      else { b = [B(300, -60, -20, 0.6, -1.1, '#66b3ff'), B(400, 70, 0, -0.2, 1.3, '#5fd39a'), B(500, 0, 80, -0.2, -0.72, '#ffa04d')]; scale = 1; }
+      s.state.b = b; s.state.scale = scale;
+    };
+    s.state.load(s);
+  },
+  click: (s, x, y) => {
+    const k = Math.min(s.w, s.h) / 420 * s.state.scale, b = s.state.b;
+    const px = (x - s.w / 2) / k, py = (s.h / 2 - y) / k;
+    const big = b.reduce((m, o) => o.m > m.m ? o : m);
+    const dx = px - big.x, dy = py - big.y, r = Math.hypot(dx, dy);
+    if (r < 8 || b.length > 40) return;
+    const v = Math.sqrt(big.m / r);
+    b.push({ m: 0.01, x: px, y: py, vx: big.vx - dy / r * v, vy: big.vy + dx / r * v, c: '#c29bff', tr: [] });
+  },
+  draw: s => {
+    const g = s.ctx, b = s.state.b;
+    if (s.playing) {
+      const steps = 200, dt = s.dt * 14 / steps;
+      const acc = () => b.map(p => { let ax = 0, ay = 0; for (const q of b) if (q !== p) { const dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy + 4, f = q.m / (d2 * Math.sqrt(d2)); ax += f * dx; ay += f * dy; } return [ax, ay]; });
+      let a = acc();
+      for (let n = 0; n < steps; n++) {
+        b.forEach((p, i) => { p.vx += a[i][0] * dt / 2; p.vy += a[i][1] * dt / 2; p.x += p.vx * dt; p.y += p.vy * dt; });
+        a = acc();
+        b.forEach((p, i) => { p.vx += a[i][0] * dt / 2; p.vy += a[i][1] * dt / 2; });
+      }
+      b.forEach(p => { p.tr.push([p.x, p.y]); if (p.tr.length > 500) p.tr.shift(); });
+    }
+    const k = Math.min(s.w, s.h) / 420 * s.state.scale, X = x => s.w / 2 + x * k, Y = y => s.h / 2 - y * k;
+    for (const p of b) {
+      if (s.p.trail) C.poly(g, p.tr.map(q => [X(q[0]), Y(q[1])]), p.c, 1);
+      C.dot(g, X(p.x), Y(p.y), C.clamp(Math.cbrt(p.m) * 1.1, 3, 12), p.c);
+    }
+  }
+});
+</script>
+</body></html>

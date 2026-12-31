@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watching the planets · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Watching the planets</h1>
+<p class="lead">Five planets are easy naked-eye objects. Their loops, meetings and disappearances are the visible side of orbital mechanics.</p>
+
+<h2>Retrograde loops</h2>
+<p>When the Earth overtakes an outer planet on the inside track, the planet seems to back up against the distant stars, much as a car you pass seems to slide backwards. Inner planets do the same when they overtake us.</p>
+<div class="sim" id="retro">Left: the two orbits from above, with the line of sight. Right: the planet’s path on the sky in ecliptic coordinates, computed from the real orbital elements. Red marks retrograde motion.</div>
+
+<h2>Named configurations</h2>
+<figure>
+<svg viewBox="0 0 720 380" font-family="system-ui" font-size="12.5" fill="#e6ebf7" role="img" aria-label="Planetary configurations">
+ <g fill="none" stroke="#3a4a78"><circle cx="360" cy="190" r="70"/><circle cx="360" cy="190" r="115"/><circle cx="360" cy="190" r="170"/></g>
+ <circle cx="360" cy="190" r="14" fill="#ffd44d"/><circle cx="360" cy="305" r="8" fill="#4f9dff"/><text x="372" y="319">Earth</text>
+ <g fill="#f2cd8a"><circle cx="360" cy="260" r="5"/><circle cx="360" cy="120" r="5"/><circle cx="305" cy="233" r="5"/><circle cx="415" cy="233" r="5"/></g>
+ <g stroke="#f2cd8a" stroke-dasharray="3 4" fill="none"><path d="M360 305L270 235M360 305L450 235"/></g>
+ <text x="370" y="254">inferior conjunction</text><text x="370" y="114">superior conjunction</text>
+ <text x="300" y="230" text-anchor="end">greatest western elongation</text><text x="421" y="230">greatest eastern elongation</text>
+ <g fill="#e8734a"><circle cx="360" cy="360" r="6"/><circle cx="360" cy="20" r="6"/><circle cx="231" cy="301" r="6"/><circle cx="489" cy="301" r="6"/></g>
+ <text x="372" y="364">opposition</text><text x="372" y="20">conjunction</text><text x="222" y="305" text-anchor="end">western quadrature</text><text x="498" y="305">eastern quadrature</text>
+ <text x="14" y="24" fill="#f2cd8a">inner (inferior) planet</text><text x="14" y="42" fill="#e8734a">outer (superior) planet</text>
+</svg>
+<figcaption>Viewed from north of the ecliptic, with orbital motion anticlockwise. A western elongation means a morning object; eastern, an evening object.</figcaption>
+</figure>
+
+<h2>What each planet does</h2>
+<table>
+<tr><th>Planet</th><th>Synodic period</th><th>Best seen</th><th>Character</th></tr>
+<tr><td>Mercury</td><td>116 days</td><td>low in twilight near greatest elongation (18°–28°)</td><td>elusive</td></tr>
+<tr><td>Venus</td><td>584 days</td><td>up to 47° from the Sun; “evening star” or “morning star”</td><td>brilliant white; shows phases</td></tr>
+<tr><td>Mars</td><td>780 days</td><td>around opposition</td><td>orange; brightness varies enormously</td></tr>
+<tr><td>Jupiter</td><td>399 days</td><td>around opposition</td><td>bright cream; four moons in binoculars</td></tr>
+<tr><td>Saturn</td><td>378 days</td><td>around opposition</td><td>yellowish; rings in a small telescope</td></tr>
+<tr><td>Uranus</td><td>370 days</td><td>binoculars</td><td>faint blue-green dot</td></tr>
+<tr><td>Neptune</td><td>367 days</td><td>telescope or good binoculars</td><td>very faint</td></tr>
+</table>
+<div class="sim" id="elong">Angular distance of each planet from the Sun over a chosen year, east (evening sky) upwards. Peaks and zero crossings give elongations, conjunctions and oppositions.</div>
+
+<h2>Phases of Venus</h2>
+<div class="sim" id="venus">As Venus swings between the far and near side of the Sun it shrinks from a large crescent to a small full disc: Galileo’s proof that it circles the Sun.</div>
+
+<h2>Conjunctions, occultations and transits</h2>
+<ul>
+<li><strong>Conjunction</strong>: two bodies close in the sky (though far apart in space). Jupiter and Saturn meet every 20 years; in December 2020 they were only 0.1° apart.</li>
+<li><strong>Occultation</strong>: the Moon hides a star or planet. Used to measure lunar topography and star sizes.</li>
+<li><strong>Transit</strong>: Mercury or Venus crosses the Sun’s disc. Mercury does so about 13 times a century (next: 13 November 2032). Venus transits come in pairs more than a century apart: 2004 and 2012, then 2117 and 2125. Timing them from far-apart places once gave the size of the Solar System.</li>
+</ul>
+
+<h2>Twinkle, or not</h2>
+<p>Stars are points, so turbulence makes them flicker. Planets are tiny discs whose flickering averages out, so they usually shine steadily. All of them keep close to the ecliptic.</p>
+</main>
+<script>
+C.page('planets');
+function geo(k, jd) {
+  const p = A.helio(k, jd), e = A.helio(2, jd), v = [p[0] - e[0], p[1] - e[1], p[2] - e[2]];
+  return { lon: Math.atan2(v[1], v[0]) / C.D, lat: Math.atan2(v[2], Math.hypot(v[0], v[1])) / C.D, p, e, dist: Math.hypot(...v), v };
+}
+const OTHERS = [['3', 'Mars'], ['4', 'Jupiter'], ['5', 'Saturn'], ['1', 'Venus'], ['0', 'Mercury']];
+C.sim('retro', {
+  height: 400, animate: true,
+  controls: [
+    { id: 'k', label: 'Planet', type: 'select', options: OTHERS },
+    { id: 'y', label: 'Start year', min: 2000, max: 2045, value: 2027, fmt: String }
+  ],
+  changed: s => { s.state.d = 0; s.state.key = ''; },
+  init: s => { s.state.d = 0; },
+  draw: s => {
+    const g = s.ctx, k = +s.p.k;
+    const len = { 0: 150, 1: 420, 3: 320, 4: 320, 5: 320 }[k];
+    const j0 = A.jd(new Date(Date.UTC(s.p.y, 0, 1)));
+    const key = k + '-' + s.p.y;
+    if (s.state.key !== key) {
+      const path = []; let prev = null, unwrap = 0;
+      for (let d = 0; d <= len; d += 1) {
+        const q = geo(k, j0 + d); let lon = q.lon + unwrap;
+        if (prev !== null) { while (lon - prev > 180) { lon -= 360; unwrap -= 360; } while (lon - prev < -180) { lon += 360; unwrap += 360; } }
+        path.push([lon, q.lat, prev !== null && lon < prev]); prev = lon;
+      }
+      s.state.path = path; s.state.key = key;
+    }
+    s.state.d = C.mod(s.state.d + s.dt * len / 18, len);
+    const path = s.state.path, i = Math.floor(s.state.d), q = geo(k, j0 + i);
+    const lw = s.w * 0.42, a = A.PLANETS[k][3][0], S = Math.min(lw, s.h) * 0.45 / Math.max(1, a * 1.1), cx = lw / 2, cy = s.h / 2;
+    const P = v => [cx + v[0] * S, cy - v[1] * S];
+    C.ring(g, cx, cy, S, C.col.grid); C.ring(g, cx, cy, a * S, C.col.grid); C.sunGlow(g, cx, cy, 4);
+    const e = P(q.e), p = P(q.p);
+    const n = Math.hypot(q.v[0], q.v[1]), far = lw;
+    g.save(); g.beginPath(); g.rect(0, 0, lw, s.h); g.clip();
+    C.line(g, e[0], e[1], e[0] + q.v[0] / n * far, e[1] - q.v[1] / n * far, 'rgba(255,255,255,.35)', 1, [4, 4]);
+    C.dot(g, e[0], e[1], 5, C.col.earth); C.dot(g, p[0], p[1], 5, A.PLANETS[k][1]);
+    g.restore();
+    const lons = path.map(v => v[0]), lats = path.map(v => v[1]);
+    const lo = Math.min(...lons), hi = Math.max(...lons), la = Math.max(6, ...lats.map(Math.abs)) * 1.15;
+    // ecliptic longitude increases to the left, as on the sky
+    const X = l => s.w - 14 - (l - lo) / (hi - lo || 1) * (s.w - lw - 28), Y = b => s.h / 2 - b / la * (s.h / 2 - 30);
+    C.line(g, lw, 10, lw, s.h - 10, C.col.grid);
+    C.line(g, lw + 10, Y(0), s.w - 10, Y(0), C.col.sun, 1, [6, 5]); C.text(g, 'ecliptic', s.w - 14, Y(0) + 10, C.col.sun, 11, 'right');
+    C.poly(g, path.map(v => [X(v[0]), Y(v[1])]), C.col.grid, 1);
+    for (let j = 1; j <= i; j++) C.line(g, X(path[j - 1][0]), Y(path[j - 1][1]), X(path[j][0]), Y(path[j][1]), path[j][2] ? C.col.red : A.PLANETS[k][1], path[j][2] ? 3 : 1.8);
+    C.dot(g, X(path[i][0]), Y(path[i][1]), 5.5, '#fff');
+    C.text(g, A.date(j0 + i).toISOString().slice(0, 10), 10, 18, C.col.fg, 13);
+    C.text(g, path[i][2] ? 'retrograde' : 'direct', lw + 12, 18, path[i][2] ? C.col.red : C.col.green, 13);
+    s.out('Distance from Earth ' + q.dist.toFixed(3) + ' au · the vertical scale of the sky chart is stretched.');
+  }
+});
+C.sim('elong', {
+  height: 380,
+  controls: [{ id: 'y', label: 'Year', min: 2000, max: 2049, value: 2027, fmt: String }],
+  draw: s => {
+    const g = s.ctx, j0 = A.jd(new Date(Date.UTC(s.p.y, 0, 1)));
+    const series = [[0, 'Mercury', '#b9a99a'], [1, 'Venus', '#f2cd8a'], [3, 'Mars', '#e8734a'], [4, 'Jupiter', '#66b3ff'], [5, 'Saturn', '#5fd39a']].map(p => {
+      const pts = []; let prev = null;
+      for (let d = 0; d <= 365; d += 1) {
+        const q = geo(p[0], j0 + d), sunLon = Math.atan2(-q.e[1], -q.e[0]) / C.D;
+        const el = C.mod(q.lon - sunLon + 180, 360) - 180;
+        if (prev !== null && Math.abs(el - prev) > 180) pts.push(null);
+        pts.push([d, el]); prev = el;
+      }
+      return { pts, label: p[1], color: p[2] };
+    });
+    C.plot(g, { x: 46, y: 24, w: s.w - 62, h: s.h - 70, xmin: 0, xmax: 365, ymin: -180, ymax: 180, xticks: [0, 90, 181, 273], xfmt: d => C.doyLabel(d + 1), yticks: [-180, -90, -45, 0, 45, 90, 180], ylabel: 'elongation (°)', series });
+    s.out('0° = conjunction with the Sun (invisible) · ±180° = opposition (up all night) · above zero: evening sky · below zero: morning sky');
+  }
+});
+C.sim('venus', {
+  height: 320, animate: true,
+  controls: [{ id: 'd', label: 'Days after superior conjunction', min: 0, max: 584, step: 1, value: 220 }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('d', Math.round(C.mod(s.p.d + s.dt * 40, 584) * 10) / 10);
+    const th = Math.PI / 2 + s.p.d / 584 * C.TAU;   // angle of Venus relative to the Sun-Earth line
+    const a = 0.7233, v = [a * Math.cos(th), a * Math.sin(th)], e = [0, -1];
+    const lw = s.w * 0.5, S = Math.min(lw, s.h) * 0.42, cx = lw / 2, cy = s.h / 2;
+    C.ring(g, cx, cy, S, C.col.grid); C.ring(g, cx, cy, a * S, C.col.grid); C.sunGlow(g, cx, cy, 7);
+    C.dot(g, cx, cy + S, 6, C.col.earth); C.dot(g, cx + v[0] * S, cy - v[1] * S, 6, '#f2cd8a');
+    C.line(g, cx, cy + S, cx + v[0] * S, cy - v[1] * S, C.col.dim, 1, [3, 3]);
+    const dist = Math.hypot(v[0] - e[0], v[1] - e[1]);
+    const toS = [-v[0], -v[1]], toE = [e[0] - v[0], e[1] - v[1]];
+    const phase = Math.acos(C.clamp((toS[0] * toE[0] + toS[1] * toE[1]) / a / dist, -1, 1));
+    const R = Math.min(s.w * 0.2, s.h * 0.4) * 0.28 / dist;
+    const x = lw + (s.w - lw) / 2, y = s.h / 2;
+    C.dot(g, x, y, R, '#2a2a35');
+    const k = Math.cos(phase), east = v[0] < 0;
+    g.save(); g.translate(x, y); if (!east) g.scale(-1, 1);
+    g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, Math.PI / 2);
+    g.ellipse(0, 0, Math.abs(k) * R, R, 0, Math.PI / 2, -Math.PI / 2, k < 0);
+    g.fillStyle = '#f7e2ae'; g.fill(); g.restore();
+    s.out('Distance ' + dist.toFixed(2) + ' au · apparent diameter ' + (16.7 / dist).toFixed(0) + '″ · illuminated ' + (50 * (1 + k)).toFixed(0) + '% (circular orbits assumed)');
+  }
+});
+</script>
+</body></html>

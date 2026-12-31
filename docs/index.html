@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De revolutionimbus: orbits, sky and seasons</title>
+<meta name="description" content="An illustrated, interactive compendium of orbital mechanics and of the astronomy of life on Earth.">
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>De revolutionimbus</h1>
+<p class="lead">An illustrated, hands-on compendium of how things move around each other in space, and of what those motions do to daily life on the ground: days, seasons, tides, eclipses and the slow drift of the sky.</p>
+<div class="sim" id="hero">The inner planets today, computed from their real orbital elements and then run forward. Distances are to scale; the dots are not. Drag to tilt and turn.</div>
+
+<p>The name is a nod to Copernicus’ <em>De revolutionibus orbium coelestium</em> (1543), “On the revolutions of the heavenly spheres”, with a few clouds (<em>nimbus</em>) mixed in, because half of this book is about what you can see from under them.</p>
+
+<h2>Part I: Orbital mechanics</h2>
+<div class="cards" id="c0"></div>
+<h2>Part II: The sky and life on Earth</h2>
+<div class="cards" id="c1"></div>
+<h2>Reference</h2>
+<div class="cards" id="c2"></div>
+
+<h2>How to use this book</h2>
+<p>Chapters can be read in any order, though Part I builds up from the ellipse to three-body motion. Every dark panel is live: move the sliders, drag the three-dimensional views, pause the animations. Everything is computed in your browser, so the pages also work offline from a downloaded copy.</p>
+<div class="note"><p><strong>Suggested first tour.</strong> Start with <a href="kepler.html">Kepler and the ellipse</a>, fire the <a href="gravity.html">cannonball</a>, then go outside in spirit with the <a href="sun-path.html">Sun path dome</a> set to your own latitude, and finish with the <a href="eclipses.html">eclipse table</a> to find your next one.</p></div>
+
+<h2>A sense of scale</h2>
+<p>If the Sun were a ball 1 metre across, the Earth would be a pea of 9 mm some 107 m away, the Moon a 2.5 mm grain 28 cm from the pea, Jupiter a 10 cm orange 560 m out, Neptune a 3.5 cm walnut 3.2 km away, and the nearest other star, Proxima Centauri, would be another, smaller ball about 29,000 km off. Orbital mechanics is mostly the study of very small things very far apart, which is why the simple two-body solution works so astonishingly well.</p>
+</main>
+<script>
+C.page('index');
+C.onReady(() => {
+  C.PAGES.forEach((g, i) => {
+    document.getElementById('c' + i).innerHTML = g[1].map(p => '<a href="' + p[0] + '.html"><b>' + p[1] + '</b><span>' + p[2] + '</span></a>').join('');
+  });
+});
+C.sim('hero', {
+  height: 430, animate: true,
+  controls: [{ id: 'spd', label: 'Speed', min: 1, max: 120, value: 20, unit: ' days/s' }],
+  init: s => { s.state.jd = A.jd(new Date()); s.state.yaw = 0; s.state.pitch = 0.55; },
+  drag: (s, dx, dy) => { s.state.yaw += dx * 0.01; s.state.pitch = C.clamp(s.state.pitch + dy * 0.008, 0.05, 1.57); },
+  draw: s => {
+    const g = s.ctx, st = s.state;
+    st.jd += s.dt * s.p.spd;
+    C.stars(g, s.w, s.h, 200);
+    const scale = Math.min(s.w / 3.5, s.h / 2.2 / Math.max(0.55, Math.sin(st.pitch)));
+    const V = C.view(st.yaw, st.pitch, s.w / 2, s.h / 2, scale);
+    for (let k = 0; k < 4; k++) {
+      const q = A.elements(k, st.jd), pts = [];
+      for (let j = 0; j <= 120; j++) { const E = j / 120 * C.TAU; pts.push(V(A.orient(q.a * (Math.cos(E) - q.e), q.a * Math.sqrt(1 - q.e * q.e) * Math.sin(E), q.i, q.O, q.w))); }
+      C.poly(g, pts, C.col.grid, 1.2);
+    }
+    const o = V([0, 0, 0]);
+    C.sunGlow(g, o[0], o[1], 9);
+    for (let k = 0; k < 4; k++) {
+      const p = V(A.helio(k, st.jd));
+      C.dot(g, p[0], p[1], k === 0 ? 3 : k === 3 ? 4 : 5, A.PLANETS[k][1]);
+      C.text(g, A.PLANETS[k][0], p[0] + 8, p[1] - 6, C.col.dim, 11);
+    }
+    C.text(g, A.date(st.jd).toISOString().slice(0, 10), 12, 18, C.col.fg, 14);
+  }
+});
+</script>
+</body></html>

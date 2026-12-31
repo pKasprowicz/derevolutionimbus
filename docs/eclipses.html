@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclipses · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Eclipses</h1>
+<p class="lead">By a cosmic coincidence the Sun is about 400 times wider than the Moon and about 400 times farther away, so the two look almost exactly the same size.</p>
+
+<h2>Shadow geometry</h2>
+<figure>
+<svg viewBox="0 0 720 420" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Geometry of solar and lunar eclipses">
+ <text x="12" y="22">Solar eclipse (new Moon)</text>
+ <circle cx="70" cy="110" r="60" fill="#ffd44d"/>
+ <path d="M75 50L430 114 430 106 75 170Z" fill="#000" opacity="0"/>
+ <path d="M80 51L560 110 80 169" fill="none" stroke="#8d98b5"/>
+ <path d="M70 50L640 158M70 170L640 62" fill="none" stroke="#8d98b5" stroke-dasharray="4 4"/>
+ <path d="M430 92L560 110 430 128Z" fill="#000" stroke="#c29bff"/>
+ <circle cx="430" cy="110" r="18" fill="#c9ccd6"/><circle cx="575" cy="110" r="45" fill="#4f9dff"/>
+ <text x="412" y="80">Moon</text><text x="560" y="52">Earth</text><text x="465" y="146" fill="#c29bff">umbra</text><text x="515" y="180">penumbra</text>
+ <text x="12" y="232">Lunar eclipse (full Moon)</text>
+ <circle cx="70" cy="320" r="60" fill="#ffd44d"/>
+ <path d="M78 261L400 275M78 379L400 365" stroke="#8d98b5" fill="none"/>
+ <path d="M400 275L680 310 680 330 400 365Z" fill="#000" stroke="#c29bff"/>
+ <path d="M400 275L680 252M400 365L680 388" stroke="#8d98b5" stroke-dasharray="4 4" fill="none"/>
+ <circle cx="400" cy="320" r="45" fill="#4f9dff"/><circle cx="600" cy="320" r="13" fill="#b0563a"/>
+ <text x="380" y="262">Earth</text><text x="585" y="296">Moon</text><text x="500" y="312" fill="#c29bff">umbra</text><text x="600" y="404">penumbra</text>
+</svg>
+<figcaption>Not to scale: at true scale the Earth–Moon distance is 30 Earth diameters and the shadows are extremely long and thin.</figcaption>
+</figure>
+
+<h2>Kinds of eclipse</h2>
+<table>
+<tr><th>Solar</th><th>What happens</th></tr>
+<tr><td>Total</td><td>Moon covers the whole Sun; the corona appears. Path at most a few hundred km wide.</td></tr>
+<tr><td>Annular</td><td>Moon is near apogee and looks too small; a ring of Sun remains.</td></tr>
+<tr><td>Hybrid</td><td>Annular along part of the path, total elsewhere.</td></tr>
+<tr><td>Partial</td><td>Only the penumbra reaches you.</td></tr>
+<tr><th>Lunar</th><th></th></tr>
+<tr><td>Total</td><td>Moon fully inside the umbra, often coppery red from sunlight bent through our atmosphere.</td></tr>
+<tr><td>Partial</td><td>Part of the Moon enters the umbra.</td></tr>
+<tr><td>Penumbral</td><td>A subtle dimming.</td></tr>
+</table>
+<div class="sim" id="solar">What you see as the Moon crosses the Sun. Change the Moon’s apparent size to switch between total and annular, and the miss distance to make it partial.</div>
+<div class="warn"><p><strong>Eye safety.</strong> Never look at the Sun, even mostly covered, without a certified solar filter (ISO 12312-2) or a projection method. Ordinary sunglasses, smoked glass or exposed film are not safe. Optics need a filter over the front. Only during the brief total phase of a total eclipse is it safe to look unaided.</p></div>
+<div class="sim" id="lunar">The Moon passing through the Earth’s shadow. The red tint in the umbra is refracted sunset light.</div>
+
+<h2>Why not every month?</h2>
+<p>The Moon’s orbit is tilted 5.1° to the ecliptic. Most new and full Moons pass above or below the line. Eclipses need the Moon near a <strong>node</strong> while the Sun is near the same line: two or three <strong>eclipse seasons</strong> a year, spaced 173 days apart. Each year has at least two solar eclipses, and at most seven eclipses of both kinds together.</p>
+<div class="sim" id="nodes">The tilted lunar orbit carried around the Sun. Only when the line of nodes points at the Sun can shadows connect.</div>
+
+<h2>The saros</h2>
+<p>223 synodic months = 6585.32 days (18 years, 10 or 11 days, and 8 hours) is very nearly 239 anomalistic and 242 draconic months. After one saros a similar eclipse recurs, shifted about 120° west because of the extra third of a day. Three saros (54 years 34 days, the <em>exeligmos</em>) brings it back to roughly the same longitude.</p>
+
+<h2>Eclipses to come, 2027–2036</h2>
+<p>Dates and data from NASA Goddard’s eclipse decade tables (predictions by Fred Espenak). Dates are calendar dates of greatest eclipse in Terrestrial Time.</p>
+<h3>Solar</h3>
+<table>
+<tr><th>Date</th><th>Type</th><th>Magnitude</th><th>Longest central phase</th><th>Where (summary)</th></tr>
+<tr><td>6 Feb 2027</td><td>Annular</td><td>0.928</td><td>7 min 51 s</td><td>Chile, Argentina, Atlantic; partial in South America, west and south Africa</td></tr>
+<tr><td>2 Aug 2027</td><td>Total</td><td>1.079</td><td>6 min 23 s</td><td>Spain, North Africa, Egypt, Saudi Arabia, Yemen, Somalia; partial across Europe</td></tr>
+<tr><td>26 Jan 2028</td><td>Annular</td><td>0.921</td><td>10 min 27 s</td><td>Ecuador, Peru, Brazil, Suriname, Spain, Portugal</td></tr>
+<tr><td>22 Jul 2028</td><td>Total</td><td>1.056</td><td>5 min 10 s</td><td>Australia, New Zealand</td></tr>
+<tr><td>14 Jan 2029</td><td>Partial</td><td>0.871</td><td>–</td><td>North and Central America</td></tr>
+<tr><td>12 Jun 2029</td><td>Partial</td><td>0.458</td><td>–</td><td>Arctic, Scandinavia, Alaska, northern Asia and Canada</td></tr>
+<tr><td>11 Jul 2029</td><td>Partial</td><td>0.230</td><td>–</td><td>Southern Chile and Argentina</td></tr>
+<tr><td>5 Dec 2029</td><td>Partial</td><td>0.891</td><td>–</td><td>Southern Argentina and Chile, Antarctica</td></tr>
+<tr><td>1 Jun 2030</td><td>Annular</td><td>0.944</td><td>5 min 21 s</td><td>Algeria, Tunisia, Greece, Turkey, Russia, northern China, Japan</td></tr>
+<tr><td>25 Nov 2030</td><td>Total</td><td>1.047</td><td>3 min 44 s</td><td>Botswana, South Africa, Australia</td></tr>
+<tr><td>21 May 2031</td><td>Annular</td><td>0.959</td><td>5 min 26 s</td><td>Angola to Tanzania, southern India, Malaysia, Indonesia</td></tr>
+<tr><td>14 Nov 2031</td><td>Hybrid</td><td>1.011</td><td>1 min 08 s</td><td>Pacific, Panama</td></tr>
+<tr><td>9 May 2032</td><td>Annular</td><td>0.996</td><td>0 min 22 s</td><td>South Atlantic; partial in southern South America and Africa</td></tr>
+<tr><td>3 Nov 2032</td><td>Partial</td><td>0.855</td><td>–</td><td>Asia</td></tr>
+<tr><td>30 Mar 2033</td><td>Total</td><td>1.046</td><td>2 min 37 s</td><td>Alaska, eastern Russia; partial in North America</td></tr>
+<tr><td>23 Sep 2033</td><td>Partial</td><td>0.689</td><td>–</td><td>Southern South America, Antarctica</td></tr>
+<tr><td>20 Mar 2034</td><td>Total</td><td>1.046</td><td>4 min 09 s</td><td>Nigeria to Egypt, Saudi Arabia, Iran, Pakistan, India, China</td></tr>
+<tr><td>12 Sep 2034</td><td>Annular</td><td>0.974</td><td>2 min 58 s</td><td>Chile, Bolivia, Argentina, Paraguay, Brazil</td></tr>
+<tr><td>9 Mar 2035</td><td>Annular</td><td>0.992</td><td>0 min 48 s</td><td>New Zealand, Pacific</td></tr>
+<tr><td>2 Sep 2035</td><td>Total</td><td>1.032</td><td>2 min 54 s</td><td>China, Korea, Japan, Pacific</td></tr>
+<tr><td>27 Feb 2036</td><td>Partial</td><td>0.629</td><td>–</td><td>Antarctica, southern Australia, New Zealand</td></tr>
+<tr><td>23 Jul 2036</td><td>Partial</td><td>0.199</td><td>–</td><td>South Atlantic</td></tr>
+<tr><td>21 Aug 2036</td><td>Partial</td><td>0.862</td><td>–</td><td>Alaska, Canada, Arctic, western Europe, northwest Africa</td></tr>
+</table>
+<h3>Lunar (umbral eclipses)</h3>
+<table>
+<tr><th>Date</th><th>Type</th><th>Umbral magnitude</th><th>Duration (totality)</th><th>Visible from</th></tr>
+<tr><td>12 Jan 2028</td><td>Partial</td><td>0.066</td><td>56 min</td><td>Americas, Europe, Africa</td></tr>
+<tr><td>6 Jul 2028</td><td>Partial</td><td>0.389</td><td>2 h 21 min</td><td>Europe, Africa, Asia, Australia</td></tr>
+<tr><td>31 Dec 2028</td><td>Total</td><td>1.246</td><td>3 h 29 min (1 h 11 min)</td><td>Europe, Africa, Asia, Australia, Pacific</td></tr>
+<tr><td>26 Jun 2029</td><td>Total</td><td>1.844</td><td>3 h 40 min (1 h 42 min)</td><td>Americas, Europe, Africa, Middle East</td></tr>
+<tr><td>20 Dec 2029</td><td>Total</td><td>1.117</td><td>3 h 33 min (54 min)</td><td>Americas, Europe, Africa, Asia</td></tr>
+<tr><td>15 Jun 2030</td><td>Partial</td><td>0.502</td><td>2 h 24 min</td><td>Europe, Africa, Asia, Australia</td></tr>
+<tr><td>25 Apr 2032</td><td>Total</td><td>1.191</td><td>3 h 31 min (1 h 06 min)</td><td>East Africa, Asia, Australia, Pacific</td></tr>
+<tr><td>18 Oct 2032</td><td>Total</td><td>1.103</td><td>3 h 16 min (47 min)</td><td>Africa, Europe, Asia, Australia</td></tr>
+<tr><td>14 Apr 2033</td><td>Total</td><td>1.094</td><td>3 h 35 min (49 min)</td><td>Europe, Africa, Asia, Australia</td></tr>
+<tr><td>8 Oct 2033</td><td>Total</td><td>1.350</td><td>3 h 22 min (1 h 19 min)</td><td>Asia, Australia, Pacific, Americas</td></tr>
+<tr><td>28 Sep 2034</td><td>Partial</td><td>0.014</td><td>27 min</td><td>Americas, Europe, Africa</td></tr>
+<tr><td>19 Aug 2035</td><td>Partial</td><td>0.104</td><td>1 h 17 min</td><td>Americas, Europe, Africa, Middle East</td></tr>
+<tr><td>11 Feb 2036</td><td>Total</td><td>1.299</td><td>3 h 22 min (1 h 14 min)</td><td>Americas, Europe, Africa, Asia, western Australia</td></tr>
+<tr><td>7 Aug 2036</td><td>Total</td><td>1.454</td><td>3 h 51 min (1 h 35 min)</td><td>Americas, Europe, Africa, western Asia</td></tr>
+</table>
+<p>For local times and exact paths see <a href="https://science.nasa.gov/eclipses/future-eclipses/">NASA’s future eclipses page</a>.</p>
+
+<h2>What to watch for during totality</h2>
+<ul>
+<li><strong>Shadow bands</strong> rippling on pale surfaces just before and after.</li>
+<li><strong>Baily’s beads</strong> and the <strong>diamond ring</strong> as sunlight slips through lunar valleys.</li>
+<li>The pink <strong>chromosphere</strong> and prominences, then the pearly <strong>corona</strong>.</li>
+<li>Planets and bright stars; a sunset glow all round the horizon; a drop in temperature; birds going to roost.</li>
+</ul>
+
+<h2>Eclipses in science</h2>
+<p>Helium was first identified in the Sun’s spectrum (1868) thanks to eclipse-era spectroscopy. The 1919 eclipse expeditions measured starlight bent by the Sun, as general relativity predicted. Ancient eclipse records reveal how the Earth’s rotation has slowed. In the far future the receding Moon will be too small for total eclipses: some 600 million years from now.</p>
+</main>
+<script>
+C.page('eclipses');
+C.sim('solar', {
+  height: 340, animate: true,
+  controls: [
+    { id: 'm', label: 'Moon size / Sun size', min: 0.9, max: 1.08, step: 0.002, value: 1.03 },
+    { id: 'off', label: 'Miss distance', min: 0, max: 1.8, step: 0.01, value: 0, unit: ' solar radii' }
+  ],
+  draw: s => {
+    const g = s.ctx, R = Math.min(64, s.w * 0.14), cx = s.w / 2, cy = s.h / 2;
+    const x = (C.mod(s.t * 0.22, 2) - 1) * 2.6, mr = s.p.m, y = s.p.off;
+    const d = Math.hypot(x, y);
+    const overlap = () => {
+      if (d >= 1 + mr) return 0;
+      if (d <= Math.abs(mr - 1)) return Math.min(1, mr * mr);
+      const a = Math.acos((d * d + 1 - mr * mr) / (2 * d)), b = Math.acos((d * d + mr * mr - 1) / (2 * d * mr));
+      return (a + mr * mr * b - 0.5 * Math.sqrt((-d + 1 + mr) * (d + 1 - mr) * (d - 1 + mr) * (d + 1 + mr))) / Math.PI;
+    };
+    const f = overlap(), total = f >= 0.99999;
+    const dark = total ? 1 : f ** 6 * 0.8;
+    g.fillStyle = 'rgb(' + [Math.round(90 - 82 * dark), Math.round(150 - 138 * dark), Math.round(215 - 185 * dark)] + ')';
+    g.fillRect(0, 0, s.w, s.h);
+    if (total) {
+      C.stars(g, s.w, s.h, 40, 9);
+      const gr = g.createRadialGradient(cx, cy, R, cx, cy, R * 2.6); gr.addColorStop(0, 'rgba(240,245,255,.85)'); gr.addColorStop(1, 'rgba(200,215,255,0)');
+      C.dot(g, cx, cy, R * 2.6, gr);
+      for (let i = 0; i < 46; i++) { const a = i / 46 * C.TAU, L = R * (1.4 + 0.9 * Math.abs(Math.sin(i * 2.7)) * (0.4 + Math.abs(Math.cos(a)))); C.line(g, cx + R * Math.cos(a), cy + R * Math.sin(a), cx + L * Math.cos(a), cy + L * Math.sin(a), 'rgba(235,240,255,.28)', 2); }
+      for (const a of [0.7, 2.9, 4.6]) C.dot(g, cx + R * 1.01 * Math.cos(a), cy + R * 1.01 * Math.sin(a), 4, '#ff6f8f');
+    } else C.dot(g, cx, cy, R, '#ffe27a');
+    C.dot(g, cx + x * R, cy - y * R, mr * R, total ? '#05060a' : 'rgb(' + [Math.round(60 * (1 - dark)), Math.round(100 * (1 - dark)), Math.round(150 * (1 - dark))] + ')');
+    const centralMax = y <= Math.abs(mr - 1);
+    s.out('Sun’s disc covered now: <b>' + (100 * f).toFixed(1) + '%</b> · at mid-eclipse this geometry is <b>' + (y >= 1 + mr ? 'no eclipse' : !centralMax ? 'partial' : mr >= 1 ? 'total' : 'annular') + '</b>');
+  }
+});
+C.sim('lunar', {
+  height: 340, animate: true,
+  controls: [{ id: 'off', label: 'Path offset from shadow centre', min: -3.6, max: 3.6, step: 0.05, value: 0.4, unit: ' Moon radii' }],
+  draw: s => {
+    const g = s.ctx, m = Math.min(26, s.w / 22), cx = s.w / 2, cy = s.h / 2;
+    const U = 2.65 * m, P = 4.65 * m, x = (C.mod(s.t * 0.18, 2) - 1) * (P + 2 * m), y = s.p.off * m;
+    C.stars(g, s.w, s.h, 90, 4);
+    const gr = g.createRadialGradient(cx, cy, U, cx, cy, P); gr.addColorStop(0, 'rgba(70,40,60,.75)'); gr.addColorStop(1, 'rgba(70,60,90,.1)');
+    C.dot(g, cx, cy, P, gr); C.dot(g, cx, cy, U, 'rgba(60,18,14,.9)');
+    C.ring(g, cx, cy, U, C.col.red, 1, [5, 4]); C.ring(g, cx, cy, P, C.col.dim, 1, [3, 5]);
+    C.text(g, 'umbra', cx, cy - U + 12, C.col.red, 11, 'center'); C.text(g, 'penumbra', cx, cy - P + 12, C.col.dim, 11, 'center');
+    const mx = cx + x, my = cy - y;
+    const dist = Math.hypot(x, y);
+    g.save(); g.beginPath(); g.arc(mx, my, m, 0, C.TAU); g.clip();
+    g.fillStyle = dist < P + m ? '#cfcabb' : '#eeeadb'; g.fillRect(mx - m, my - m, 2 * m, 2 * m);
+    if (dist < P) { g.fillStyle = 'rgba(30,20,40,' + 0.45 * C.clamp((P - dist) / (P - U), 0, 1) + ')'; g.fillRect(mx - m, my - m, 2 * m, 2 * m); }
+    C.dot(g, cx, cy, U, dist + m < U ? 'rgba(170,60,30,.88)' : 'rgba(110,35,20,.92)');
+    g.restore();
+    const best = Math.abs(y);
+    s.out('This path gives a <b>' + (best + m <= U ? 'total' : best - m < U ? 'partial' : best - m < P ? 'penumbral' : 'no') + '</b> eclipse.');
+  }
+});
+C.sim('nodes', {
+  height: 400, animate: true,
+  controls: [{ id: 'x', label: 'Tilt drawn', min: 5.1, max: 40, step: 0.1, value: 25, unit: '°' }],
+  draw: s => {
+    const g = s.ctx, yr = C.mod(s.t * 0.07, 1), R = Math.min(s.w * 0.36, s.h * 0.8), cx = s.w / 2, cy = s.h / 2;
+    const V = C.view(0, 0.5, cx, cy, 1);
+    const ring = []; for (let i = 0; i <= 100; i++) ring.push(V([R * Math.cos(i / 100 * C.TAU), R * Math.sin(i / 100 * C.TAU), 0]));
+    C.poly(g, ring, C.col.grid, 1.5); C.sunGlow(g, cx, cy, 11);
+    const tilt = s.p.x * C.D, node = 0.35 - yr * C.TAU / 18.6, r = Math.min(60, R * 0.25);
+    const draw = (t, faded) => {
+      const E = [R * Math.cos(t), R * Math.sin(t), 0];
+      const pt = u => { const q = A.orient(r * Math.cos(u), r * Math.sin(u), tilt, node, 0); return V([E[0] + q[0], E[1] + q[1], q[2]]); };
+      g.save(); g.globalAlpha = faded ? 0.4 : 1;
+      const up = [], dn = [];
+      for (let i = 0; i <= 80; i++) { const u = i / 80 * C.TAU; up.push(Math.sin(u) >= 0 ? pt(u) : null); dn.push(Math.sin(u) <= 0 ? pt(u) : null); }
+      C.poly(g, up, C.col.orange, 1.8); C.poly(g, dn, C.col.blue, 1.8);
+      const a = pt(0), b = pt(Math.PI); C.line(g, a[0], a[1], b[0], b[1], C.col.sun, 1.5, [4, 3]);
+      const e = V(E); C.dot(g, e[0], e[1], 8, C.col.earth);
+      if (!faded) { const m = pt(s.t * 5); C.dot(g, m[0], m[1], 4.5, C.col.moon); }
+      g.restore();
+    };
+    for (let i = 0; i < 4; i++) draw(i * Math.PI / 2, true);
+    const t = yr * C.TAU; draw(t, false);
+    const diff = Math.abs(C.mod(t - node + Math.PI / 2, Math.PI) - Math.PI / 2) / C.D;
+    s.out(diff < 17 ? '<b style="color:#ffd44d">Eclipse season:</b> the line of nodes points almost at the Sun.' : 'Between seasons: new and full Moons miss. Line of nodes is ' + diff.toFixed(0) + '° from the Sun.');
+    C.text(g, 'orange: Moon north of the ecliptic · blue: south', 12, 18, C.col.dim, 12);
+  }
+});
+</script>
+</body></html>

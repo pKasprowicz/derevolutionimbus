@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Moon · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>The Moon</h1>
+<p class="lead">Our unusually large companion lights the night, raises the tides, steadies the Earth’s tilt and makes total eclipses possible.</p>
+
+<h2>Phases</h2>
+<p>Half of the Moon is always sunlit. The phase is just how much of that half faces us, and depends on the angle between Sun and Moon in the sky. The phases are <strong>not</strong> caused by the Earth’s shadow.</p>
+<div class="sim" id="phase">Left: looking down on the north pole, sunlight from the right. Right: the Moon as seen from the northern hemisphere. Drag the age slider or press play.</div>
+<table>
+<tr><th>Phase</th><th>Age (days)</th><th>Rises about</th><th>Highest about</th><th>Sets about</th></tr>
+<tr><td>New Moon</td><td>0</td><td>sunrise</td><td>noon</td><td>sunset</td></tr>
+<tr><td>Waxing crescent</td><td>1–6</td><td>morning</td><td>afternoon</td><td>evening</td></tr>
+<tr><td>First quarter</td><td>7.4</td><td>noon</td><td>sunset</td><td>midnight</td></tr>
+<tr><td>Waxing gibbous</td><td>8–14</td><td>afternoon</td><td>evening</td><td>small hours</td></tr>
+<tr><td>Full Moon</td><td>14.8</td><td>sunset</td><td>midnight</td><td>sunrise</td></tr>
+<tr><td>Waning gibbous</td><td>16–21</td><td>evening</td><td>small hours</td><td>morning</td></tr>
+<tr><td>Last quarter</td><td>22.1</td><td>midnight</td><td>sunrise</td><td>noon</td></tr>
+<tr><td>Waning crescent</td><td>23–29</td><td>small hours</td><td>morning</td><td>afternoon</td></tr>
+</table>
+<p>In the southern hemisphere the picture is turned upside down: the waxing Moon is lit on the left. The faint glow of the “dark” part of a thin crescent is <strong>earthshine</strong>: sunlight reflected off the Earth, to the Moon and back.</p>
+
+<h2>Five kinds of month</h2>
+<table>
+<tr><th>Month</th><th>Days</th><th>Returns to the same…</th></tr>
+<tr><td>Synodic</td><td>29.530589</td><td>phase</td></tr>
+<tr><td>Sidereal</td><td>27.321662</td><td>star</td></tr>
+<tr><td>Anomalistic</td><td>27.554550</td><td>perigee</td></tr>
+<tr><td>Draconic</td><td>27.212221</td><td>orbital node</td></tr>
+<tr><td>Tropical</td><td>27.321582</td><td>equinox longitude</td></tr>
+</table>
+<p>The orbit: mean distance 384,400 km (about 30 Earth diameters), eccentricity 0.055, inclined 5.1° to the ecliptic.</p>
+<div class="sim" id="dist">The distance to the Moon over a year, from a short series approximation, with full and new Moons marked. A full Moon near perigee is popularly called a supermoon.</div>
+
+<h2>Supermoon and Moon illusion</h2>
+<p>A perigee full Moon is about 14% wider and 30% brighter than an apogee one: real, but hard to notice without comparison. The huge-looking Moon on the horizon is an illusion of perception; measure it with a pill held at arm’s length and it does not change.</p>
+<div class="sim" id="size">Apparent size of the Moon at perigee and apogee, compared.</div>
+
+<h2>One face, and a bit more: libration</h2>
+<p>The Moon turns once per orbit, so it keeps the same face to us (tidal locking). But it does not turn in lockstep instant by instant: the spin is uniform while the orbital speed is not, and the axis is tilted about 6.7° to the orbit. So we peek around the edges and see in total about 59% of the surface.</p>
+<div class="sim" id="lib">A schematic Moon with a longitude–latitude grid and an exaggerated wobble. The red dot is the mean centre of the near side.</div>
+
+<h2>Height in the sky</h2>
+<p>The full Moon is opposite the Sun, so it does the Sun’s job in reverse: high and long in winter, low and brief in summer. The inclination of its orbit, together with the 18.6-year nodal cycle, lets its declination reach up to ±28.6° at a <strong>major lunar standstill</strong> (as in 2024–2025) and only ±18.3° at a minor one.</p>
+<p>The <strong>harvest moon</strong>, the full Moon nearest the September equinox, rises only a little later each evening in northern latitudes, because its path then makes a shallow angle with the horizon.</p>
+
+<h2>Origin and slow retreat</h2>
+<p>The leading idea is that the Moon formed from debris after a Mars-sized body struck the young Earth about 4.5 billion years ago. Laser ranging off reflectors left by Apollo and Lunokhod shows it receding by about 3.8 cm a year as tides transfer angular momentum outward; the day lengthens correspondingly.</p>
+
+<h2>Surface at a glance</h2>
+<ul>
+<li><strong>Maria</strong>, the dark “seas”, are ancient lava plains, mostly on the near side.</li>
+<li><strong>Highlands</strong> are older, brighter, heavily cratered.</li>
+<li>Craters with bright rays, such as Tycho and Copernicus, are comparatively young.</li>
+<li>Best telescope or binocular views are along the <strong>terminator</strong>, where long shadows show relief.</li>
+</ul>
+
+<h2>Lunar words</h2>
+<p><strong>Blue moon</strong> usually means a second full Moon within one calendar month (older usage: the third of four in a season). Traditional month names such as Wolf Moon or Harvest Moon are folklore, not astronomy.</p>
+</main>
+<script>
+C.page('moon');
+const SYN = 29.530589;
+function phaseDisc(g, x, y, r, angle) {   // angle: elongation from the Sun, 0 = new, PI = full
+  C.dot(g, x, y, r, '#1d2233');
+  const k = Math.cos(angle), waxing = C.mod(angle, C.TAU) < Math.PI;
+  g.save(); g.translate(x, y); if (!waxing) g.scale(-1, 1);
+  g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
+  g.ellipse(0, 0, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, k > 0);
+  g.fillStyle = '#e8e6da'; g.fill(); g.restore();
+  // a few maria, drawn freehand
+  g.save(); g.beginPath(); g.arc(x, y, r, 0, C.TAU); g.clip(); g.globalAlpha = 0.16;
+  [[-0.3, -0.45, 0.27], [0.15, -0.42, 0.17], [0.38, -0.15, 0.2], [0.55, 0.12, 0.13], [-0.55, -0.05, 0.3], [-0.2, 0.35, 0.2], [0.68, -0.32, 0.09]].forEach(m => C.dot(g, x + m[0] * r, y + m[1] * r, m[2] * r, '#000'));
+  g.restore();
+}
+C.sim('phase', {
+  height: 380, animate: true,
+  controls: [{ id: 'age', label: 'Age', min: 0, max: SYN, step: 0.01, value: 4, fmt: v => v.toFixed(1) + ' days' }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('age', +C.mod(s.p.age + s.dt * 2.5, SYN).toFixed(3));
+    const a = s.p.age / SYN * C.TAU;
+    const lw = s.w * 0.55, cx = lw * 0.45, cy = s.h / 2, R = Math.min(lw * 0.33, s.h * 0.36);
+    for (let i = -3; i <= 3; i++) C.arrow(g, lw * 0.98, cy + i * 38, lw * 0.98 - 34, cy + i * 38, C.col.sun, 1.5);
+    C.ring(g, cx, cy, R, C.col.grid, 1.5);
+    C.globe(g, cx, cy, Math.min(30, R * 0.28), { lat0: 90, lon0: 0, sun: [0, 1, 0] });
+    for (let i = 0; i < 8; i++) {
+      const t = i / 8 * C.TAU, x = cx + R * Math.cos(t), y = cy - R * Math.sin(t);
+      C.dot(g, x, y, 8, '#333a50'); g.beginPath(); g.arc(x, y, 8, -Math.PI / 2, Math.PI / 2); g.fillStyle = '#9a9a92'; g.fill();
+    }
+    const mx = cx + R * Math.cos(a), my = cy - R * Math.sin(a);
+    C.dot(g, mx, my, 13, '#333a50'); g.beginPath(); g.arc(mx, my, 13, -Math.PI / 2, Math.PI / 2); g.fillStyle = '#eceade'; g.fill();
+    C.line(g, cx, cy, mx, my, 'rgba(255,255,255,.3)', 1, [3, 4]);
+    const r2 = Math.min(s.w * 0.18, s.h * 0.38);
+    phaseDisc(g, lw + (s.w - lw) / 2, cy, r2, a);
+    const names = ['New Moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full Moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
+    const name = names[Math.floor(C.mod(s.p.age / SYN * 8 + 0.5, 8))];
+    C.text(g, name, lw + (s.w - lw) / 2, 22, C.col.fg, 15, 'center');
+    s.out('Illuminated: <b>' + (50 * (1 - Math.cos(a))).toFixed(0) + '%</b> · elongation from the Sun ' + (a / C.D).toFixed(0) + '° · crosses the meridian about ' + C.hm(12 + s.p.age / SYN * 24) + ' solar time');
+  }
+});
+C.sim('dist', {
+  height: 340,
+  controls: [{ id: 'y', label: 'Year', min: 2000, max: 2050, value: 2027, fmt: String }],
+  draw: s => {
+    const g = s.ctx, j0 = A.jd(new Date(Date.UTC(s.p.y, 0, 1))), pts = [], marks = [];
+    let prev = null, best = { d: 1e9 };
+    for (let d = 0; d <= 365; d += 0.25) {
+      const m = A.moon(j0 + d), sun = A.sun(j0 + d), el = C.mod(m.lon - sun.lon, 360);
+      pts.push([d, m.dist / 1000]);
+      if (prev !== null) {
+        if (prev > 270 && el < 90) marks.push([d, m.dist, false]);
+        if (prev < 180 && el >= 180) { marks.push([d, m.dist, true]); if (m.dist < best.d) best = { d: m.dist, day: d }; }
+      }
+      prev = el;
+    }
+    const P = C.plot(g, { x: 52, y: 26, w: s.w - 68, h: s.h - 72, xmin: 0, xmax: 365, ymin: 352, ymax: 410, xticks: [0, 90, 181, 273], xfmt: d => C.doyLabel(d + 1), ylabel: 'thousand km', series: [{ pts, color: C.col.blue, width: 1.5 }] });
+    marks.forEach(m => { const x = P.X(m[0]), y = P.Y(m[1] / 1000); if (m[2]) C.dot(g, x, y, 5, '#f2f0e0'); else { C.dot(g, x, y, 5, '#0a0e1a'); C.ring(g, x, y, 5, '#f2f0e0', 1.5); } });
+    s.out('White dots: full Moons; rings: new Moons. Closest full Moon of ' + s.p.y + ': about <b>' + C.doyLabel(best.day + 1) + '</b>, ' + C.fmt(best.d / 1000) + ' thousand km (accuracy of this model: roughly ±1,000 km and a few hours).');
+  }
+});
+C.sim('size', {
+  height: 280,
+  draw: s => {
+    const g = s.ctx, R = Math.min(s.w * 0.2, s.h * 0.36);
+    phaseDisc(g, s.w * 0.28, s.h / 2 - 6, R, Math.PI);
+    phaseDisc(g, s.w * 0.72, s.h / 2 - 6, R * 356500 / 406700, Math.PI);
+    C.text(g, 'perigee ≈ 356,500 km · 33.5′', s.w * 0.28, s.h - 14, C.col.fg, 12, 'center');
+    C.text(g, 'apogee ≈ 406,700 km · 29.4′', s.w * 0.72, s.h - 14, C.col.fg, 12, 'center');
+  }
+});
+C.sim('lib', {
+  height: 340, animate: true,
+  controls: [{ id: 'x', label: 'Exaggeration', min: 1, max: 4, step: 0.1, value: 2 }],
+  draw: s => {
+    const g = s.ctx, R = s.h * 0.42, cx = s.w / 2, cy = s.h / 2;
+    const lon = 6.3 * Math.sin(s.t * 1.3) * s.p.x * C.D, lat = 6.7 * Math.sin(s.t * 1.3 * 27.32 / 27.55 + 1.6) * s.p.x * C.D;
+    const P = (lo, la) => {
+      const l = lo + lon, x = Math.cos(la) * Math.sin(l), y = Math.sin(la), z = Math.cos(la) * Math.cos(l);
+      const y2 = y * Math.cos(lat) - z * Math.sin(lat), z2 = y * Math.sin(lat) + z * Math.cos(lat);
+      return z2 > 0 ? [cx + R * x, cy - R * y2] : null;
+    };
+    C.dot(g, cx, cy, R, '#b9b8b0');
+    [[-0.25, 0.55, 0.22], [0.3, 0.45, 0.14], [0.55, 0.15, 0.17], [0.85, -0.1, 0.12], [-0.9, 0.1, 0.3], [-0.3, -0.35, 0.16], [1.55, 0.2, 0.15], [-1.7, -0.1, 0.12]].forEach(m => {
+      const pts = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * C.TAU; pts.push(P(m[0] + m[2] * Math.cos(a) / Math.cos(m[1]), m[1] + m[2] * Math.sin(a))); }
+      C.poly(g, pts.filter(Boolean), null, 0, true, 'rgba(50,55,70,.45)');
+    });
+    for (let lo = -180; lo < 180; lo += 30) { const pts = []; for (let la = -90; la <= 90; la += 5) pts.push(P(lo * C.D, la * C.D)); C.poly(g, pts, Math.abs(lo) === 90 ? C.col.sun : 'rgba(30,40,70,.4)', Math.abs(lo) === 90 ? 2 : 1); }
+    for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = -180; lo <= 180; lo += 5) pts.push(P(lo * C.D, la * C.D)); C.poly(g, pts, 'rgba(30,40,70,.4)', 1); }
+    const c = P(0, 0); if (c) C.dot(g, c[0], c[1], 5, C.col.red);
+    C.text(g, 'yellow: the mean edge of the near side', 12, 18, C.col.sun, 12);
+  }
+});
+</script>
+</body></html>

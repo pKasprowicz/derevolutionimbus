@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light in the atmosphere · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Light in the atmosphere</h1>
+<p class="lead">Everything astronomical reaches us through air, which scatters, bends and splits light, and paints the sky while doing it.</p>
+
+<h2>Why the sky is blue and sunsets are red</h2>
+<p>Air molecules are much smaller than the wavelength of light and scatter it by the <strong>Rayleigh</strong> law, strongly favouring short waves:</p>
+<div class="eq">I \propto \frac{1}{\lambda^4}</div>
+<p>Blue (450 nm) scatters about 4.4 times more than red (650 nm), so blue light arrives from all over the sky. At sunset the direct rays cross dozens of times more air, the blue is scattered out on the way, and what is left is orange and red. (The sky is not violet because sunlight contains less violet, some is absorbed high up, and our eyes are less sensitive to it.)</p>
+<div class="sim" id="sky">A simplified single-scattering model. Lower the Sun to see the colours change.</div>
+<p>Cloud droplets are much larger than the wavelength and scatter all colours alike (<strong>Mie</strong> scattering), so clouds are white or grey. On Mars, fine dust makes the daytime sky butterscotch and the sunset bluish.</p>
+
+<h2>Refraction</h2>
+<p>Air bends starlight so that objects appear higher than they are: nothing at the zenith, about 1′ at 45°, and about 34′ on the horizon, more than the Sun’s diameter. When you see the setting Sun just touching the horizon, it has geometrically already set.</p>
+<div class="eq">R \approx \frac{1.02'}{\tan\left(h + \frac{10.3^\circ}{h + 5.11^\circ}\right)}</div>
+<div class="sim" id="refr">True and apparent position of the setting Sun. The lower limb is lifted more than the upper, squashing the disc.</div>
+<p>The <strong>green flash</strong> is a brief emerald rim at the last moment of sunset: the atmosphere acts as a weak prism, red sets first, blue is scattered away, green remains. It needs a clean, flat horizon.</p>
+<h3>Twinkling</h3>
+<p>Turbulent cells of air at slightly different temperatures shift and focus starlight many times a second. Astronomers call the blurring <em>seeing</em> and correct it with adaptive optics.</p>
+
+<h2>Rainbows</h2>
+<p>Sunlight enters a raindrop, reflects once inside and leaves, concentrated at about 42° from the point opposite the Sun. Red is on the outside. A second reflection gives a fainter secondary bow near 51° with reversed colours; between them is the darker <strong>Alexander’s band</strong>. You can never reach a rainbow, and each observer sees their own.</p>
+<div class="sim" id="bow">Rays through a spherical drop, traced with Snell’s law. The rays bunch up at the rainbow angle.</div>
+
+<h2>Ice halos</h2>
+<figure>
+<svg viewBox="0 0 720 320" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Halo, sun dogs, tangent arc, pillar and circumzenithal arc">
+ <rect width="720" height="320" fill="#1d3f6e"/><rect y="285" width="720" height="35" fill="#20301f"/>
+ <g fill="none" stroke-width="4"><circle cx="360" cy="190" r="90" stroke="#f3e3c0"/><circle cx="360" cy="190" r="175" stroke="#f3e3c0" opacity=".25" stroke-width="3"/>
+ <path d="M305 105Q360 92 415 105" stroke="#ffd9a0"/><path d="M322 37Q360 56 398 37" stroke="#ffb46b"/><path d="M50 190H670" stroke="#fff" opacity=".22" stroke-width="2"/><path d="M360 110V275" stroke="#ffe7a8" opacity=".45" stroke-width="7"/></g>
+ <circle cx="360" cy="190" r="14" fill="#fff6c8"/>
+ <ellipse cx="270" cy="190" rx="14" ry="8" fill="#ffcf8a"/><ellipse cx="450" cy="190" rx="14" ry="8" fill="#ffcf8a"/>
+ <text x="455" y="128">22° halo</text><text x="540" y="58">46° halo (rare)</text><text x="465" y="212">sun dog (parhelion)</text><text x="160" y="212">sun dog</text><text x="405" y="36">circumzenithal arc</text><text x="420" y="98">upper tangent arc</text><text x="370" y="272">sun pillar</text><text x="55" y="182">parhelic circle</text>
+</svg>
+<figcaption>Hexagonal ice crystals in thin cirrus create halos; their orientation decides which arcs appear. Sketch with approximate proportions.</figcaption>
+</figure>
+<p>A <strong>corona</strong> is different: small coloured rings right around the Sun or Moon caused by diffraction in uniform droplets. <strong>Iridescent clouds</strong> and the <strong>glory</strong> around an aircraft’s shadow share that cause.</p>
+
+<h2>Shadows of the Earth</h2>
+<p>Just after sunset look east: a dark blue-grey band rises from the horizon, the Earth’s own shadow on the air, topped by the pink <strong>Belt of Venus</strong>. <strong>Crepuscular rays</strong> are shadows of clouds or mountains; they look as if they diverge only because of perspective.</p>
+
+<h2>Extinction and seeing the faint</h2>
+<p>Even clean air dims a star at the zenith by about 0.2 magnitudes, and several magnitudes near the horizon. That is why observatories stand on high, dry mountains and why some telescopes go to space, where ultraviolet, X-rays and much infrared can be seen at all.</p>
+</main>
+<script>
+C.page('atmosphere');
+/* single-scattering sky colour for view elevation el and sun elevation su (degrees), angle gamma between them */
+function skyColor(el, su, cosg) {
+  const air = h => 1 / (Math.sin(Math.max(h, 0) * C.D) + 0.50572 * Math.pow(Math.max(h, 0) + 6.07995, -1.6364));
+  const tau = [0.04, 0.095, 0.23], mv = air(el), ms = air(su);
+  const lit = C.clamp((su + 8) / 8, 0, 1);
+  const phase = 0.75 * (1 + cosg * cosg);
+  return tau.map(t => {
+    const scattered = (1 - Math.exp(-t * mv)) * Math.exp(-t * ms * 0.55);
+    const glare = Math.pow(Math.max(0, cosg), 24) * 0.5 * Math.exp(-t * ms);
+    return Math.round(255 * C.clamp((1 - Math.exp(-(scattered * phase * 3.2 + glare) * 1.4)) * (0.04 + 0.96 * lit), 0, 1));
+  });
+}
+C.sim('sky', {
+  height: 340, animate: true, autoplay: false,
+  controls: [{ id: 'su', label: 'Sun elevation', min: -8, max: 70, step: 0.5, value: 30, unit: '°' }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('su', Math.round((-8 + C.mod(s.p.su + 8 - s.dt * 8, 78)) * 10) / 10);
+    const su = s.p.su, step = 6, H = s.h - 30;
+    for (let y = 0; y < H; y += step) for (let x = 0; x < s.w; x += step) {
+      const el = 75 * (1 - y / H), az = (x / s.w - 0.5) * 130;
+      const cosg = Math.sin(el * C.D) * Math.sin(su * C.D) + Math.cos(el * C.D) * Math.cos(su * C.D) * Math.cos(az * C.D);
+      const c = skyColor(el, su, cosg);
+      g.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; g.fillRect(x, y, step + 0.5, step + 0.5);
+    }
+    if (su < 3) { g.globalAlpha = C.clamp(-su / 8, 0, 1); C.stars(g, s.w, H * 0.7, 80, 13); g.globalAlpha = 1; }
+    const sy = H * (1 - su / 75);
+    const warm = C.clamp(su / 20, 0, 1);
+    if (su > -0.5) C.dot(g, s.w / 2, sy, 11, 'rgb(255,' + Math.round(90 + 160 * warm) + ',' + Math.round(30 + 190 * warm) + ')');
+    g.fillStyle = '#0b140d'; g.fillRect(0, H, s.w, 30);
+    const air = 1 / (Math.sin(Math.max(su, 0) * C.D) + 0.50572 * Math.pow(Math.max(su, 0) + 6.07995, -1.6364));
+    s.out(su >= 0 ? 'Direct sunlight crosses ' + air.toFixed(1) + ' times the air it would at the zenith.' : 'The Sun is below the horizon: twilight.');
+  }
+});
+C.sim('refr', {
+  height: 320, animate: true,
+  controls: [{ id: 'h', label: 'True altitude of Sun centre', min: -1.2, max: 2, step: 0.01, value: 0.4, unit: '°' }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('h', +(-1.2 + C.mod(s.p.h + 1.2 - s.dt * 0.25, 3.2)).toFixed(3));
+    const R = h => 1.02 / Math.tan((h + 10.3 / (h + 5.11)) * C.D) / 60;
+    const k = s.h / 3.6, hz = s.h * 0.66, cx = s.w / 2, h = s.p.h, r = 0.267;
+    g.fillStyle = '#41284a'; g.fillRect(0, 0, s.w, hz);
+    const pts = [];
+    for (let i = 0; i <= 60; i++) { const a = i / 60 * C.TAU, y = h + r * Math.sin(a); const app = y + R(Math.max(y, -1.9)); pts.push([cx + r * Math.cos(a) * k, hz - app * k]); }
+    C.poly(g, pts, null, 0, true, '#ff9a3c');
+    g.fillStyle = 'rgba(9,20,30,.93)'; g.fillRect(0, hz, s.w, s.h - hz);
+    C.ring(g, cx, hz - h * k, r * k, '#fff', 1.2, [5, 4]);
+    C.line(g, 0, hz, s.w, hz, C.col.green, 1.5);
+    C.text(g, 'apparent Sun (orange)', 12, 18, '#ff9a3c', 12); C.text(g, 'true Sun (dashed)', 12, 36, C.col.fg, 12);
+    const hi = h + r, lo = h - r, flat = (hi + R(hi) - lo - R(lo)) / (2 * r);
+    s.out('Refraction at the centre: ' + (R(h) * 60).toFixed(1) + '′ · vertical diameter squeezed to ' + (100 * flat).toFixed(0) + '%');
+  }
+});
+C.sim('bow', {
+  height: 400,
+  controls: [
+    { id: 'n', label: 'Refractive index', min: 1.31, max: 1.36, step: 0.001, value: 1.333 },
+    { id: 'b', label: 'Highlighted ray (impact)', min: 0, max: 0.99, step: 0.005, value: 0.86 },
+    { id: 'k', label: 'Internal reflections', type: 'select', options: [['1', '1 (primary bow)'], ['2', '2 (secondary bow)']] }
+  ],
+  draw: s => {
+    const g = s.ctx, R = Math.min(s.w * 0.22, s.h * 0.3), cx = s.w * 0.55, cy = s.h / 2, K = +s.p.k;
+    const trace = (b, n, col, width) => {
+      const side = K === 1 ? 1 : -1, y0 = b * side;
+      let p = [-Math.sqrt(1 - y0 * y0), y0], d = [1, 0];
+      const refract = (d, nrm, eta) => { const c = -(d[0] * nrm[0] + d[1] * nrm[1]); const t = Math.sqrt(1 - eta * eta * (1 - c * c)); return [eta * d[0] + (eta * c - t) * nrm[0], eta * d[1] + (eta * c - t) * nrm[1]]; };
+      const pts = [[-3, y0], p.slice()];
+      d = refract(d, p, 1 / n);
+      for (let i = 0; i <= K; i++) {
+        const t = -2 * (p[0] * d[0] + p[1] * d[1]); p = [p[0] + d[0] * t, p[1] + d[1] * t];
+        pts.push(p.slice());
+        if (i < K) { const dn = d[0] * p[0] + d[1] * p[1]; d = [d[0] - 2 * dn * p[0], d[1] - 2 * dn * p[1]]; }
+      }
+      d = refract(d, [-p[0], -p[1]], n);
+      pts.push([p[0] + d[0] * 2.6, p[1] + d[1] * 2.6]);
+      C.poly(g, pts.map(q => [cx + q[0] * R, cy - q[1] * R]), col, width);
+      return Math.acos(C.clamp(-d[0], -1, 1)) / C.D;
+    };
+    C.dot(g, cx, cy, R, 'rgba(90,160,255,.18)'); C.ring(g, cx, cy, R, C.col.blue, 1.5);
+    for (let b = 0.04; b < 1; b += 0.06) trace(b, s.p.n, 'rgba(255,255,255,.2)', 1);
+    trace(s.p.b, 1.331, '#ff5a5a', 1.8); trace(s.p.b, 1.343, '#6a8cff', 1.8);
+    const ang = trace(s.p.b, s.p.n, C.col.sun, 2.5);
+    C.text(g, 'sunlight →', 12, cy - R - 16, C.col.sun, 12);
+    // stationary deviation: cos^2(i) = (n^2 - 1) / (K (K + 2))
+    const ii = Math.acos(Math.sqrt((s.p.n ** 2 - 1) / (K * (K + 2)))), rr = Math.asin(Math.sin(ii) / s.p.n);
+    const best = Math.abs(180 - C.mod((K * Math.PI + 2 * ii - 2 * (K + 1) * rr) / C.D, 360));
+    s.out('Highlighted ray leaves at ' + ang.toFixed(1) + '° from the antisolar direction · <b>rainbow angle for this index: ' + best.toFixed(1) + '°</b>');
+  }
+});
+</script>
+</body></html>

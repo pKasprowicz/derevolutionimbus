@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tides · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Tides</h1>
+<p class="lead">The Moon pulls harder on the near side of the Earth than on the centre, and harder on the centre than on the far side. That difference stretches the planet, giving two bulges and two high tides a day.</p>
+
+<h2>A force of differences</h2>
+<p>The Earth and Moon fall around their common centre of mass (about 4,670 km from the Earth’s centre, inside the planet). Subtract the acceleration of the Earth’s centre from the acceleration at each point, and what is left is the tidal field: stretching along the Earth–Moon line, squeezing across it.</p>
+<div class="eq">a_{tide} \approx \frac{2 G M R}{d^3}</div>
+<div class="sim" id="field">Arrows show the tidal field around the Earth. Toggle between the raw pull and what remains after subtracting the pull on the centre.</div>
+<p>Because of the <span class="m">d^3</span>, nearness beats mass: the Sun pulls on us about 180 times harder than the Moon, yet its tide is only about 46% of the Moon’s.</p>
+
+<h2>Spring and neap tides</h2>
+<p>At new and full Moon the two tides add (<strong>spring</strong> tides, nothing to do with the season). At the quarters they partly cancel (<strong>neap</strong> tides).</p>
+<div class="sim" id="spring">The idealised equilibrium tide at a point on the equator over a month, with the current combined bulge.</div>
+
+<h2>Why high water comes about 50 minutes later each day</h2>
+<p>While the Earth turns once, the Moon moves on about 13°. The lunar day is 24 h 50 min, so the dominant tide (called M2) has a period of 12 h 25 min.</p>
+<table><tr><th>Constituent</th><th>Period (h)</th><th>Cause</th></tr>
+<tr><td>M2</td><td>12.42</td><td>Main lunar semidiurnal</td></tr><tr><td>S2</td><td>12.00</td><td>Main solar semidiurnal</td></tr><tr><td>N2</td><td>12.66</td><td>Moon’s elliptical orbit</td></tr><tr><td>K1</td><td>23.93</td><td>Lunar and solar declination</td></tr><tr><td>O1</td><td>25.82</td><td>Lunar declination</td></tr></table>
+<p>Real tide tables are built by fitting dozens of such waves to measurements at each harbour.</p>
+<div class="sim" id="mix">Add waves yourself. Different mixtures give semidiurnal, mixed or diurnal tides, as found on different coasts.</div>
+
+<h2>The real ocean is not a smooth bulge</h2>
+<p>Continents are in the way and the water cannot keep up with the Moon, so tides travel as giant waves circling around <strong>amphidromic points</strong> where the range is nearly zero. Coastal shape does the rest: the Bay of Fundy reaches ranges of some 16 m by resonance; the nearly enclosed Baltic and Mediterranean have very small tides.</p>
+<h2>Tides in rock, spin and orbit</h2>
+<ul>
+<li>The solid ground rises and falls by up to about 30–40 cm twice a day.</li>
+<li>Friction drags the bulge ahead of the Moon. That slows the Earth’s rotation (the day grows about 2 ms per century) and pushes the Moon outward.</li>
+<li>The same process long ago locked the Moon’s own rotation.</li>
+<li>Elsewhere tides heat Io into volcanism and keep an ocean liquid under Europa’s ice.</li>
+</ul>
+<h3>Practical notes</h3>
+<p>The <strong>rule of twelfths</strong> used by sailors: in the six hours between low and high water the level rises by 1, 2, 3, 3, 2 and 1 twelfths of the range. Tidal power plants and intertidal ecosystems both live on this rhythm.</p>
+</main>
+<script>
+C.page('tides');
+C.sim('field', {
+  height: 400, animate: true,
+  controls: [
+    { id: 'mode', label: 'Show', type: 'select', options: [['tide', 'tidal field (difference)'], ['raw', 'raw lunar pull']] },
+    { id: 'd', label: 'Moon distance', min: 3, max: 8, step: 0.1, value: 4.5, unit: ' radii (schematic)' }
+  ],
+  draw: s => {
+    const g = s.ctx, R = Math.min(70, s.w * 0.13), cx = s.w * 0.4, cy = s.h / 2, d = s.p.d, a = s.t * 0.25;
+    const m = [d * Math.cos(a), d * Math.sin(a)];
+    const acc = (x, y) => { const dx = m[0] - x, dy = m[1] - y, r = Math.hypot(dx, dy); return [dx / r ** 3, dy / r ** 3]; };
+    const c = acc(0, 0);
+    // exaggerated bulge
+    const bulge = []; for (let i = 0; i <= 120; i++) { const t = i / 120 * C.TAU, f = 1.12 + 0.55 / (d * d * d) * 27 * 0.3 * (1.5 * Math.cos(t - a) ** 2 - 0.5); bulge.push([cx + R * f * Math.cos(t), cy - R * f * Math.sin(t)]); }
+    C.poly(g, bulge, C.col.blue, 1.5, true, 'rgba(79,157,255,.35)');
+    C.globe(g, cx, cy, R, { lat0: 90, lon0: a * 3 / C.D });
+    for (let i = 0; i < 16; i++) {
+      const t = i / 16 * C.TAU, x = Math.cos(t), y = Math.sin(t), v = acc(x, y);
+      const u = s.p.mode === 'tide' ? [v[0] - c[0], v[1] - c[1]] : v;
+      const k = s.p.mode === 'tide' ? R * 9 : R * 6;
+      const px = cx + R * 1.35 * x, py = cy - R * 1.35 * y;
+      C.arrow(g, px, py, px + u[0] * k, py - u[1] * k, C.col.orange);
+    }
+    const mx = cx + d * R * 0.75 * Math.cos(a), my = cy - d * R * 0.75 * Math.sin(a) * Math.min(1, s.h / s.w * 1.4);
+    C.dot(g, mx, my, 15, C.col.moon); C.text(g, 'Moon', mx, my - 24, C.col.dim, 12, 'center');
+  }
+});
+C.sim('spring', {
+  height: 420, animate: true,
+  controls: [{ id: 'day', label: 'Days since new Moon', min: 0, max: 29.53, step: 0.02, value: 0 }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('day', +C.mod(s.p.day + s.dt * 1.2, 29.53).toFixed(2));
+    const day = s.p.day, moon = day / 29.53 * C.TAU;
+    const h = t => { const ha = t * C.TAU; return Math.cos(2 * (ha - t / 29.53 * C.TAU)) + 0.46 * Math.cos(2 * ha); };
+    const R = 46, cx = s.w / 2, cy = 90;
+    const pts = []; for (let i = 0; i <= 120; i++) { const t = i / 120 * C.TAU, f = 1.2 + 0.13 * (Math.cos(2 * (t - moon)) + 0.46 * Math.cos(2 * t)); pts.push([cx + R * f * Math.cos(t), cy - R * f * Math.sin(t)]); }
+    C.poly(g, pts, C.col.blue, 1.5, true, 'rgba(79,157,255,.35)');
+    C.dot(g, cx, cy, R * 0.95, '#2b5f43');
+    C.dot(g, cx + 125 * Math.cos(moon), cy - 68 * Math.sin(moon), 10, C.col.moon);
+    for (let i = -1; i <= 1; i++) C.arrow(g, s.w - 14, cy + i * 24, s.w - 60, cy + i * 24, C.col.sun);
+    C.text(g, 'sunlight', s.w - 37, cy - 42, C.col.sun, 11, 'center');
+    const curve = [], env = [], env2 = [];
+    for (let t = 0; t <= 29.53; t += 0.04) curve.push([t, h(t)]);
+    for (let t = 0; t <= 29.53; t += 0.3) { const e = Math.hypot(1 + 0.46 * Math.cos(2 * t / 29.53 * C.TAU), 0.46 * Math.sin(2 * t / 29.53 * C.TAU)); env.push([t, e]); env2.push([t, -e]); }
+    const P = C.plot(g, { x: 46, y: 184, w: s.w - 62, h: s.h - 226, xmin: 0, xmax: 29.53, ymin: -1.6, ymax: 1.6, xticks: [0, 7.4, 14.8, 22.1, 29.5], xfmt: v => ['new', 'first qtr', 'full', 'last qtr', 'new'][Math.round(v / 7.38)], ylabel: 'relative height', series: [{ pts: curve, color: C.col.blue, width: 1 }, { pts: env, color: C.col.orange, width: 1.5 }, { pts: env2, color: C.col.orange, width: 1.5 }] });
+    C.line(g, P.X(day), 184, P.X(day), 184 + s.h - 226, C.col.fg, 1.5);
+    const e = Math.hypot(1 + 0.46 * Math.cos(2 * moon), 0.46 * Math.sin(2 * moon));
+    s.out('Tidal range now ' + (100 * e / 1.46).toFixed(0) + '% of the spring maximum: ' + (e > 1.25 ? '<b>spring tides</b>' : e < 0.75 ? '<b>neap tides</b>' : 'in between'));
+  }
+});
+C.sim('mix', {
+  height: 360,
+  controls: [
+    { id: 'm2', label: 'M2', min: 0, max: 2, step: 0.05, value: 1, unit: ' m' },
+    { id: 's2', label: 'S2', min: 0, max: 1, step: 0.05, value: 0.45, unit: ' m' },
+    { id: 'k1', label: 'K1', min: 0, max: 1.5, step: 0.05, value: 0.2, unit: ' m' },
+    { id: 'o1', label: 'O1', min: 0, max: 1.5, step: 0.05, value: 0.15, unit: ' m' }
+  ],
+  draw: s => {
+    const g = s.ctx, p = s.p, pts = [];
+    for (let t = 0; t <= 360; t += 0.5) pts.push([t / 24, p.m2 * Math.cos(C.TAU * t / 12.4206) + p.s2 * Math.cos(C.TAU * t / 12) + p.k1 * Math.cos(C.TAU * t / 23.9345) + p.o1 * Math.cos(C.TAU * t / 25.8193)]);
+    const top = Math.ceil(p.m2 + p.s2 + p.k1 + p.o1) || 1;
+    C.plot(g, { x: 46, y: 24, w: s.w - 62, h: s.h - 70, xmin: 0, xmax: 15, ymin: -top, ymax: top, xlabel: 'days', ylabel: 'water level (m)', series: [{ pts, color: C.col.blue, width: 1.5 }] });
+    const F = (p.k1 + p.o1) / (p.m2 + p.s2 || 1e-9);
+    s.out('Form factor (K1+O1)/(M2+S2) = ' + F.toFixed(2) + ': <b>' + (F < 0.25 ? 'semidiurnal' : F < 1.5 ? 'mixed, mainly semidiurnal' : F < 3 ? 'mixed, mainly diurnal' : 'diurnal') + '</b>');
+  }
+});
+</script>
+</body></html>

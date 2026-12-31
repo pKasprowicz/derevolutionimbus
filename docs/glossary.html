@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossary and constants · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Glossary and constants</h1>
+
+<h2>Constants</h2>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Astronomical unit</td><td>149,597,870.7 km (exact)</td></tr>
+<tr><td>Speed of light</td><td>299,792,458 m/s (exact)</td></tr>
+<tr><td>Light year</td><td>9.4607 × 10¹² km</td></tr>
+<tr><td>Parsec</td><td>3.2616 light years</td></tr>
+<tr><td>Gravitational constant G</td><td>6.6743 × 10⁻¹¹ m³ kg⁻¹ s⁻²</td></tr>
+<tr><td>GM of the Sun</td><td>1.32712 × 10²⁰ m³ s⁻²</td></tr>
+<tr><td>GM of the Earth</td><td>3.986004 × 10¹⁴ m³ s⁻²</td></tr>
+<tr><td>GM of the Moon</td><td>4.9049 × 10¹² m³ s⁻²</td></tr>
+<tr><td>Earth equatorial / polar radius</td><td>6,378.137 km / 6,356.752 km</td></tr>
+<tr><td>Earth J₂</td><td>1.08263 × 10⁻³</td></tr>
+<tr><td>Obliquity of the ecliptic (2000)</td><td>23.439°</td></tr>
+<tr><td>Solar constant</td><td>about 1361 W/m²</td></tr>
+<tr><td>Standard gravity</td><td>9.80665 m/s²</td></tr>
+</table>
+
+<h2>Formula sheet</h2>
+<table>
+<tr><th>What</th><th>Formula</th></tr>
+<tr><td>Orbit equation</td><td><span class="m">r = p / (1 + e\cos\nu)</span></td></tr>
+<tr><td>Vis-viva</td><td><span class="m">v^2 = \mu (2/r - 1/a)</span></td></tr>
+<tr><td>Period</td><td><span class="m">T = 2\pi\sqrt{a^3/\mu}</span></td></tr>
+<tr><td>Kepler’s equation</td><td><span class="m">M = E - e\sin E</span></td></tr>
+<tr><td>Rocket equation</td><td><span class="m">\Delta v = I_{sp} g_0 \ln (m_0/m_f)</span></td></tr>
+<tr><td>Synodic period</td><td><span class="m">1/S = |1/T_1 - 1/T_2|</span></td></tr>
+<tr><td>Hill radius</td><td><span class="m">r_H = a (m/3M)^{1/3}</span></td></tr>
+<tr><td>Sunrise hour angle</td><td><span class="m">\cos H_0 = -\tan\varphi\tan\delta</span> (geometric)</td></tr>
+<tr><td>Noon altitude</td><td><span class="m">h = 90^\circ - |\varphi - \delta|</span></td></tr>
+<tr><td>Small-angle size</td><td><span class="m">\theta \approx d / D</span> radians</td></tr>
+</table>
+
+<h2>Glossary</h2>
+<div id="search" class="sim" style="padding:.7rem"><label>Filter: <input type="search" id="q" style="font:inherit;width:60%"></label></div>
+<table id="gl"><tr><th>Term</th><th>Meaning</th></tr></table>
+
+<h2>Methods and accuracy</h2>
+<ul>
+<li>Planet positions: Keplerian elements and rates from JPL Solar System Dynamics, <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a> (E. M. Standish and J. G. Williams), valid 1800–2050. “Earth” is the Earth–Moon barycentre.</li>
+<li>Sun and Moon: short trigonometric series of the kind given by J. Meeus in <em>Astronomical Algorithms</em>. Expect errors of about 0.01° for the Sun and a few tenths of a degree for the Moon.</li>
+<li>Eclipse tables: NASA Goddard eclipse decade tables, predictions by Fred Espenak.</li>
+<li>Maps: a deliberately coarse world outline drawn by hand for this site. Do not use it for geography.</li>
+<li>Simulations use simplified physics (two-body motion, equilibrium tides, single scattering and so on), and several exaggerate sizes or speeds, as noted beside them.</li>
+</ul>
+
+<h2>Further reading</h2>
+<ul>
+<li>R. Bate, D. Mueller, J. White, <em>Fundamentals of Astrodynamics</em></li>
+<li>H. Curtis, <em>Orbital Mechanics for Engineering Students</em></li>
+<li>D. Vallado, <em>Fundamentals of Astrodynamics and Applications</em></li>
+<li>J. Meeus, <em>Astronomical Algorithms</em></li>
+<li>M. Minnaert, <em>Light and Color in the Outdoors</em></li>
+<li>NASA: <a href="https://science.nasa.gov/">science.nasa.gov</a> · JPL Horizons for precise ephemerides: <a href="https://ssd.jpl.nasa.gov/horizons/">ssd.jpl.nasa.gov/horizons</a></li>
+</ul>
+</main>
+<script>
+C.page('glossary');
+C.onReady(() => {
+  const T = [
+    ['Albedo', 'Fraction of light reflected by a body.'], ['Altitude', 'Angle above the horizon; also height above a surface.'], ['Analemma', 'Figure eight traced by the Sun at the same clock time through a year.'], ['Anomaly', 'An angle that locates a body along its orbit: true, eccentric or mean.'], ['Aphelion / perihelion', 'Farthest and closest points to the Sun.'], ['Apogee / perigee', 'Farthest and closest points to the Earth.'], ['Apsides', 'Periapsis and apoapsis; the line joining them.'], ['Ascending node', 'Where an orbit crosses the reference plane going north.'], ['Azimuth', 'Compass direction, measured from north through east.'], ['Barycentre', 'Common centre of mass.'], ['Celestial equator', 'Projection of the Earth’s equator onto the sky.'], ['Circumpolar', 'Never setting at a given latitude.'], ['Conjunction', 'Two bodies with the same longitude as seen from the observer.'], ['Culmination', 'Crossing of the meridian, usually the highest point.'], ['Declination', 'Angle north or south of the celestial equator.'], ['Delta-v', 'Change of velocity a manoeuvre needs or a vehicle can supply.'], ['Eccentricity', 'How far an orbit departs from a circle.'], ['Ecliptic', 'Plane of the Earth’s orbit; the Sun’s yearly path on the sky.'], ['Elongation', 'Angle between a body and the Sun.'], ['Ephemeris', 'Table of positions over time.'], ['Epoch', 'Reference instant for a set of orbital elements.'], ['Equinox', 'Instant the Sun crosses the celestial equator.'], ['Escape velocity', 'Speed needed to coast away for ever.'], ['Hill sphere', 'Region where a body can keep satellites against a larger one.'], ['Hour angle', 'Time since a body crossed the meridian, as an angle.'], ['Inclination', 'Tilt of an orbit to the reference plane.'], ['Lagrange points', 'Five equilibrium points of two orbiting masses.'], ['Libration', 'Apparent rocking of the Moon; also oscillation about an equilibrium.'], ['Meridian', 'North–south line through the zenith.'], ['Nadir', 'Point directly below.'], ['Node', 'Crossing point of an orbit and a reference plane.'], ['Nutation', 'Small periodic nodding of the Earth’s axis.'], ['Obliquity', 'Tilt of a spin axis to the orbit’s perpendicular.'], ['Occultation', 'One body hiding another.'], ['Opposition', 'Body opposite the Sun in the sky.'], ['Parallax', 'Shift of position seen from different places.'], ['Penumbra / umbra', 'Partial and full shadow.'], ['Precession', 'Slow conical motion of an axis or turning of an orbit.'], ['Prograde / retrograde', 'With or against the usual direction of motion.'], ['Right ascension', 'Celestial longitude along the equator, in hours.'], ['Roche limit', 'Distance inside which tides pull a fluid body apart.'], ['Saros', 'Eclipse cycle of 18 years 11⅓ days.'], ['Sidereal', 'Measured relative to the stars.'], ['Solstice', 'Instant of the Sun’s extreme declination.'], ['Sphere of influence', 'Region where a planet’s gravity is the best choice of centre in patched calculations.'], ['State vector', 'Position and velocity at one instant.'], ['Synodic', 'Measured relative to the Sun–Earth line.'], ['Terminator', 'Line between day and night on a body.'], ['Transit', 'Small body crossing the face of a larger one; also meridian crossing.'], ['Zenith', 'Point straight overhead.'], ['Zodiac', 'Band of constellations along the ecliptic.']
+  ];
+  const tb = document.getElementById('gl'), q = document.getElementById('q');
+  const show = () => {
+    const f = q.value.toLowerCase();
+    tb.innerHTML = '<tr><th>Term</th><th>Meaning</th></tr>' + T.filter(r => (r[0] + r[1]).toLowerCase().includes(f)).map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('');
+  };
+  q.oninput = show; show();
+});
+</script>
+</body></html>

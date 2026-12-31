@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The celestial sphere · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>The celestial sphere</h1>
+<p class="lead">The stars are at wildly different distances, but to the eye they sit on one vast dome. Pretending that they do gives a superbly practical coordinate system.</p>
+
+<h2>Two points of view</h2>
+<p>Imagine a huge sphere around the Earth. The Earth’s axis, extended, pierces it at the <strong>celestial poles</strong>; the equator projects to the <strong>celestial equator</strong>. The yearly path of the Sun is the <strong>ecliptic</strong>, tilted by 23.4° to the equator. The two cross at the <strong>equinox points</strong>. For an observer on the ground there is also the <strong>horizon</strong>, the <strong>zenith</strong> overhead, and the <strong>meridian</strong>, the line from north through the zenith to south.</p>
+<div class="sim" id="sphere">The sphere seen from outside. The green plane is your horizon; whatever is above it is in your sky. Change the latitude and watch the pole climb. Drag to rotate.</div>
+<div class="note"><p><strong>The one rule to remember:</strong> the altitude of the celestial pole above your horizon equals your latitude. In the northern hemisphere Polaris marks it to within a degree.</p></div>
+
+<h2>Coordinate systems</h2>
+<table>
+<tr><th>System</th><th>Fundamental circle</th><th>Coordinates</th><th>Good for</th></tr>
+<tr><td>Horizontal</td><td>horizon</td><td>altitude, azimuth (from north through east)</td><td>pointing at things now</td></tr>
+<tr><td>Equatorial</td><td>celestial equator</td><td>declination δ, right ascension α (in hours)</td><td>star catalogues</td></tr>
+<tr><td>Hour-angle</td><td>celestial equator and meridian</td><td>δ, hour angle H</td><td>telescopes, sundials</td></tr>
+<tr><td>Ecliptic</td><td>ecliptic</td><td>ecliptic longitude λ, latitude β</td><td>Sun, Moon, planets</td></tr>
+<tr><td>Galactic</td><td>Milky Way plane</td><td>l, b</td><td>studying the Galaxy</td></tr>
+</table>
+<p>Converting from equatorial to horizontal:</p>
+<div class="eq">H = \theta_{LST} - \alpha</div>
+<div class="eq">\sin h = \sin\varphi \sin\delta + \cos\varphi \cos\delta \cos H</div>
+<div class="eq">\tan A = \frac{-\cos\delta \sin H}{\sin\delta\cos\varphi - \cos\delta\sin\varphi\cos H}</div>
+
+<h2>Star trails</h2>
+<p>A long exposure turns each star into an arc about the pole, 15° long per hour. Stars closer to the pole than your latitude never set: they are <strong>circumpolar</strong>.</p>
+<div class="sim" id="trails">A synthetic long exposure with a randomly generated star field, plus the Plough and Cassiopeia for orientation. Choose which way to look.</div>
+
+<h3>What is visible from where</h3>
+<div class="eq">\text{circumpolar: } \delta &gt; 90^\circ - \varphi \qquad \text{never rises: } \delta &lt; \varphi - 90^\circ</div>
+<p>(northern hemisphere). At the North Pole you see exactly half the sky, forever circling parallel to the ground; at the equator, every star rises vertically and sets, and in a year you can see the whole sphere.</p>
+
+<h2>Sidereal time</h2>
+<p><strong>Local sidereal time</strong> is the right ascension currently on your meridian. A sidereal day, 23 h 56 min 4 s, is one turn of the Earth relative to the stars. So each star rises about 3 min 56 s earlier every night, which adds up to 2 hours a month: hence the winter sky of Orion and the summer sky of Vega.</p>
+<div class="sim" id="lst">The current local sidereal time at any longitude, computed from your device’s clock.</div>
+
+<h2>Finding your way</h2>
+<figure>
+<svg viewBox="0 0 720 320" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Finding Polaris from the Plough, and the Southern Cross">
+ <g stroke="#4a5a8a" fill="none"><path d="M40 250L92 232 134 236 176 222 186 268 240 280 250 222 176 222"/><path d="M250 222L290 60" stroke="#ffd44d" stroke-dasharray="5 5"/><path d="M290 60L272 90 262 120 250 138 268 158 276 140 250 138"/></g>
+ <g fill="#fff"><circle cx="40" cy="250" r="4"/><circle cx="92" cy="232" r="4"/><circle cx="134" cy="236" r="4"/><circle cx="176" cy="222" r="3"/><circle cx="186" cy="268" r="4"/><circle cx="240" cy="280" r="4"/><circle cx="250" cy="222" r="4.5"/><circle cx="272" cy="90" r="2"/><circle cx="262" cy="120" r="2"/><circle cx="250" cy="138" r="2"/><circle cx="268" cy="158" r="3.5"/><circle cx="276" cy="140" r="3"/></g>
+ <circle cx="290" cy="60" r="5" fill="#ffd44d"/><text x="300" y="56">Polaris</text><text x="60" y="300">The Plough (Big Dipper)</text><text x="283" y="190" font-size="12">Little Dipper</text>
+ <line x1="360" y1="20" x2="360" y2="300" stroke="#263252"/>
+ <g stroke="#4a5a8a"><path d="M520 70L540 190M488 118L575 132"/><path d="M540 190L563 300" stroke="#ffd44d" stroke-dasharray="5 5"/></g>
+ <g fill="#fff"><circle cx="520" cy="70" r="4"/><circle cx="540" cy="190" r="5"/><circle cx="488" cy="118" r="4.5"/><circle cx="575" cy="132" r="3"/><circle cx="650" cy="190" r="5"/><circle cx="690" cy="178" r="5"/></g>
+ <circle cx="563" cy="300" r="4" fill="none" stroke="#ffd44d"/><text x="576" y="296">south celestial pole</text><text x="420" y="60">Southern Cross</text><text x="630" y="215" font-size="12">The Pointers</text>
+</svg>
+<figcaption>Left: extend the two end stars of the Plough’s bowl about five times to reach Polaris. Right: extend the long arm of the Southern Cross about four and a half times to find the southern pole, which no bright star marks. Sketches, not to exact scale.</figcaption>
+</figure>
+
+<h2>Measuring the sky with your hand</h2>
+<p>At arm’s length: little finger ≈ 1°, three middle fingers ≈ 5°, fist ≈ 10°, spread hand ≈ 20°. The Sun and Moon are each about 0.5°.</p>
+
+<h2>Constellations and the zodiac</h2>
+<p>The International Astronomical Union divides the sphere into 88 constellations with exact borders. The ecliptic runs through <strong>thirteen</strong> of them, including Ophiuchus, and the Sun spends unequal times in each. Because of <a href="time.html">precession</a>, the constellation behind the Sun on a given date has shifted by roughly one place since the astrological signs were named; the signs are calendar labels, not current sky positions.</p>
+
+<h2>Magnitude: the brightness scale</h2>
+<p>Five magnitudes are a factor of 100 in brightness, and smaller numbers are brighter.</p>
+<div class="eq">m_1 - m_2 = -2.5 \log\frac{F_1}{F_2}</div>
+<table><tr><th>Object</th><th>Apparent magnitude</th></tr><tr><td>Sun</td><td>−26.7</td></tr><tr><td>Full Moon</td><td>−12.7</td></tr><tr><td>Venus at its best</td><td>about −4.6</td></tr><tr><td>Sirius</td><td>−1.46</td></tr><tr><td>Vega</td><td>0.0</td></tr><tr><td>Polaris</td><td>2.0</td></tr><tr><td>Naked-eye limit, dark site</td><td>about 6.5</td></tr></table>
+</main>
+<script>
+C.page('celestial-sphere');
+C.sim('sphere', {
+  height: 500, animate: true,
+  controls: [
+    { id: 'lat', label: 'Latitude', min: -90, max: 90, value: 50, unit: '°' },
+    { id: 'dec', label: 'Star declination', min: -89, max: 89, value: 25, unit: '°' },
+    { id: 'ecl', label: 'Show ecliptic', type: 'check', value: true }
+  ],
+  init: s => { s.state.yaw = 0.35; s.state.pitch = 0.3; s.state.H = 0; },
+  drag: (s, dx, dy) => { s.state.yaw += dx * 0.01; s.state.pitch = C.clamp(s.state.pitch + dy * 0.008, -1.5, 1.5); },
+  draw: s => {
+    const g = s.ctx, lat = s.p.lat * C.D, dec = s.p.dec * C.D;
+    s.state.H += s.dt * 0.7;
+    const R = Math.min(s.w, s.h) * 0.4, V = C.view(s.state.yaw, s.state.pitch, s.w / 2, s.h / 2, R);
+    // observer frame: x east, y north, z zenith
+    const axis = [0, Math.cos(lat), Math.sin(lat)], e1 = [1, 0, 0], e2 = [0, -Math.sin(lat), Math.cos(lat)];
+    const circle = (d, f = 1) => { const p = []; for (let j = 0; j <= 120; j++) { const a = j / 120 * C.TAU; p.push([0, 1, 2].map(k => f * (Math.cos(d) * (Math.cos(a) * e1[k] + Math.sin(a) * e2[k]) + Math.sin(d) * axis[k]))); } return p; };
+    C.ring(g, s.w / 2, s.h / 2, R, C.col.grid, 1.5);
+    const hor = []; for (let j = 0; j <= 100; j++) hor.push(V([Math.cos(j / 100 * C.TAU), Math.sin(j / 100 * C.TAU), 0]));
+    C.poly(g, hor, C.col.green, 1.5, true, 'rgba(95,211,154,.16)');
+    [['N', 0, 1.1], ['S', 0, -1.1], ['E', 1.1, 0], ['W', -1.1, 0]].forEach(c => { const p = V([c[1], c[2], 0]); C.text(g, c[0], p[0], p[1], C.col.green, 13, 'center'); });
+    C.line3(g, V, circle(0), C.col.blue, 1.8);
+    if (s.p.ecl) {
+      const eps = 23.44 * C.D, lst = s.state.H, p = [];
+      for (let j = 0; j <= 120; j++) {
+        const l = j / 120 * C.TAU;
+        const ra = Math.atan2(Math.cos(eps) * Math.sin(l), Math.cos(l)), d = Math.asin(Math.sin(eps) * Math.sin(l));
+        const H = lst - ra;
+        p.push([-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(lat) - Math.cos(d) * Math.sin(lat) * Math.cos(H), Math.sin(d) * Math.sin(lat) + Math.cos(d) * Math.cos(lat) * Math.cos(H)]);
+      }
+      C.line3(g, V, p, C.col.sun, 1.3);
+    }
+    C.line3(g, V, circle(dec), C.col.pink, 1.5);
+    const np = V(axis), sp = V(axis.map(v => -v));
+    C.line(g, sp[0], sp[1], np[0], np[1], C.col.dim, 1, [5, 4]);
+    C.text(g, 'NCP', np[0] + 6, np[1], C.col.fg); C.text(g, 'SCP', sp[0] + 6, sp[1], C.col.fg);
+    const z = V([0, 0, 1]); C.dot(g, z[0], z[1], 3, C.col.green); C.text(g, 'zenith', z[0] + 6, z[1] - 6, C.col.green);
+    const H = s.state.H;
+    const star = [-Math.cos(dec) * Math.sin(H), Math.sin(dec) * Math.cos(lat) - Math.cos(dec) * Math.sin(lat) * Math.cos(H), Math.sin(dec) * Math.sin(lat) + Math.cos(dec) * Math.cos(lat) * Math.cos(H)];
+    const q = V(star); C.dot(g, q[0], q[1], 6, star[2] > 0 ? C.col.pink : '#6d4560');
+    C.dot(g, s.w / 2, s.h / 2, 4, C.col.fg);
+    C.text(g, 'blue: celestial equator', 12, 18, C.col.blue); C.text(g, 'pink: the star’s daily circle', 12, 34, C.col.pink); if (s.p.ecl) C.text(g, 'yellow: ecliptic', 12, 50, C.col.sun);
+    const hd = A.halfDay(s.p.lat, s.p.dec, 0), aa = A.altaz(((H / C.D) % 360), s.p.dec, s.p.lat);
+    s.out('Star now: altitude ' + aa.alt.toFixed(1) + '°, azimuth ' + aa.az.toFixed(1) + '° · ' + (hd === 0 ? 'it never rises here' : hd === 12 ? 'it is circumpolar (never sets)' : 'above the horizon ' + C.dur(2 * hd * 0.99727) + ' per day') + ' · culminates at altitude ' + (90 - Math.abs(s.p.lat - s.p.dec)).toFixed(1) + '°');
+  }
+});
+C.sim('trails', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'lat', label: 'Latitude', min: 0, max: 90, value: 52, unit: '°' },
+    { id: 'az', label: 'Looking', type: 'select', options: [['0', 'north'], ['90', 'east'], ['180', 'south'], ['270', 'west']] },
+    { id: 'go', type: 'button', label: 'Restart exposure', onClick: s => { s.t = 0; } }
+  ],
+  changed: s => { s.t = 0; },
+  init: s => {
+    let a = 12345; const rnd = () => (a = a * 16807 % 2147483647) / 2147483647;
+    const stars = [];
+    for (let i = 0; i < 900; i++) stars.push([rnd() * 360, Math.asin(rnd() * 2 - 1) / C.D, rnd() ** 4 * 2 + 0.4]);
+    // [RA degrees, declination]
+    const named = [[165.9, 61.8], [165.5, 56.4], [178.5, 53.7], [183.9, 57.0], [193.5, 56.0], [201.0, 54.9], [206.9, 49.3], [2.3, 59.1], [10.1, 56.5], [14.2, 60.7], [21.5, 60.2], [28.6, 63.7], [38.0, 89.3]];
+    named.forEach(n => stars.push([n[0], n[1], 2.6]));
+    s.state.stars = stars;
+  },
+  draw: s => {
+    const g = s.ctx, lat = s.p.lat, az0 = +s.p.az * C.D;
+    const hours = Math.min(12, s.t * 0.8);
+    const alt0 = (+s.p.az === 0 ? Math.max(25, Math.min(60, lat)) : 30) * C.D;
+    const fwd = [Math.sin(az0) * Math.cos(alt0), Math.cos(az0) * Math.cos(alt0), Math.sin(alt0)];
+    const right = [Math.cos(az0), -Math.sin(az0), 0];
+    const up = [-Math.sin(az0) * Math.sin(alt0), -Math.cos(az0) * Math.sin(alt0), Math.cos(alt0)];
+    const f = s.w / 2 / Math.tan(52 * C.D);
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const proj = v => { const z = dot(v, fwd); return z < 0.25 ? null : [s.w / 2 + f * dot(v, right) / z, s.h / 2 - f * dot(v, up) / z]; };
+    const dir = (H, dec) => { const h = A.altaz(H, dec, lat), al = h.alt * C.D, az = h.az * C.D; return [Math.sin(az) * Math.cos(al), Math.cos(az) * Math.cos(al), Math.sin(al)]; };
+    for (const st of s.state.stars) {
+      const pts = [], n = Math.max(1, Math.ceil(hours * 3));
+      for (let j = 0; j <= n; j++) pts.push(proj(dir(150 - st[0] + 15.04 * hours * j / n, st[1])));
+      C.poly(g, pts, 'rgba(190,210,255,' + Math.min(0.9, 0.25 + st[2] * 0.25) + ')', st[2] * 0.7);
+      const head = pts[pts.length - 1];
+      if (head) C.dot(g, head[0], head[1], st[2], '#fff');
+    }
+    const ground = [];
+    for (let d = -75; d <= 75; d += 3) { const a = az0 + d * C.D; const p = proj([Math.sin(a), Math.cos(a), 0]); if (p) ground.push(p); }
+    if (ground.length) {
+      ground.push([ground[ground.length - 1][0], s.h + 20], [ground[0][0], s.h + 20]);
+      C.poly(g, ground, C.col.green, 1, true, '#07120d');
+    }
+    C.text(g, 'Exposure: ' + C.dur(hours), 12, 18, C.col.fg, 13);
+  }
+});
+C.sim('lst', {
+  height: 190, narrow: 200, animate: true,
+  controls: [{ id: 'lon', label: 'Longitude (east positive)', min: -180, max: 180, value: 21, unit: '°' }],
+  draw: s => {
+    const g = s.ctx, now = new Date(), jd = A.jd(now);
+    const lst = C.mod(A.gmst(jd) + s.p.lon, 360) / 15;
+    const hms = h => { const t = Math.floor(C.mod(h, 24) * 3600); return [t / 3600, t / 60 % 60, t % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); };
+    const utc = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
+    [['Universal Time', hms(utc), C.col.fg], ['Local mean solar time', hms(utc + s.p.lon / 15), C.col.sun], ['Local sidereal time', hms(lst), C.col.blue]].forEach((r, i) => {
+      C.text(g, r[0], s.w * (i + 0.5) / 3, 62, C.col.dim, s.w < 560 ? 10 : 13, 'center');
+      C.text(g, r[1], s.w * (i + 0.5) / 3, 102, r[2], Math.min(34, s.w / 16), 'center');
+    });
+  }
+});
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+:root{--bg:#f7f5ef;--panel:#fffdf8;--fg:#1d2433;--dim:#5b6478;--line:#ddd6c6;--accent:#9a5b00;--link:#1a5fa8;--note:#eef4fb;--warn:#fdf1dd}
+@media (prefers-color-scheme:dark){:root{--bg:#0d111b;--panel:#151b29;--fg:#e4e8f2;--dim:#9aa4bd;--line:#2a3348;--accent:#ffc45c;--link:#7db8ff;--note:#152338;--warn:#2b2314}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--link)}
+header.top{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--panel)}
+header.top a.brand{font-weight:bold;font-style:italic;text-decoration:none;color:var(--accent)}
+header.top button{display:none}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+nav.side{width:250px;flex:none;padding:1rem;font:14px/1.5 system-ui,sans-serif;border-right:1px solid var(--line)}
+nav.side h4{margin:1.1rem 0 .3rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-size:11px}
+nav.side a{display:block;text-decoration:none;color:var(--fg);padding:.15rem .4rem;border-radius:4px}
+nav.side a:hover{background:var(--note)}
+nav.side a.here{background:var(--note);font-weight:600;border-left:3px solid var(--accent)}
+main{flex:1;min-width:0;padding:1.5rem 2rem 4rem;max-width:960px}
+h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem}
+h2{margin-top:2.4rem;border-bottom:1px solid var(--line);padding-bottom:.25rem}
+h3{margin-top:1.7rem}
+p.lead{font-size:1.12rem;color:var(--dim)}
+.toc{font:14px/1.7 system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem}
+.toc a{margin-right:1rem;display:inline-block}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font:14px/1.45 system-ui,sans-serif;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--note)}
+.note,.warn{border-left:4px solid var(--link);background:var(--note);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.warn{border-color:var(--accent);background:var(--warn)}
+.note p,.warn p{margin:.3rem 0}
+figure{margin:1.4rem 0}
+figure svg{display:block;width:100%;height:auto;background:#0a0e1a;border-radius:8px}
+figcaption{font:13.5px/1.5 system-ui,sans-serif;color:var(--dim);margin-top:.45rem}
+.sim{margin:1.4rem 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.sim canvas{display:block;width:100%;background:#0a0e1a;touch-action:pan-y}
+.sim canvas.drag{cursor:grab;touch-action:none}
+.sim .ctl{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;padding:.6rem .8rem;font:13px system-ui,sans-serif;align-items:center}
+.sim .ctl label{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;max-width:100%}
+.sim select{max-width:100%}
+.sim .ctl input[type=range]{width:150px}
+.sim .ctl output{min-width:5.5em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.sim button,.sim select{font:13px system-ui,sans-serif;padding:.25rem .7rem;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.sim .out{font:13px/1.55 system-ui,sans-serif;padding:0 .8rem .6rem;font-variant-numeric:tabular-nums}
+.sim .cap{font:13.5px/1.5 system-ui,sans-serif;color:var(--dim);padding:.55rem .8rem;border-top:1px solid var(--line)}
+.sim .err{color:#d33;padding:.8rem}
+.eq{margin:.8rem 0;padding:.35rem 0;overflow-x:auto;overflow-y:hidden;text-align:center;font-size:1.12rem}
+math{font-size:1.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}
+.cards a{display:block;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--fg)}
+.cards a b{color:var(--accent)}
+.cards a span{display:block;font:13px/1.5 system-ui,sans-serif;color:var(--dim)}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+footer{font:12.5px system-ui,sans-serif;color:var(--dim);margin-top:2rem}
+@media (max-width:860px){
+ header.top button{display:block}
+ nav.side{display:none;width:100%;border-right:0}
+ nav.side.open{display:block}
+ .layout{display:block}
+ main{padding:1rem}
+}

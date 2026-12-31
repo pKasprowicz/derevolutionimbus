@@ -1,6 +1,8 @@
 # De revolutionimbus
 
 An illustrated, interactive compendium of orbital mechanics and of the astronomy of life on Earth.
+Read it online: <https://pkasprowicz.github.io/derevolutionimbus/>
+
 It is a static website: plain HTML, CSS and JavaScript, with no build step and no third-party libraries.
 
 ## Contents

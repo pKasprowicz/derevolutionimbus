@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital elements · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Orbital elements</h1>
+<p class="lead">Position and velocity are six numbers that change every second. The classical orbital elements are six numbers of which five stand still.</p>
+
+<h2>The six elements</h2>
+<table>
+<tr><th>Element</th><th>Symbol</th><th>Answers the question</th><th>Range</th></tr>
+<tr><td>Semi-major axis</td><td><span class="m">a</span></td><td>How big is the orbit?</td><td>a &gt; 0 (ellipse)</td></tr>
+<tr><td>Eccentricity</td><td><span class="m">e</span></td><td>How elongated?</td><td>0 ≤ e &lt; 1 (ellipse)</td></tr>
+<tr><td>Inclination</td><td><span class="m">i</span></td><td>How tilted against the reference plane?</td><td>0° to 180°; above 90° is retrograde</td></tr>
+<tr><td>Right ascension (longitude) of the ascending node</td><td><span class="m">\Omega</span></td><td>Which way is the tilt turned?</td><td>0° to 360°</td></tr>
+<tr><td>Argument of periapsis</td><td><span class="m">\omega</span></td><td>Where in the plane is the closest point?</td><td>0° to 360°</td></tr>
+<tr><td>True (or mean) anomaly</td><td><span class="m">\nu</span></td><td>Where is the body now?</td><td>0° to 360°</td></tr>
+</table>
+<p>The <strong>reference plane</strong> is the Earth’s equator for satellites and the ecliptic for planets. The <strong>reference direction</strong> is the March equinox point, written ♈. The <strong>ascending node</strong> is where the body crosses the reference plane going north.</p>
+<div class="sim" id="el3d">Drag to look around. Yellow: line of nodes. Purple arc: Ω from the reference direction. Green: ω from the node to periapsis. Red: ν to the body. The shaded disc is the reference plane.</div>
+
+<h2>From elements to a position</h2>
+<p>First place the body in its own plane (the perifocal frame), then apply three rotations:</p>
+<div class="eq">x = r\cos\nu \qquad y = r\sin\nu \qquad r = \frac{a(1-e^2)}{1+e\cos\nu}</div>
+<div class="eq">\vec r = R_z(\Omega) R_x(i) R_z(\omega) \vec r_{pf}</div>
+
+<h2>And back: from a state vector to elements</h2>
+<p>Given <span class="m">\vec r</span> and <span class="m">\vec v</span>:</p>
+<div class="eq">\vec h = \vec r \times \vec v \qquad \vec n = \hat k \times \vec h \qquad \vec e = \frac{\vec v \times \vec h}{\mu} - \frac{\vec r}{r}</div>
+<div class="eq">a = -\frac{\mu}{2\varepsilon} \qquad \cos i = \frac{h_z}{h} \qquad \cos\Omega = \frac{n_x}{n} \qquad \cos\omega = \frac{\vec n \cdot \vec e}{n e} \qquad \cos\nu = \frac{\vec e \cdot \vec r}{e r}</div>
+<p>Each arccosine needs a quadrant check: <span class="m">\Omega &gt; 180^\circ</span> if <span class="m">n_y &lt; 0</span>, <span class="m">\omega &gt; 180^\circ</span> if <span class="m">e_z &lt; 0</span>, <span class="m">\nu &gt; 180^\circ</span> if <span class="m">\vec r \cdot \vec v &lt; 0</span>.</p>
+<div class="sim" id="rv">A calculator working the other way round, in the plane of the reference equator and out of it. Set an altitude, a speed and two directions at one instant and read off the orbit that follows.</div>
+
+<h2>Degenerate cases</h2>
+<p>A circular orbit has no periapsis, so <span class="m">\omega</span> is undefined; an equatorial orbit has no node, so <span class="m">\Omega</span> is undefined. Practitioners then use combinations such as the argument of latitude <span class="m">u = \omega + \nu</span>, the longitude of periapsis <span class="m">\varpi = \Omega + \omega</span>, or the singularity-free <strong>equinoctial elements</strong>.</p>
+
+<h2>Two-line elements</h2>
+<p>Tracked Earth satellites are published as <strong>TLEs</strong>, two 69-character lines carrying epoch, inclination, node, eccentricity (with the decimal point left out), argument of perigee, mean anomaly and mean motion in revolutions per day, plus a drag term. They are <em>mean</em> elements meant to be used with the SGP4 propagator, not to be dropped into the two-body formulas above.</p>
+<pre style="overflow-x:auto;background:var(--panel);border:1px solid var(--line);padding:.8rem;border-radius:8px;font-size:13px">1 NNNNNU YYLLLPPP  YYDDD.DDDDDDDD  .NNNNNNNN  00000-0  NNNNN-N 0  NNNN
+2 NNNNN IIII.III RRR.RRRR EEEEEEE AAA.AAAA MMM.MMMM MM.MMMMMMMMRRRRRN
+      id  incl.    node     ecc.    arg.per. mean an. rev/day</pre>
+<p>(That is the field layout, not a real satellite.)</p>
+</main>
+<script>
+C.page('elements');
+const slider = (id, label, min, max, value, unit, step) => ({ id, label, min, max, value, unit, step });
+C.sim('el3d', {
+  height: 500, animate: true, autoplay: false,
+  controls: [
+    slider('a', 'a', 1, 2, 1.5, ' R', 0.01), slider('e', 'e', 0, 0.8, 0.4, '', 0.01),
+    slider('i', 'i', 0, 180, 40, '°'), slider('O', 'Ω', 0, 360, 50, '°'), slider('w', 'ω', 0, 360, 60, '°'), slider('nu', 'ν', 0, 360, 70, '°')
+  ],
+  init: s => { s.state.yaw = -0.5; s.state.pitch = 0.45; },
+  drag: (s, dx, dy) => { s.state.yaw += dx * 0.01; s.state.pitch = C.clamp(s.state.pitch + dy * 0.008, -1.55, 1.55); },
+  draw: s => {
+    const g = s.ctx, p = s.p, D = C.D;
+    if (s.playing) {
+      const E = A.solveKepler(A.meanFromTrue(p.nu * D, p.e) + s.dt * 1.2 / p.a ** 1.5, p.e);
+      s.set('nu', +C.mod(A.trueFromE(E, p.e) / D, 360).toFixed(3));
+    }
+    const k = Math.min(s.w, s.h) / 6.2;
+    const V = C.view(s.state.yaw, s.state.pitch, s.w / 2, s.h / 2, k);
+    const disc = []; for (let j = 0; j <= 80; j++) disc.push(V([2.8 * Math.cos(j / 80 * C.TAU), 2.8 * Math.sin(j / 80 * C.TAU), 0]));
+    C.poly(g, disc, C.col.grid, 1, true, 'rgba(80,110,190,.14)');
+    const axis = (v, label, col) => { const a = V([0, 0, 0]), b = V(v); C.arrow(g, a[0], a[1], b[0], b[1], col, 1.5); C.text(g, label, b[0] + 6, b[1], col, 12); };
+    axis([3.2, 0, 0], '♈', C.col.dim); axis([0, 0, 2.2], 'north', C.col.dim);
+    const i = p.i * D, O = p.O * D, w = p.w * D, nu = p.nu * D, semi = p.a * (1 - p.e * p.e);
+    const at = n => { const r = semi / (1 + p.e * Math.cos(n)); return A.orient(r * Math.cos(n), r * Math.sin(n), i, O, w); };
+    const orb = []; for (let j = 0; j <= 240; j++) orb.push(at(j / 240 * C.TAU));
+    // above the reference plane solid, below dashed
+    C.poly(g, orb.map(q => q[2] >= 0 ? V(q) : null), C.col.blue, 2.5);
+    C.poly(g, orb.map(q => q[2] <= 0 ? V(q) : null), C.col.blue, 1.5, false, null, [5, 5]);
+    const n = [2.8 * Math.cos(O), 2.8 * Math.sin(O), 0], a0 = V(n), a1 = V([-n[0], -n[1], 0]);
+    C.line(g, a0[0], a0[1], a1[0], a1[1], C.col.sun, 1, [6, 4]); C.text(g, '☊ ascending node', a0[0] + 5, a0[1], C.col.sun, 11);
+    const arc = (from, to, fn, col, label) => {
+      const pts = []; for (let j = 0; j <= 60; j++) pts.push(V(fn(from + (to - from) * j / 60)));
+      C.poly(g, pts, col, 2);
+      const m = V(fn((from + to) / 2)); C.text(g, label, m[0] + 4, m[1] - 8, col, 14);
+    };
+    arc(0, O, t => [0.9 * Math.cos(t), 0.9 * Math.sin(t), 0], C.col.purple, 'Ω');
+    arc(0, w, t => A.orient(0.65 * Math.cos(t), 0.65 * Math.sin(t), i, O, 0), C.col.green, 'ω');
+    arc(0, nu, t => A.orient(0.45 * Math.cos(t), 0.45 * Math.sin(t), i, O, w), C.col.red, 'ν');
+    C.globe(g, s.w / 2, s.h / 2, k * 0.28, { lat0: s.state.pitch / D, lon0: -90 - s.state.yaw / D });
+    const body = V(at(nu)), c = V([0, 0, 0]), peri = V(at(0));
+    C.line(g, c[0], c[1], body[0], body[1], C.col.red, 1);
+    C.line(g, c[0], c[1], peri[0], peri[1], C.col.green, 1, [3, 3]);
+    C.dot(g, peri[0], peri[1], 4, C.col.green); C.text(g, 'periapsis', peri[0] + 7, peri[1], C.col.green, 11);
+    C.dot(g, body[0], body[1], 6, C.col.fg);
+    const q = at(nu);
+    s.out('Position (units of the reference length R; the planet’s radius is 0.28 R): x = ' + q[0].toFixed(3) + ', y = ' + q[1].toFixed(3) + ', z = ' + q[2].toFixed(3) + (p.i > 90 ? ' · retrograde orbit' : '') + (p.a * (1 - p.e) < 0.28 ? ' · <b style="color:#ff6b6b">periapsis is inside the planet</b>' : ''));
+  }
+});
+C.sim('rv', {
+  height: 380,
+  controls: [
+    slider('h', 'Altitude', 200, 40000, 800, ' km', 50), slider('v', 'Speed', 1, 11.5, 8.2, ' km/s', 0.01),
+    slider('g', 'Flight path angle', -45, 45, 0, '°'), slider('az', 'Heading from east', -90, 180, 40, '°'), slider('lat', 'Latitude of the point', -80, 80, 20, '°')
+  ],
+  draw: s => {
+    const g = s.ctx, D = C.D, mu = 398600.4418, R = 6378.137, p = s.p;
+    const rm = R + p.h, la = p.lat * D, ga = p.g * D, az = p.az * D;
+    const r = [rm * Math.cos(la), 0, rm * Math.sin(la)];
+    const up = [Math.cos(la), 0, Math.sin(la)], east = [0, 1, 0], north = [-Math.sin(la), 0, Math.cos(la)];
+    const v = [0, 1, 2].map(k => p.v * (Math.sin(ga) * up[k] + Math.cos(ga) * (Math.cos(az) * east[k] + Math.sin(az) * north[k])));
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.sqrt(dot(a, a));
+    const h = cross(r, v), nv = [-h[1], h[0], 0], vh = cross(v, h);
+    const ev = [0, 1, 2].map(k => vh[k] / mu - r[k] / rm), e = len(ev);
+    const a = 1 / (2 / rm - p.v * p.v / mu);
+    const i = Math.acos(C.clamp(h[2] / len(h), -1, 1)) / D;
+    let O = len(nv) > 1e-6 ? Math.acos(C.clamp(nv[0] / len(nv), -1, 1)) / D : 0; if (nv[1] < 0) O = 360 - O;
+    let w = len(nv) > 1e-6 && e > 1e-6 ? Math.acos(C.clamp(dot(nv, ev) / len(nv) / e, -1, 1)) / D : 0; if (ev[2] < 0) w = 360 - w;
+    let nu = e > 1e-6 ? Math.acos(C.clamp(dot(ev, r) / e / rm, -1, 1)) / D : 0; if (dot(r, v) < 0) nu = 360 - nu;
+    // draw in the orbit plane, periapsis to the right
+    const semi = dot(h, h) / mu, rp = semi / (1 + e), ra = e < 1 ? semi / (1 - e) : Infinity;
+    const reach = Math.min(ra, Math.max(rm, rp) * 3.5);
+    const k = Math.min((s.w - 40) / (reach + Math.max(rp, R) + 100), (s.h - 30) / 2 / Math.max(e < 1 ? Math.min(a * Math.sqrt(1 - e * e), reach) : semi * 2, R));
+    const cx = s.w / 2 + (reach - Math.max(rp, R)) * k / 2, cy = s.h / 2;
+    const pts = []; for (let j = -360; j <= 360; j++) { const n = j / 360 * Math.PI, d = 1 + e * Math.cos(n); pts.push(d > 0.03 ? [cx + semi / d * Math.cos(n) * k, cy - semi / d * Math.sin(n) * k] : null); }
+    C.globe(g, cx, cy, R * k, { lat0: 90 });
+    C.poly(g, pts, rp < R ? C.col.red : C.col.green, 2);
+    const nr = nu * D, bx = cx + rm * Math.cos(nr) * k, by = cy - rm * Math.sin(nr) * k;
+    // velocity: radial and transverse parts in the orbit plane
+    const vr = p.v * Math.sin(ga), vt = p.v * Math.cos(ga);
+    C.arrow(g, bx, by, bx + (vr * Math.cos(nr) - vt * Math.sin(nr)) * 6, by - (vr * Math.sin(nr) + vt * Math.cos(nr)) * 6, C.col.orange);
+    C.dot(g, bx, by, 5, C.col.fg);
+    const kind = rp < R ? 'hits the ground (suborbital)' : e >= 1 ? 'escapes (hyperbola)' : 'stays in orbit';
+    s.out('<b>This trajectory ' + kind + '.</b><br>' + (e < 1 ? 'a = ' + C.fmt(a) + ' km, period = ' + C.dur(C.TAU * Math.sqrt(a ** 3 / mu) / 3600) + ', perigee altitude ' + C.fmt(rp - R) + ' km, apogee altitude ' + C.fmt(ra - R) + ' km' : 'v∞ = ' + Math.sqrt(-mu / a).toFixed(2) + ' km/s') +
+      '<br>e = ' + e.toFixed(4) + ', i = ' + i.toFixed(2) + '°, Ω = ' + O.toFixed(2) + '°, ω = ' + w.toFixed(2) + '°, ν = ' + nu.toFixed(2) + '°');
+  }
+});
+</script>
+</body></html>

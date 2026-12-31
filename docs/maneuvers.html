@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manoeuvres and transfers · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Manoeuvres and transfers</h1>
+<p class="lead">Spaceflight is priced in Δv, the total change of velocity a vehicle can produce. Fuel is heavy, so the art is to spend as little of it as possible.</p>
+
+<h2>The rocket equation</h2>
+<div class="eq">\Delta v = v_e \ln\frac{m_0}{m_f} \qquad v_e = I_{sp} g_0</div>
+<p>Here <span class="m">m_0</span> is the mass before the burn, <span class="m">m_f</span> after, <span class="m">v_e</span> the exhaust speed and <span class="m">g_0 = 9.80665</span> m/s². The logarithm is the tyranny of rocketry: each further 1× of <span class="m">v_e</span> in Δv multiplies the required mass ratio by 2.72. Staging throws away empty tanks to soften it.</p>
+<div class="sim" id="rocket">The curve shows Δv against the fraction of the lift-off mass that is propellant, for one stage. The dashed line marks what it takes to reach low Earth orbit, losses included (about 9.4 km/s).</div>
+<table>
+<tr><th>Engine type</th><th>Specific impulse (s), typical</th><th>Character</th></tr>
+<tr><td>Cold gas</td><td>50–75</td><td>Tiny, simple, for attitude control</td></tr>
+<tr><td>Solid motor</td><td>250–290</td><td>High thrust, cannot be throttled off and on</td></tr>
+<tr><td>Kerosene + oxygen</td><td>280–350</td><td>Dense, common first stages</td></tr>
+<tr><td>Methane + oxygen</td><td>330–380</td><td>Clean-burning, reusable engines</td></tr>
+<tr><td>Hydrogen + oxygen</td><td>370–465</td><td>Efficient upper stages, bulky tanks</td></tr>
+<tr><td>Ion and Hall thrusters</td><td>1,500–4,000+</td><td>Very efficient, very weak; burn for months</td></tr>
+</table>
+
+<h2>Where a burn goes</h2>
+<p>A short burn changes velocity, not position. So the spacecraft returns to the burn point on every later orbit, and it is the <em>opposite side</em> that moves.</p>
+<ul>
+<li><strong>Prograde</strong> (along the motion): raises the far side. <strong>Retrograde</strong>: lowers it.</li>
+<li><strong>Radial</strong>: rotates the ellipse within its plane.</li>
+<li><strong>Normal</strong>: tilts the plane. Expensive.</li>
+</ul>
+<div class="sim" id="burn">Start on a circle. Push the sliders and see which way the orbit deforms. The burn happens at the white dot.</div>
+<div class="note"><p><strong>A counter-intuitive consequence.</strong> To catch a target ahead of you on the same orbit, you first slow down. That drops you into a lower, faster-period orbit in which you gain on the target; later you climb back up.</p></div>
+
+<h2>The Hohmann transfer</h2>
+<p>The cheapest two-burn route between two circular orbits in the same plane is half an ellipse that touches both (Walter Hohmann, 1925).</p>
+<div class="eq">\Delta v_1 = \sqrt{\frac{\mu}{r_1}}\left(\sqrt{\frac{2r_2}{r_1+r_2}} - 1\right) \qquad \Delta v_2 = \sqrt{\frac{\mu}{r_2}}\left(1 - \sqrt{\frac{2r_1}{r_1+r_2}}\right)</div>
+<div class="eq">t = \pi\sqrt{\frac{(r_1+r_2)^3}{8\mu}}</div>
+<div class="sim" id="hoh">Radii are in thousands of kilometres around the Earth. 6.8 is a low orbit, 42.2 is geostationary.</div>
+
+<h3>Bi-elliptic transfers</h3>
+<p>If the final orbit is more than about 11.94 times larger than the initial one, it can be cheaper to overshoot far beyond the target, make a small burn there, and come back. Above a ratio of 15.58 this always wins, at the cost of a much longer flight.</p>
+
+<h3>Plane changes</h3>
+<div class="eq">\Delta v = 2 v \sin\frac{\Delta i}{2}</div>
+<p>Turning a low orbit by 60° costs as much as its whole orbital speed, about 7.7 km/s. Plane changes are therefore made where the craft is slow, near apoapsis, and often combined with another burn. It is also why launch sites near the equator help geostationary missions, and why the eastward spin of the Earth (up to 465 m/s) is a free gift to prograde launches.</p>
+
+<h2>Δv map of the neighbourhood</h2>
+<figure>
+<svg viewBox="0 0 720 300" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Approximate delta-v between Earth surface, orbits, Moon and Mars">
+ <g stroke="#6c7aa8" stroke-width="2" fill="none"><path d="M60 250H200H340H470H610M340 250V150H470H610M340 150V50H470H610"/></g>
+ <g fill="#4f9dff"><circle cx="60" cy="250" r="14"/><circle cx="200" cy="250" r="9"/><circle cx="340" cy="250" r="9"/></g>
+ <g fill="#c9ccd6"><circle cx="470" cy="250" r="9"/><circle cx="610" cy="250" r="12"/></g>
+ <g fill="#e8734a"><circle cx="470" cy="50" r="9"/><circle cx="610" cy="50" r="12"/></g>
+ <circle cx="340" cy="150" r="7" fill="#ffd44d"/><circle cx="470" cy="150" r="7" fill="#ffd44d"/><circle cx="610" cy="150" r="7" fill="#ffd44d"/><circle cx="340" cy="50" r="7" fill="#ffd44d"/>
+ <g text-anchor="middle">
+  <text x="60" y="280">Earth surface</text><text x="200" y="280">Low Earth orbit</text><text x="340" y="280">Transfer to Moon</text><text x="470" y="280">Low lunar orbit</text><text x="610" y="280">Moon surface</text>
+  <text x="365" y="175">Escape</text><text x="470" y="175">Mars transfer</text><text x="340" y="30">GEO</text><text x="470" y="30">Low Mars orbit</text><text x="610" y="30">Mars surface</text>
+  <g fill="#ffd44d"><text x="130" y="240">≈ 9.4</text><text x="270" y="240">≈ 3.1</text><text x="405" y="240">≈ 0.9</text><text x="540" y="240">≈ 1.9</text><text x="368" y="205">≈ 0.1</text><text x="405" y="140">≈ 0.4</text><text x="355" y="100">from LEO ≈ 3.9</text><text x="540" y="140">capture</text><text x="540" y="40">≈ 4</text></g>
+ </g>
+</svg>
+<figcaption>Rounded, order-of-magnitude values in km/s. Aerobraking can replace much of the capture and landing cost at Mars or on return to Earth.</figcaption>
+</figure>
+
+<h2>Going to another planet: launch windows</h2>
+<p>A Hohmann flight to Mars takes about 259 days, during which Mars moves about 136°. So you must leave when Mars is about 44° ahead of the Earth. That alignment recurs every <strong>synodic period</strong>:</p>
+<div class="eq">\frac{1}{S} = \left| \frac{1}{T_1} - \frac{1}{T_2} \right|</div>
+<p>For Earth and Mars <span class="m">S \approx 780</span> days, so windows open about every 26 months.</p>
+<div class="sim" id="window">Choose a destination and watch a Hohmann probe leave at the right moment. Circular, coplanar orbits are assumed.</div>
+<p>Real missions use <strong>porkchop plots</strong> (contours of required energy over departure and arrival dates), obtained by solving <strong>Lambert’s problem</strong>: find the orbit joining two positions in a given time.</p>
+
+<h2>Spheres of influence and patched conics</h2>
+<p>Preliminary design splits a flight into two-body pieces. Within a planet’s sphere of influence, <span class="m">r_{SOI} \approx a (m/M)^{2/5}</span>, the planet is the centre; outside, the Sun is. For the Earth it is about 925,000 km.</p>
+
+<h3>The Oberth effect</h3>
+<p>Kinetic energy grows with the square of speed, so a given Δv adds more energy when the craft is already fast. Departure burns are made low and deep in the gravity well:</p>
+<div class="eq">v_\infty = \sqrt{v_{p}^2 - v_{esc}^2}</div>
+
+<h2>Gravity assists</h2>
+<p>Seen from the planet, a flyby changes only the <em>direction</em> of the spacecraft’s velocity, not its speed. Seen from the Sun, that turned vector is added to the planet’s own velocity, and the result can be much faster (passing behind the planet) or slower (passing in front). The planet pays with an immeasurably small change of its orbit.</p>
+<div class="eq">\sin\frac{\delta}{2} = \frac{1}{1 + r_p v_\infty^2 / \mu}</div>
+<div class="sim" id="assist">Left: the hyperbola as the planet sees it. Right: the velocity triangle in the Sun’s frame. Flip the side of the pass to brake instead of boost.</div>
+<p>Voyager 2 used Jupiter, Saturn and Uranus to reach Neptune in 12 years instead of about 30. Cassini flew Venus–Venus–Earth–Jupiter to reach Saturn; BepiColombo uses nine flybys to slow down enough for Mercury.</p>
+
+<h2>Low-energy and low-thrust paths</h2>
+<p>With weak but efficient electric engines, a spacecraft spirals outward over months instead of making impulsive burns. Ballistic lunar transfers borrow the Sun’s tide to save capture fuel, at the price of months of flight. See <a href="three-body.html">Three bodies and beyond</a>.</p>
+</main>
+<script>
+C.page('maneuvers');
+C.sim('rocket', {
+  height: 360,
+  controls: [
+    { id: 'isp', label: 'Specific impulse', min: 60, max: 3000, step: 10, value: 340, unit: ' s' },
+    { id: 'f', label: 'Propellant fraction', min: 0, max: 0.97, step: 0.005, value: 0.88 }
+  ],
+  draw: s => {
+    const g = s.ctx, ve = s.p.isp * 9.80665 / 1000, dv = -ve * Math.log(1 - s.p.f);
+    const pts = []; for (let f = 0; f <= 0.975; f += 0.005) pts.push([f, -ve * Math.log(1 - f)]);
+    const top = Math.max(12, Math.ceil(ve * 3.6));
+    const P = C.plot(g, { x: 52, y: 26, w: s.w - 72, h: s.h - 74, xmin: 0, xmax: 1, ymin: 0, ymax: top, xlabel: 'propellant mass / initial mass', ylabel: 'Δv (km/s)', series: [{ pts, color: C.col.orange }, { pts: [[0, 9.4], [1, 9.4]], color: C.col.green, dash: [6, 5], width: 1.5 }] });
+    C.dot(g, P.X(s.p.f), P.Y(dv), 6, C.col.fg);
+    s.out('Exhaust speed ' + ve.toFixed(2) + ' km/s · mass ratio ' + (1 / (1 - s.p.f)).toFixed(1) + ' · <b>Δv = ' + dv.toFixed(2) + ' km/s</b> · fraction needed for 9.4 km/s: ' + (100 * (1 - Math.exp(-9.4 / ve))).toFixed(1) + '%');
+  }
+});
+C.sim('burn', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'pro', label: 'Prograde Δv', min: -0.3, max: 0.41, step: 0.01, value: 0.15, unit: ' v_c' },
+    { id: 'rad', label: 'Radial-out Δv', min: -0.4, max: 0.4, step: 0.01, value: 0, unit: ' v_c' }
+  ],
+  draw: s => {
+    const g = s.ctx, k = Math.min(s.w, s.h) * 0.19, cx = s.w / 2, cy = s.h / 2;
+    // state at (1,0): velocity (radial, tangential) in circular-speed units
+    const vr = s.p.rad, vt = 1 + s.p.pro;
+    const semi = vt * vt, ex = semi - 1, ey = -vr * vt, e = Math.hypot(ex, ey), w = Math.atan2(ey, ex);
+    const pts = []; for (let j = 0; j <= 720; j++) { const th = j / 720 * C.TAU, d = 1 + e * Math.cos(th - w), r = semi / d; pts.push(d > 0.05 && r < 20 ? [cx + r * k * Math.cos(th), cy - r * k * Math.sin(th)] : null); }
+    C.ring(g, cx, cy, k, C.col.dim, 1, [5, 5]);
+    C.poly(g, pts, C.col.green, 2.5);
+    C.globe(g, cx, cy, k * 0.55, { lat0: 90 });
+    C.dot(g, cx + k, cy, 6, C.col.fg);
+    C.arrow(g, cx + k, cy, cx + k + vr * k, cy - vt * k, C.col.orange);
+    if (e < 0.999) {
+      const a = semi / (1 - e * e), n = Math.pow(a, -1.5);
+      const nu0 = -w, M = A.meanFromTrue(nu0, e) + s.t * n * 1.3;
+      const nu = A.trueFromE(A.solveKepler(M, e), e), r = semi / (1 + e * Math.cos(nu));
+      C.dot(g, cx + r * k * Math.cos(nu + w), cy - r * k * Math.sin(nu + w), 5, C.col.sun);
+      s.out('New orbit: e = ' + e.toFixed(3) + ' · periapsis ' + (semi / (1 + e)).toFixed(3) + ' r₀ · apoapsis ' + (semi / (1 - e)).toFixed(3) + ' r₀ · period ' + Math.pow(a, 1.5).toFixed(3) + ' × original');
+    } else s.out('Escape trajectory (e = ' + e.toFixed(3) + ').');
+  }
+});
+C.sim('hoh', {
+  height: 440, animate: true,
+  controls: [
+    { id: 'r1', label: 'Start radius', min: 6.6, max: 50, step: 0.1, value: 6.8, unit: ' Mm' },
+    { id: 'r2', label: 'Target radius', min: 6.6, max: 100, step: 0.1, value: 42.2, unit: ' Mm' }
+  ],
+  changed: s => { s.t = 0; },
+  draw: s => {
+    const g = s.ctx, mu = 398600.4418, r1 = s.p.r1 * 1000, r2 = s.p.r2 * 1000;
+    const k = Math.min(s.w, s.h) / 2.2 / Math.max(r1, r2), cx = s.w / 2, cy = s.h / 2;
+    const at = (a, r) => [cx + r * k * Math.cos(a), cy - r * k * Math.sin(a)];
+    const a = (r1 + r2) / 2, e = Math.abs(r2 - r1) / (r1 + r2), up = r2 >= r1;
+    C.ring(g, cx, cy, r1 * k, C.col.blue, 1.5); C.ring(g, cx, cy, r2 * k, C.col.orange, 1.5);
+    const ell = []; for (let j = 0; j <= 180; j++) { const th = j / 180 * Math.PI, r = a * (1 - e * e) / (1 + (up ? e : -e) * Math.cos(th)); ell.push(at(th, r)); }
+    C.poly(g, ell, C.col.green, 2, false, null, [7, 5]);
+    C.globe(g, cx, cy, Math.max(6, 6378 * k), { lat0: 90 });
+    // animation: 2 s on the first circle, 4 s transfer, 2 s on the final circle
+    const T = C.mod(s.t, 9);
+    let pos, phase;
+    if (T < 2) { pos = at(-(2 - T) * 2 * Math.pow(r1 / a, -1.5), r1); phase = 'parking orbit'; }
+    else if (T < 6) {
+      const M = (T - 2) / 4 * Math.PI, E = A.solveKepler(up ? M : M + Math.PI, e);
+      let nu = A.trueFromE(E, e); if (!up) nu = nu - Math.PI;
+      pos = at(C.mod(nu, C.TAU), a * (1 - e * Math.cos(E))); phase = 'coasting on the transfer ellipse';
+    } else { pos = at(Math.PI + (T - 6) * 2 * Math.pow(r2 / a, -1.5), r2); phase = 'target orbit'; }
+    if (Math.abs(T - 2) < 0.35) { const p = at(0, r1); C.dot(g, p[0], p[1], 14, 'rgba(255,160,77,.6)'); }
+    if (Math.abs(T - 6) < 0.35) { const p = at(Math.PI, r2); C.dot(g, p[0], p[1], 14, 'rgba(255,160,77,.6)'); }
+    C.dot(g, pos[0], pos[1], 6, C.col.fg);
+    C.text(g, phase, 12, 18, C.col.fg, 13);
+    const d1 = Math.sqrt(mu / r1) * (Math.sqrt(2 * r2 / (r1 + r2)) - 1), d2 = Math.sqrt(mu / r2) * (1 - Math.sqrt(2 * r1 / (r1 + r2)));
+    s.out('Δv₁ = ' + Math.abs(d1).toFixed(3) + ' km/s, Δv₂ = ' + Math.abs(d2).toFixed(3) + ' km/s, <b>total ' + (Math.abs(d1) + Math.abs(d2)).toFixed(3) + ' km/s</b> · flight time ' + C.dur(Math.PI * Math.sqrt(a ** 3 / mu) / 3600) + (up ? ' · both burns prograde' : ' · both burns retrograde'));
+  }
+});
+C.sim('window', {
+  height: 440, animate: true,
+  controls: [
+    { id: 'dest', label: 'Destination', type: 'select', options: [['3', 'Mars'], ['1', 'Venus'], ['4', 'Jupiter']] },
+    { id: 'spd', label: 'Speed', min: 20, max: 400, value: 100, unit: ' days/s' }
+  ],
+  changed: (s, id) => { if (id === 'dest') s.state.day = 0; },
+  init: s => { s.state.day = 0; },
+  draw: s => {
+    const g = s.ctx, k = +s.p.dest, a2 = A.PLANETS[k][3][0], T2 = Math.pow(a2, 1.5) * 365.25, T1 = 365.25;
+    const at = (1 + a2) / 2, tof = Math.pow(at, 1.5) * 365.25 / 2, e = Math.abs(a2 - 1) / (a2 + 1), up = a2 > 1;
+    const syn = 1 / Math.abs(1 / T1 - 1 / T2);
+    const lead = Math.PI - C.TAU * tof / T2;          // target angle relative to Earth at launch
+    s.state.day += s.dt * s.p.spd;
+    const launch = 120;
+    let d = s.state.day;
+    if (d > launch + tof + 200) d = s.state.day = 0;
+    const S = Math.min(s.w, s.h) / 2.25 / Math.max(1, a2), cx = s.w / 2, cy = s.h / 2;
+    const P = (ang, r) => [cx + r * S * Math.cos(ang), cy - r * S * Math.sin(ang)];
+    const earth = C.TAU * (d - launch) / T1, tgt = lead + C.TAU * (d - launch) / T2;
+    C.ring(g, cx, cy, S, C.col.grid, 1.5); C.ring(g, cx, cy, a2 * S, C.col.grid, 1.5);
+    C.sunGlow(g, cx, cy, 6);
+    const E1 = P(earth, 1), E2 = P(tgt, a2);
+    C.dot(g, E1[0], E1[1], 6, C.col.earth); C.dot(g, E2[0], E2[1], 6, A.PLANETS[k][1]);
+    C.text(g, 'Earth', E1[0] + 9, E1[1], C.col.dim); C.text(g, A.PLANETS[k][0], E2[0] + 9, E2[1], C.col.dim);
+    if (d >= launch) {
+      const path = [], f = C.clamp((d - launch) / tof, 0, 1);
+      for (let j = 0; j <= 100; j++) {
+        const M = j / 100 * f * Math.PI, Ea = A.solveKepler(up ? M : M + Math.PI, e);
+        let nu = A.trueFromE(Ea, e); if (!up) nu -= Math.PI;
+        path.push(P(C.mod(nu, C.TAU), at * (1 - e * Math.cos(Ea))));
+      }
+      C.poly(g, path, C.col.green, 2);
+      const last = path[path.length - 1]; C.dot(g, last[0], last[1], 4.5, C.col.fg);
+    }
+    C.text(g, d < launch ? 'Waiting for the window: ' + Math.ceil(launch - d) + ' days' : d < launch + tof ? 'En route: day ' + Math.floor(d - launch) + ' of ' + Math.round(tof) : 'Arrived', 12, 18, C.col.fg, 13);
+    s.out('Flight ' + C.fmt(tof) + ' days · ' + A.PLANETS[k][0] + ' must be ' + Math.abs(lead / C.D).toFixed(0) + '° ' + (lead >= 0 ? 'ahead of' : 'behind') + ' the Earth at launch · windows every ' + C.fmt(syn) + ' days');
+  }
+});
+C.sim('assist', {
+  height: 380,
+  controls: [
+    { id: 'vinf', label: 'v∞', min: 2, max: 20, step: 0.1, value: 6, unit: ' km/s' },
+    { id: 'rp', label: 'Closest approach', min: 1.05, max: 20, step: 0.05, value: 2, unit: ' Jupiter radii' },
+    { id: 'side', label: 'Pass', type: 'select', options: [['1', 'behind the planet (boost)'], ['-1', 'in front (brake)']] }
+  ],
+  draw: s => {
+    const g = s.ctx, mu = 1.26687e8, RJ = 71492, V = 13.06, v = s.p.vinf, rp = s.p.rp * RJ, side = +s.p.side;
+    const e = 1 + rp * v * v / mu, delta = 2 * Math.asin(1 / e);
+    // planet frame: incoming direction is straight down the screen
+    const cx = s.w * 0.26, cy = s.h / 2, nuMax = Math.acos(-1 / e), p = rp * (1 + e);
+    const k = Math.min(s.w * 0.22, s.h * 0.4) / (rp * 4);
+    const rot = Math.PI / 2 + side * nuMax;   // makes the incoming asymptote point straight down
+    const pts = []; for (let j = -300; j <= 300; j++) { const nu = j / 300 * nuMax * 0.985, r = p / (1 + e * Math.cos(nu)); const th = nu * side + rot; pts.push([cx + r * k * Math.cos(th), cy - r * k * Math.sin(th)]); }
+    g.save(); g.beginPath(); g.rect(0, 0, s.w * 0.52, s.h); g.clip();
+    C.dot(g, cx, cy, Math.max(4, RJ * k), '#d8b48c'); C.poly(g, pts, C.col.green, 2);
+    const m = 120; C.arrow(g, pts[m][0], pts[m][1], pts[m + 30][0], pts[m + 30][1], C.col.fg);
+    g.restore();
+    C.text(g, 'Planet frame', 12, 18, C.col.fg, 13);
+    C.line(g, s.w * 0.52, 10, s.w * 0.52, s.h - 10, C.col.grid);
+    // Sun frame: planet moves to the right
+    const S = Math.min(s.w * 0.42 / (V + 2 * v + 2), s.h * 0.4 / (v + 1));
+    const ox = s.w * 0.55 + v * S, oy = s.h / 2;
+    const inA = -Math.PI / 2, outA = inA + side * delta;
+    const vin = [v * Math.cos(inA), v * Math.sin(inA)], vout = [v * Math.cos(outA), v * Math.sin(outA)];
+    const P = q => [ox + q[0] * S, oy - q[1] * S];
+    const o = P([0, 0]), pv = P([V, 0]), a = P([V + vin[0], vin[1]]), b = P([V + vout[0], vout[1]]);
+    C.arrow(g, o[0], o[1], pv[0], pv[1], C.col.dim, 2);
+    C.ring(g, pv[0], pv[1], v * S, C.col.grid, 1, [4, 4]);
+    C.arrow(g, pv[0], pv[1], a[0], a[1], C.col.blue); C.arrow(g, pv[0], pv[1], b[0], b[1], C.col.green);
+    C.arrow(g, o[0], o[1], a[0], a[1], C.col.orange); C.arrow(g, o[0], o[1], b[0], b[1], C.col.red);
+    C.text(g, 'Sun frame', s.w * 0.54, 18, C.col.fg, 13);
+    C.text(g, 'planet velocity', pv[0], pv[1] - 10, C.col.dim, 11, 'center');
+    const s1 = Math.hypot(V + vin[0], vin[1]), s2 = Math.hypot(V + vout[0], vout[1]);
+    s.out('Turn angle δ = ' + (delta / C.D).toFixed(1) + '° · heliocentric speed <span style="color:#ffa04d">' + s1.toFixed(2) + ' km/s before</span> → <span style="color:#ff6b6b">' + s2.toFixed(2) + ' km/s after</span> (' + (s2 >= s1 ? '+' : '') + (s2 - s1).toFixed(2) + ')');
+  }
+});
+</script>
+</body></html>

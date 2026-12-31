@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time and calendars · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Time and calendars</h1>
+<p class="lead">The day, month and year are astronomical motions. They do not fit into one another, and calendars are the compromises that make them coexist.</p>
+
+<h2>Solar day and sidereal day</h2>
+<p>While the Earth spins once, it also advances about 1° along its orbit. It must turn that extra degree to bring the Sun back to the meridian. So the solar day (24 h) is about 4 minutes longer than the sidereal day, and a year contains 365.24 solar days but 366.24 rotations.</p>
+<div class="sim" id="sid">The orbital step is hugely exaggerated: here the planet’s year lasts only a few days. Watch the marker point at a distant star first, then at the Sun a little later.</div>
+<table><tr><th>Day</th><th>Length</th></tr><tr><td>Sidereal (relative to the equinox)</td><td>23 h 56 min 4.09 s</td></tr><tr><td>Stellar (relative to fixed stars)</td><td>23 h 56 min 4.10 s</td></tr><tr><td>Mean solar</td><td>24 h</td></tr><tr><td>Apparent solar</td><td>varies from about −21 s to +30 s around 24 h</td></tr></table>
+
+<h2>The equation of time</h2>
+<p>A sundial runs ahead or behind a steady clock for two reasons: the orbit is elliptical (the Earth’s speed varies), and the Sun moves along the tilted ecliptic rather than the equator. Each produces a wave; their sum is the equation of time.</p>
+<div class="sim" id="eot">Apparent minus mean solar time through the year, split into its two causes. Positive means the sundial is ahead of the clock.</div>
+<p>One consequence: the earliest sunset in mid-northern latitudes falls in early-to-mid December and the latest sunrise around New Year, not on the solstice.</p>
+
+<h2>Time zones and modern time scales</h2>
+<ul>
+<li><strong>Local solar time</strong> differs by 4 minutes per degree of longitude. Railways forced the adoption of time zones in the 19th century.</li>
+<li><strong>TAI</strong> is the average of many atomic clocks. The SI second is 9,192,631,770 periods of a caesium transition.</li>
+<li><strong>UT1</strong> follows the actual rotation of the Earth.</li>
+<li><strong>UTC</strong> ticks atomic seconds and has been kept within 0.9 s of UT1 by <strong>leap seconds</strong>. Tides are slowing the Earth, but the rotation also varies irregularly. In 2022 it was decided to relax the 0.9 s limit by 2035, effectively retiring leap seconds in their present form.</li>
+<li><strong>Julian date</strong>: a running day count used by astronomers, starting at noon.</li>
+</ul>
+<div class="sim" id="zones">The world at a chosen Universal Time: day, night and the meridian of noon.</div>
+
+<h2>Years are not whole numbers of days</h2>
+<table><tr><th>Year</th><th>Length (days)</th><th>Measured against</th></tr>
+<tr><td>Tropical</td><td>365.24219</td><td>the equinoxes, sets the seasons</td></tr>
+<tr><td>Sidereal</td><td>365.25636</td><td>the stars</td></tr>
+<tr><td>Anomalistic</td><td>365.25964</td><td>perihelion</td></tr>
+<tr><td>Julian calendar</td><td>365.25</td><td>(calendar)</td></tr>
+<tr><td>Gregorian calendar</td><td>365.2425</td><td>(calendar)</td></tr></table>
+<p><strong>Gregorian leap rule:</strong> every fourth year is a leap year, except centuries, except centuries divisible by 400. So 2000 was, 2100 will not be. The 1582 reform also dropped ten dates to restore the equinox to 21 March.</p>
+<div class="sim" id="drift">How the date of the March equinox drifts under different leap rules.</div>
+
+<h2>Other calendars</h2>
+<ul>
+<li><strong>Islamic</strong>: purely lunar, 12 months of 29 or 30 days, about 354 days, so it cycles through the seasons in some 33 years.</li>
+<li><strong>Hebrew and Chinese</strong>: lunisolar, with a 13th month added in 7 of every 19 years (the <strong>Metonic cycle</strong>: 235 months ≈ 19 years).</li>
+<li><strong>Persian (Solar Hijri)</strong>: begins at the actual March equinox.</li>
+<li><strong>Easter</strong>: the first Sunday after the ecclesiastical full moon on or after 21 March, a tabular approximation of the sky.</li>
+</ul>
+<div class="sim" id="easter">Gregorian Easter computed for any year by the classic arithmetic algorithm.</div>
+<h3>The week</h3>
+<p>Seven days match no precise cycle, though roughly a quarter of a lunar month. The names in many languages honour the Sun, Moon and five naked-eye planets.</p>
+
+<h2>Precession: the sky’s slow wobble</h2>
+<p>The Sun and Moon pull on the Earth’s equatorial bulge and, like a spinning top, the axis traces a cone once in about 25,800 years. The equinoxes slide westward by 50.3″ a year, about 1° in 72 years. The pole star changes: Thuban around 2800 BCE, Polaris now (closest about 2100), Vega in roughly 12,000 years.</p>
+<div class="sim" id="prec">The path of the north celestial pole among the bright stars (positions approximate).</div>
+<p>Superimposed is <strong>nutation</strong>, a small nodding with a main period of 18.6 years following the Moon’s nodes, and <strong>polar motion</strong>, a wander of the axis through the crust by a few metres.</p>
+</main>
+<script>
+C.page('time');
+C.sim('sid', {
+  height: 400, animate: true,
+  controls: [{ id: 'yr', label: 'Days in this toy year', min: 4, max: 40, value: 8 }],
+  changed: s => { s.t = 0; },
+  draw: s => {
+    const g = s.ctx, n = s.p.yr, R = Math.min(s.w * 0.36, s.h * 0.38), cx = s.w / 2, cy = s.h / 2 + 10;
+    const days = C.mod(s.t * 0.35, n);
+    const orbit = days / n * C.TAU - Math.PI / 2, spin = -Math.PI / 2 + Math.PI + days * (C.TAU + C.TAU / n);
+    // at day 0 the marker faces the Sun; "spin" counts stellar rotation
+    const x = cx + R * Math.cos(orbit), y = cy - R * Math.sin(orbit);
+    C.ring(g, cx, cy, R, C.col.grid, 1.5); C.sunGlow(g, cx, cy, 10);
+    C.arrow(g, x, y, x, y - 70, 'rgba(160,190,255,.7)', 1.5); C.text(g, 'to a distant star', x + 6, y - 66, C.col.dim, 11);
+    C.line(g, x, y, cx, cy, 'rgba(255,212,77,.35)', 1, [4, 4]);
+    C.dot(g, x, y, 18, C.col.earth);
+    C.arrow(g, x, y, x + 34 * Math.cos(spin), y - 34 * Math.sin(spin), C.col.red, 3);
+    const stellar = days * (n + 1) / n;
+    C.text(g, 'Solar days: ' + days.toFixed(2), 12, 18, C.col.sun, 14);
+    C.text(g, 'Rotations against the stars: ' + stellar.toFixed(2), 12, 38, C.col.dim, 14);
+    s.out('In one full orbit: ' + n + ' solar days but ' + (n + 1) + ' rotations. For the real Earth: 365.24 and 366.24.');
+  }
+});
+C.sim('eot', {
+  height: 360,
+  controls: [{ id: 'd', label: 'Date', min: 1, max: 365, value: 307, fmt: C.doyLabel }],
+  draw: s => {
+    const g = s.ctx, total = [], ecc = [], obl = [];
+    for (let d = 1; d <= 365; d++) {
+      const jd = A.jd(new Date(Date.UTC(2027, 0, d, 12))), sun = A.sun(jd), n = jd - 2451545;
+      const M = (357.528 + 0.9856003 * n) * C.D;
+      const e = -(1.915 * Math.sin(M) + 0.02 * Math.sin(2 * M)) * 4;
+      total.push([d, sun.eot]); ecc.push([d, e]); obl.push([d, sun.eot - e]);
+    }
+    const P = C.plot(g, { x: 46, y: 24, w: s.w - 62, h: s.h - 70, xmin: 1, xmax: 365, ymin: -18, ymax: 18, xticks: [1, 60, 121, 182, 244, 305], xfmt: C.doyLabel, yticks: [-15, -10, -5, 0, 5, 10, 15], ylabel: 'minutes', series: [{ pts: ecc, color: C.col.blue, label: 'elliptical orbit', width: 1.3 }, { pts: obl, color: C.col.green, label: 'tilted ecliptic', width: 1.3 }, { pts: total, color: C.col.sun, label: 'sum', width: 3 }] });
+    const v = total[s.p.d - 1][1];
+    C.dot(g, P.X(s.p.d), P.Y(v), 6, C.col.fg);
+    const m = Math.floor(Math.abs(v)), sec = Math.round((Math.abs(v) - m) * 60);
+    s.out(C.doyLabel(s.p.d) + ': the sundial is <b>' + m + ' min ' + sec + ' s ' + (v >= 0 ? 'ahead of' : 'behind') + '</b> mean time; solar noon comes ' + (v >= 0 ? 'before' : 'after') + ' 12:00 mean time.');
+  }
+});
+C.sim('zones', {
+  height: 420, animate: true,
+  controls: [
+    { id: 'ut', label: 'Universal Time', min: 0, max: 24, step: 0.05, value: 12, fmt: C.hm },
+    { id: 'd', label: 'Date', min: 1, max: 365, value: 172, fmt: C.doyLabel }
+  ],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('ut', +C.mod(s.p.ut + s.dt * 1.5, 24).toFixed(3));
+    const mw = Math.min(s.w, (s.h - 30) * 2), mh = mw / 2, x0 = (s.w - mw) / 2, y0 = 4;
+    g.drawImage(C.map(), x0, y0, mw, mh);
+    const dec = A.sunOfDay(s.p.d).dec * C.D, subLon = (12 - s.p.ut) * 15;
+    const step = Math.max(3, mw / 240);
+    for (let px = 0; px < mw; px += step) {
+      const lon = (px / mw * 360 - 180 - subLon) * C.D;
+      for (let py = 0; py < mh; py += step) {
+        const lat = (90 - py / mh * 180) * C.D;
+        const mu = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(lon);
+        if (mu < 0) { g.fillStyle = 'rgba(0,0,20,' + Math.min(0.72, 0.25 - mu * 3) + ')'; g.fillRect(x0 + px, y0 + py, step + 0.3, step + 0.3); }
+      }
+    }
+    const sx = x0 + C.mod(subLon + 180, 360) / 360 * mw, sy = y0 + (90 - dec / C.D) / 180 * mh;
+    C.line(g, sx, y0, sx, y0 + mh, 'rgba(255,212,77,.6)', 1, [5, 4]); C.sunGlow(g, sx, sy, 5);
+    for (let z = -12; z <= 12; z += 3) { const x = x0 + (z * 15 + 180) / 360 * mw; C.text(g, C.hm(s.p.ut + z), C.clamp(x, x0 + 18, x0 + mw - 18), y0 + mh + 12, C.col.fg, 11, 'center'); }
+    s.out('Bottom row: nominal zone time at every 45° of longitude. Real zone borders follow politics.');
+  }
+});
+C.sim('drift', {
+  height: 340,
+  controls: [{ id: 'span', label: 'Years shown', min: 400, max: 4000, step: 100, value: 800 }],
+  draw: s => {
+    const g = s.ctx, T = 365.24219;
+    const none = [], jul = [], greg = [];
+    for (let y = 2000; y <= 2000 + s.p.span; y++) {
+      const n = y - 2000, eq = 20.3 + n * T;
+      jul.push([y, eq - (n * 365 + Math.ceil(n / 4))]);
+      greg.push([y, eq - (n * 365 + Math.ceil(n / 4) - Math.ceil(n / 100) + Math.ceil(n / 400))]);
+      if (n < 200) none.push([y, eq - n * 365]);
+    }
+    C.plot(g, { x: 46, y: 24, w: s.w - 62, h: s.h - 70, xmin: 2000, xmax: 2000 + s.p.span, ymin: -15, ymax: 40, xfmt: v => String(v), xlabel: 'year', ylabel: 'day of March on which the equinox falls', series: [{ pts: none, color: C.col.red, label: 'no leap years', width: 1.5 }, { pts: jul, color: C.col.orange, label: 'Julian' , width: 1.5}, { pts: greg, color: C.col.green, label: 'Gregorian', width: 1.5 }] });
+    s.out('The saw teeth are the leap days. The Julian calendar slips one day in about 128 years, the Gregorian one day in about 3,000 years.');
+  }
+});
+C.sim('easter', {
+  height: 130, narrow: 140,
+  controls: [{ id: 'y', label: 'Year', min: 1583, max: 2499, value: 2027, fmt: String }],
+  draw: s => {
+    const Y = s.p.y, a = Y % 19, b = Math.floor(Y / 100), c = Y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+      h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      month = Math.floor((h + l - 7 * m + 114) / 31), day = (h + l - 7 * m + 114) % 31 + 1;
+    C.text(s.ctx, 'Easter Sunday ' + Y + ':  ' + day + (month === 3 ? ' March' : ' April'), s.w / 2, s.h / 2, C.col.sun, Math.min(28, s.w / 16), 'center');
+    const leap = (Y % 4 === 0 && Y % 100 !== 0) || Y % 400 === 0;
+    s.out(Y + (leap ? ' is' : ' is not') + ' a leap year · position in the 19-year Metonic cycle: ' + (a + 1));
+  }
+});
+C.sim('prec', {
+  height: 460, animate: true, autoplay: false,
+  controls: [{ id: 'y', label: 'Year', min: -10000, max: 16000, step: 50, value: 2050, fmt: v => v < 0 ? (-v) + ' BCE' : v + ' CE' }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('y', Math.round(-10000 + C.mod(s.p.y + 10000 + s.dt * 1500, 26000)));
+    const eps = 23.44 * C.D;
+    // ecliptic coordinates (J2000) from RA/Dec, degrees
+    const ecl = (ra, dec) => { ra *= C.D; dec *= C.D; const lat = Math.asin(Math.sin(dec) * Math.cos(eps) - Math.cos(dec) * Math.sin(eps) * Math.sin(ra)); const lon = Math.atan2(Math.sin(ra) * Math.cos(eps) + Math.tan(dec) * Math.sin(eps), Math.cos(ra)); return [lon, lat]; };
+    const R = Math.min(s.w, s.h) * 0.46, cx = s.w / 2, cy = s.h / 2;
+    // polar projection about the north ecliptic pole
+    const P = (lon, lat) => { const r = (Math.PI / 2 - lat) / (40 * C.D) * R; return [cx + r * Math.cos(lon), cy - r * Math.sin(lon)]; };
+    const stars = [['Polaris', 37.95, 89.26, 3.5], ['Vega', 279.23, 38.78, 5], ['Thuban', 211.1, 64.38, 2.5], ['Deneb', 310.36, 45.28, 4], ['Alderamin', 319.64, 62.59, 3], ['Kochab', 222.68, 74.16, 3], ['Errai', 354.84, 77.63, 2.5], ['Alioth', 193.5, 55.96, 3.2], ['Dubhe', 165.93, 61.75, 3.2], ['Capella', 79.17, 46.0, 4.5], ['Caph', 2.29, 59.15, 2.8], ['Eltanin', 269.15, 51.49, 3]];
+    g.save(); g.beginPath(); g.rect(0, 0, s.w, s.h); g.clip();
+    C.ring(g, cx, cy, eps / (40 * C.D) * R, C.col.blue, 1.5, [5, 5]);
+    C.dot(g, cx, cy, 3, C.col.dim); C.text(g, 'ecliptic pole', cx + 6, cy + 10, C.col.dim, 11);
+    for (const st of stars) { const e = ecl(st[1], st[2]), p = P(e[0], e[1]); C.dot(g, p[0], p[1], st[3] * 0.8, '#fff'); C.text(g, st[0], p[0] + 7, p[1] - 6, C.col.dim, 11); }
+    const lonOf = y => Math.PI / 2 - (y - 2000) / 25772 * C.TAU;
+    for (let y = -10000; y < 16000; y += 4000) { const p = P(lonOf(y), Math.PI / 2 - eps); C.dot(g, p[0], p[1], 2.5, C.col.blue); C.text(g, y < 0 ? (-y) + ' BCE' : String(y), cx + (p[0] - cx) * 0.8, cy + (p[1] - cy) * 0.8, C.col.blue, 10, 'center'); }
+    const p = P(lonOf(s.p.y), Math.PI / 2 - eps); C.ring(g, p[0], p[1], 9, C.col.sun, 2.5); C.dot(g, p[0], p[1], 3, C.col.sun);
+    g.restore();
+    s.out('The yellow ring is the north celestial pole in the chosen year. The equinox has moved ' + ((s.p.y - 2000) / 25772 * 360).toFixed(1) + '° along the ecliptic since 2000.');
+  }
+});
+</script>
+</body></html>

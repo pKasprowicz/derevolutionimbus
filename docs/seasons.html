@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seasons and climate · De revolutionimbus</title>
+<link rel="stylesheet" href="css/style.css"><script src="js/core.js"></script><script src="js/astro.js"></script></head>
+<body><main>
+<h1>Seasons and climate</h1>
+<p class="lead">Seasons come from the tilt of the Earth’s axis, not from the changing distance to the Sun. The Earth is in fact closest to the Sun in early January.</p>
+
+<h2>The tilted globe on its orbit</h2>
+<p>The axis is inclined 23.44° to the perpendicular of the orbit and keeps pointing the same way in space, near Polaris, all year. So for half the year the north leans toward the Sun, and for the other half away from it.</p>
+<div class="sim" id="orbit">The Earth carried round the Sun with its axis fixed in direction. The night side is shaded; the inset shows the Earth as seen from the Sun.</div>
+<table>
+<tr><th>Event</th><th>Approximate date</th><th>Sun’s declination</th><th>Northern hemisphere</th><th>Southern hemisphere</th></tr>
+<tr><td>March equinox</td><td>20 March</td><td>0°</td><td>spring begins</td><td>autumn begins</td></tr>
+<tr><td>June solstice</td><td>21 June</td><td>+23.44°</td><td>summer begins</td><td>winter begins</td></tr>
+<tr><td>September equinox</td><td>22–23 September</td><td>0°</td><td>autumn begins</td><td>spring begins</td></tr>
+<tr><td>December solstice</td><td>21–22 December</td><td>−23.44°</td><td>winter begins</td><td>summer begins</td></tr>
+</table>
+<p>Meteorologists count seasons in whole months instead (spring = March to May, and so on), which suits statistics.</p>
+
+<h2>Why tilt matters so much</h2>
+<p>Two effects work together: the <strong>angle</strong> of sunlight and the <strong>length of the day</strong>. A beam arriving at altitude <span class="m">h</span> is spread over an area <span class="m">1/\sin h</span> times larger, and it also crosses more atmosphere.</p>
+<div class="sim" id="beam">The same bundle of sunlight hitting the ground at different heights of the Sun.</div>
+
+<h2>Sunlight over the whole planet and year</h2>
+<p>The daily average power per square metre at the top of the atmosphere is</p>
+<div class="eq">Q = \frac{S_0}{\pi} \left(\frac{1 \text{ au}}{r}\right)^2 (H_0 \sin\varphi\sin\delta + \cos\varphi\cos\delta\sin H_0)</div>
+<p>with <span class="m">S_0 \approx 1361</span> W/m² and <span class="m">H_0</span> the half-day angle in radians.</p>
+<div class="sim" id="inso">A map of daily insolation by latitude and date. Surprise: on the June solstice the North Pole receives more energy per day than the equator, because the Sun never sets. It stays cold because the ice reflects much of it and the long winter left a huge deficit.</div>
+
+<h2>The distance myth</h2>
+<p>Between perihelion and aphelion the distance changes by 3.3%, so sunlight changes by about 6.9%. Meanwhile at 50° latitude the tilt changes the daily energy by a factor of about five. Distance also cannot explain why the two hemispheres have opposite seasons.</p>
+<p>Distance does have a subtle effect through Kepler’s second law: the Earth moves faster in January, so northern winter is a few days shorter than northern summer. Spring lasts about 92.8 days, summer 93.7, autumn 89.9 and winter 89.0.</p>
+
+<h2>Lag of the seasons</h2>
+<p>The hottest weeks come about a month after the June solstice and the coldest after the December one, because oceans and ground take time to warm and cool. Coasts lag more than continental interiors, and the ocean-dominated southern hemisphere has milder seasons despite receiving more sunlight in its summer.</p>
+
+<h2>What if the tilt were different?</h2>
+<div class="sim" id="tilt">Annual cycle of insolation at a chosen latitude for any axial tilt. Zero tilt nearly abolishes seasons; at Uranus-like tilts the poles bake and freeze in turn.</div>
+
+<h2>Climate zones</h2>
+<figure>
+<svg viewBox="0 0 720 340" font-family="system-ui" font-size="13" fill="#e6ebf7" role="img" aria-label="Globe with tropics and polar circles">
+ <defs><clipPath id="gl"><circle cx="260" cy="170" r="150"/></clipPath></defs>
+ <g clip-path="url(#gl)"><rect x="100" y="0" width="320" height="340" fill="#7db4e8"/><rect x="100" y="33" width="320" height="274" fill="#66a85e"/><rect x="100" y="110" width="320" height="120" fill="#d9a441"/></g>
+ <g stroke="#0a0e1a" stroke-width="1.5"><path d="M110 170H410"/><path d="M122 110H398M122 230H398" stroke-dasharray="6 4"/><path d="M200 33H320M200 307H320" stroke-dasharray="3 3"/></g>
+ <g><text x="430" y="37">Arctic Circle 66.56° N</text><text x="430" y="114">Tropic of Cancer 23.44° N</text><text x="430" y="174">Equator</text><text x="430" y="234">Tropic of Capricorn 23.44° S</text><text x="430" y="311">Antarctic Circle 66.56° S</text>
+ <g fill="#0a0e1a" text-anchor="middle"><text x="260" y="155">tropical zone</text><text x="260" y="78">northern temperate</text><text x="260" y="272">southern temperate</text><text x="260" y="27">polar</text></g></g>
+</svg>
+<figcaption>The tropics mark where the Sun can stand overhead; the polar circles where it can stay up or down for a full day. Their latitudes follow directly from the tilt.</figcaption>
+</figure>
+
+<h2>Slow cycles: Milankovitch</h2>
+<p>Over tens of thousands of years the orbit and axis change, redistributing sunlight and pacing the ice ages.</p>
+<table>
+<tr><th>Cycle</th><th>Period</th><th>Range</th><th>Effect</th></tr>
+<tr><td>Eccentricity</td><td>about 100,000 and 405,000 years</td><td>near 0 to 0.06</td><td>Changes the strength of the distance effect</td></tr>
+<tr><td>Obliquity</td><td>about 41,000 years</td><td>22.1° to 24.5°</td><td>More tilt, stronger seasons</td></tr>
+<tr><td>Climatic precession</td><td>about 19,000–23,000 years</td><td>all dates of perihelion</td><td>Decides which hemisphere’s summer is near the Sun</td></tr>
+</table>
+<div class="sim" id="milan">Summer-solstice insolation at 65° N, the classic indicator for ice-sheet growth, for any choice of the three parameters.</div>
+<div class="note"><p>These cycles act over millennia. They are far too slow to explain the warming of the last century, which is driven mainly by greenhouse gases added by human activity.</p></div>
+
+<h2>Seasons on other worlds</h2>
+<p>Mars has a tilt like ours (25°) but an eccentric orbit, so its southern summers are short and hot and trigger dust storms. Uranus, tipped at 98°, gives each pole about 42 years of light then 42 of dark. Mercury and Jupiter barely have axial seasons.</p>
+</main>
+<script>
+C.page('seasons');
+C.sim('orbit', {
+  height: 470, animate: true,
+  controls: [{ id: 'd', label: 'Date', min: 1, max: 365, value: 80, fmt: C.doyLabel }],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('d', +(1 + C.mod(s.p.d - 1 + s.dt * 24, 365)).toFixed(2));
+    const sun = A.sunOfDay(s.p.d), eps = 23.44 * C.D;
+    const rx = s.w * 0.38, ry = Math.min(s.h * 0.29, rx * 0.55), cx = s.w / 2, cy = s.h * 0.54;
+    // June on the left: the axis points screen-right, so there the north leans toward the Sun
+    const place = lon => { const e = (lon + 90) * C.D; return [cx + rx * Math.cos(e), cy - ry * Math.sin(e)]; };
+    C.stars(g, s.w, s.h, 100, 21);
+    g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, C.TAU); g.strokeStyle = C.col.grid; g.lineWidth = 1.5; g.stroke();
+    const small = Math.min(22, s.w / 28);
+    const globeAt = (x, y, lonS, r, ghost) => {
+      const ang = Math.atan2(cy - y, cx - x);
+      g.save(); g.globalAlpha = ghost ? 0.45 : 1;
+      C.dot(g, x, y, r, '#2f6fc0');
+      g.beginPath(); g.arc(x, y, r, ang + Math.PI / 2, ang + 1.5 * Math.PI); g.fillStyle = 'rgba(0,0,10,.72)'; g.fill();
+      C.line(g, x - Math.sin(eps) * r * 1.7, y + Math.cos(eps) * r * 1.7, x + Math.sin(eps) * r * 1.7, y - Math.cos(eps) * r * 1.7, C.col.fg, 1.5);
+      C.text(g, 'N', x + Math.sin(eps) * r * 2.1, y - Math.cos(eps) * r * 2.1, C.col.fg, 10, 'center');
+      g.restore();
+    };
+    [[0, 'March equinox'], [90, 'June solstice'], [180, 'Sept. equinox'], [270, 'Dec. solstice']].forEach(m => {
+      const p = place(m[0]); globeAt(p[0], p[1], m[0], small * 0.75, true);
+      C.text(g, m[1], C.clamp(p[0], 46, s.w - 46), p[1] + small * 2.3, C.col.dim, 11, 'center');
+    });
+    C.sunGlow(g, cx, cy, Math.min(20, s.w / 30));
+    const p = place(sun.lon); globeAt(p[0], p[1], sun.lon, small * 1.25);
+    // view from the Sun
+    const R = Math.min(62, s.w * 0.1), ix = R + 14, iy = R + 24;
+    const north = Math.atan(Math.tan(eps) * Math.cos(sun.lon * C.D));
+    C.globe(g, ix, iy, R, { lat0: sun.dec, lon0: 20, north });
+    C.text(g, 'seen from the Sun', ix, 12, C.col.dim, 11, 'center');
+    const season = ['spring', 'summer', 'autumn', 'winter'], i = Math.floor(C.mod(sun.lon, 360) / 90);
+    s.out('Sun’s declination <b>' + sun.dec.toFixed(1) + '°</b> · distance ' + sun.R.toFixed(4) + ' au · north: ' + season[i] + ', south: ' + season[(i + 2) % 4]);
+  }
+});
+C.sim('beam', {
+  height: 300,
+  controls: [{ id: 'h', label: 'Sun altitude', min: 5, max: 90, value: 30, unit: '°' }],
+  draw: s => {
+    const g = s.ctx, h = s.p.h * C.D, gy = s.h - 50, W = Math.min(60, s.w * 0.12);
+    g.fillStyle = '#3d5f36'; g.fillRect(0, gy, s.w, 50);
+    const L = W / Math.sin(h), x0 = s.w / 2 - L / 2, dx = Math.cos(h) * 600, dy = Math.sin(h) * 600;
+    C.poly(g, [[x0, gy], [x0 + L, gy], [x0 + L - dx, gy - dy], [x0 - dx, gy - dy]], null, 0, true, 'rgba(255,212,77,.3)');
+    for (let i = 0; i <= 6; i++) { const x = x0 + L * i / 6; C.arrow(g, x - Math.cos(h) * 150, gy - Math.sin(h) * 150, x, gy, C.col.sun, 1.5); }
+    C.line(g, x0, gy + 4, x0 + L, gy + 4, C.col.orange, 5);
+    C.text(g, 'footprint ' + (1 / Math.sin(h)).toFixed(2) + ' × beam width', s.w / 2, gy + 26, C.col.fg, 13, 'center');
+    const air = 1 / (Math.sin(h) + 0.50572 * Math.pow(s.p.h + 6.07995, -1.6364));
+    s.out('Energy per square metre of ground: <b>' + (100 * Math.sin(h)).toFixed(0) + '%</b> of the overhead value, before the atmosphere · air mass crossed ' + air.toFixed(2) + ' · rough clear-sky direct beam at ground ' + C.fmt(1361 * Math.pow(0.7, Math.pow(air, 0.678)) * Math.sin(h)) + ' W/m²');
+  }
+});
+C.sim('inso', {
+  height: 420,
+  controls: [
+    { id: 'lat', label: 'Latitude', min: -90, max: 90, value: 52, unit: '°' },
+    { id: 'd', label: 'Date', min: 1, max: 365, value: 172, fmt: C.doyLabel }
+  ],
+  draw: s => {
+    const g = s.ctx, x = 46, y = 18, w = s.w - 100, h = s.h - 62, nx = 120, ny = 72;
+    const ramp = q => 'hsl(' + (260 - C.clamp(q / 560, 0, 1) * 215) + ',75%,' + (8 + C.clamp(q / 560, 0, 1) * 55) + '%)';
+    for (let i = 0; i < nx; i++) {
+      const sun = A.sunOfDay(1 + (i + 0.5) / nx * 365);
+      for (let j = 0; j < ny; j++) {
+        const lat = 90 - (j + 0.5) / ny * 180;
+        g.fillStyle = ramp(A.insolation(lat, sun.dec, sun.R));
+        g.fillRect(x + i / nx * w, y + j / ny * h, w / nx + 0.7, h / ny + 0.7);
+      }
+    }
+    for (let l = -90; l <= 90; l += 30) C.text(g, l + '°', x - 6, y + (90 - l) / 180 * h, C.col.dim, 11, 'right');
+    [1, 91, 182, 274].forEach((d, i) => C.text(g, ['Jan', 'Apr', 'Jul', 'Oct'][i], x + d / 365 * w, y + h + 13, C.col.dim, 11, 'center'));
+    for (let q = 0; q <= 540; q += 4) { g.fillStyle = ramp(q); g.fillRect(s.w - 44, y + h - q / 560 * h, 12, 3); }
+    [0, 100, 200, 300, 400, 500].forEach(q => C.text(g, String(q), s.w - 28, y + h - q / 560 * h, C.col.dim, 10));
+    C.text(g, 'W/m²', s.w - 46, y + h + 13, C.col.dim, 10);
+    const sun = A.sunOfDay(s.p.d), px = x + s.p.d / 365 * w, py = y + (90 - s.p.lat) / 180 * h;
+    C.line(g, px, y, px, y + h, 'rgba(255,255,255,.5)'); C.line(g, x, py, x + w, py, 'rgba(255,255,255,.5)'); C.ring(g, px, py, 5, '#fff', 2);
+    s.out(C.doyLabel(s.p.d) + ' at ' + s.p.lat + '°: <b>' + A.insolation(s.p.lat, sun.dec, sun.R).toFixed(0) + ' W/m²</b> daily average at the top of the atmosphere');
+  }
+});
+C.sim('tilt', {
+  height: 360,
+  controls: [
+    { id: 'eps', label: 'Axial tilt', min: 0, max: 98, step: 0.1, value: 23.4, unit: '°' },
+    { id: 'lat', label: 'Latitude', min: -90, max: 90, value: 52, unit: '°' }
+  ],
+  draw: s => {
+    const g = s.ctx;
+    const series = eps => { const p = []; for (let d = 0; d <= 365; d += 3) { const l = (d - 79) / 365.25 * C.TAU; const dec = Math.asin(Math.sin(eps * C.D) * Math.sin(l)) / C.D; p.push([d, A.insolation(s.p.lat, dec)]); } return p; };
+    C.plot(g, { x: 52, y: 26, w: s.w - 68, h: s.h - 74, xmin: 0, xmax: 365, ymin: 0, ymax: 1400, xticks: [0, 90, 181, 273], xfmt: C.doyLabel, ylabel: 'W/m²', yticks: [0, 200, 400, 600, 800, 1000, 1200, 1400], series: [{ pts: series(s.p.eps), color: C.col.orange, label: 'chosen tilt' }, { pts: series(23.44), color: C.col.dim, label: 'real Earth', dash: [5, 4], width: 1.5 }] });
+    const v = series(s.p.eps).map(p => p[1]);
+    s.out('Yearly swing at this latitude: from ' + Math.min(...v).toFixed(0) + ' to ' + Math.max(...v).toFixed(0) + ' W/m²');
+  }
+});
+C.sim('milan', {
+  height: 360, animate: true, autoplay: false,
+  controls: [
+    { id: 'e', label: 'Eccentricity', min: 0, max: 0.06, step: 0.001, value: 0.017 },
+    { id: 'eps', label: 'Obliquity', min: 22.1, max: 24.5, step: 0.05, value: 23.45, unit: '°' },
+    { id: 'peri', label: 'Longitude of perihelion', min: 0, max: 360, value: 283, unit: '°' }
+  ],
+  draw: s => {
+    const g = s.ctx;
+    if (s.playing) s.set('peri', Math.round(C.mod(s.p.peri + s.dt * 40, 360) * 10) / 10);
+    const e = s.p.e, q = lonS => { const nu = (lonS - s.p.peri) * C.D, r = (1 - e * e) / (1 + e * Math.cos(nu)); return A.insolation(65, s.p.eps * Math.sin(lonS * C.D), r); };
+    const two = s.w > 600;
+    const lw = two ? s.w * 0.4 : 0;
+    if (two) {
+      const a = Math.min(lw * 0.4, s.h * 0.38), k = 4, ee = Math.min(0.4, e * k * 1.6);
+      const P = lon => { const nu = (lon - s.p.peri) * C.D, r = a * (1 - ee * ee) / (1 + ee * Math.cos(nu)), th = (lon + 180) * C.D; return [lw / 2 + r * Math.cos(th), s.h / 2 - r * Math.sin(th)]; };
+      const orb = []; for (let l = 0; l <= 360; l += 3) orb.push(P(l));
+      C.poly(g, orb, C.col.grid, 1.5); C.sunGlow(g, lw / 2, s.h / 2, 7);
+      [[0, 'Mar', C.col.green], [90, 'Jun', C.col.orange], [180, 'Sep', C.col.purple], [270, 'Dec', C.col.blue]].forEach(m => { const p = P(m[0]); C.dot(g, p[0], p[1], 6, m[2]); C.text(g, m[1], p[0] + 9, p[1], m[2], 12); });
+      const p = P(s.p.peri); C.ring(g, p[0], p[1], 10, C.col.fg, 1.5); C.text(g, 'perihelion', p[0], p[1] - 17, C.col.fg, 11, 'center');
+      C.text(g, 'eccentricity exaggerated', lw / 2, s.h - 12, C.col.dim, 11, 'center');
+    }
+    const pts = []; for (let p = 0; p <= 360; p += 4) { const nu = (90 - p) * C.D, r = (1 - e * e) / (1 + e * Math.cos(nu)); pts.push([p, A.insolation(65, s.p.eps, r)]); }
+    const P = C.plot(g, { x: lw + 52, y: 28, w: s.w - lw - 68, h: s.h - 76, xmin: 0, xmax: 360, ymin: 420, ymax: 580, xticks: [0, 90, 180, 270, 360], xlabel: 'longitude of perihelion (°)', ylabel: 'June solstice, 65° N (W/m²)', series: [{ pts, color: C.col.orange }] });
+    C.dot(g, P.X(s.p.peri), P.Y(q(90)), 6, C.col.fg);
+    s.out('June solstice insolation at 65° N: <b>' + q(90).toFixed(1) + ' W/m²</b>. Today’s values: e = 0.0167, tilt 23.44°, perihelion longitude 283° (early January).');
+  }
+});
+</script>
+</body></html>
